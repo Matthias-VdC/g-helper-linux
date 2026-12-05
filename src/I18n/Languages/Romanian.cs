@@ -439,15 +439,16 @@ public static class Romanian
         ["appearance_header"] = "Aspect",
 
         // FANS WINDOW
-        ["fans_title"] = "Ventilatoare și alimentare",
+        ["fans_title"] = "Vent. și putere",
         ["fan_curves"] = "Curbe ventilatoare",
         ["manual_fan_control"] = "Control manual al ventilatoarelor (experimental)",
         ["manual_fan_hint"] = "Setează puterea ventilatoarelor prin EC în fiecare secundă după curbele tale, pe aceeași cale ca testul de ventilatoare MyASUS. Pentru TUF FA506/FA507/FX506/FX507 și modele similare al căror firmware nu suportă curbe. Activ per mod împreună cu Auto-aplică din fereastra ventilatoarelor. Necesită root prin gpu-helper. Ventilatoarele revin la BIOS când e oprit sau aplicația se închide.",
         ["manual_fan_unsupported"] = "Firmware-ul acestui model nu are interfață de control al ventilatoarelor",
         ["fan_drag_all"] = "Țineți apăsat Shift pentru a trage toate punctele împreună",
         ["reset"] = "Resetează",
+        ["factory_defaults"] = "Setările implicite ale fabricii",
+        ["apply_fan_curve"] = "Aplicați curba",
         ["disable"] = "Dezactivează",
-        ["auto_apply"] = "Auto-aplică",
         ["cpu_fan"] = "Ventilator CPU",
         ["gpu_fan"] = "Ventilator GPU",
         ["mid_fan"] = "Ventilator mijloc",
@@ -456,7 +457,7 @@ public static class Romanian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Aplică automat limitele de putere la schimbarea modului",
+        ["apply_power_limits"] = "Aplică limitele de putere",
         ["firmware_control"] = "Control firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

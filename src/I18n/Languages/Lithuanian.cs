@@ -504,15 +504,16 @@ public static class Lithuanian
         ["appearance_header"] = "Išvaizda",
 
         // FANS WINDOW
-        ["fans_title"] = "Ventiliatoriai ir maitinimas",
+        ["fans_title"] = "Aušintuvai ir galia",
         ["fan_curves"] = "Ventiliatorių kreivės",
         ["manual_fan_control"] = "Rankinis ventiliatorių valdymas (eksperimentinis)",
         ["manual_fan_hint"] = "Kas sekundę per EC nustato ventiliatorių galią pagal jūsų kreives, tuo pačiu keliu kaip MyASUS ventiliatorių testas. Skirta TUF FA506/FA507/FX506/FX507 ir panašiems modeliams, kurių programinė aparatinė įranga nepalaiko kreivių. Veikia kiekvienam režimui kartu su Automatiškai taikyti ventiliatorių lange. Reikia root per gpu-helper. Išjungus arba uždarius programą ventiliatoriai grįžta BIOS valdymui.",
         ["manual_fan_unsupported"] = "Šio modelio programinė aparatinė įranga neturi ventiliatorių valdymo sąsajos",
         ["fan_drag_all"] = "Laikykite Shift, kad vilktumėte visus taškus kartu",
         ["reset"] = "Atstatyti",
+        ["factory_defaults"] = "Numatytieji",
+        ["apply_fan_curve"] = "Taikyti kreivę",
         ["disable"] = "Išjungti",
-        ["auto_apply"] = "Automatiškai taikyti",
         ["cpu_fan"] = "CPU ventiliatorius",
         ["gpu_fan"] = "GPU ventiliatorius",
         ["mid_fan"] = "Vidurinis ventiliatorius",
@@ -521,7 +522,7 @@ public static class Lithuanian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Automatiškai taikyti maitinimo ribas pakeitus režimą",
+        ["apply_power_limits"] = "Taikyti galios ribas",
         ["firmware_control"] = "Programinės aparatinės įrangos valdymas",
 
         ["optimal_brightness_label"] = "Optimalus ekrano ryškumas",

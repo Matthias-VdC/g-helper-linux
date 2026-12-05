@@ -439,15 +439,16 @@ public static class Italian
         ["appearance_header"] = "Aspetto",
 
         // FANS WINDOW
-        ["fans_title"] = "Ventole e alimentazione",
+        ["fans_title"] = "Alimentazione e Ventole",
         ["fan_curves"] = "Curve delle ventole",
         ["manual_fan_control"] = "Controllo manuale delle ventole (sperimentale)",
         ["manual_fan_hint"] = "Imposta la potenza delle ventole tramite l'EC ogni secondo seguendo le tue curve, lo stesso percorso del test ventole di MyASUS. Per TUF FA506/FA507/FX506/FX507 e modelli simili il cui firmware non supporta le curve. Attivo per modalità insieme ad Applicazione automatica nella finestra ventole. Richiede root tramite gpu-helper. Le ventole tornano al BIOS quando disattivato o alla chiusura dell'app.",
         ["manual_fan_unsupported"] = "Il firmware di questo modello non ha un'interfaccia di controllo delle ventole",
         ["fan_drag_all"] = "Tieni premuto Maiusc per trascinare tutti i punti insieme",
         ["reset"] = "Ripristina",
+        ["factory_defaults"] = "Valori Predefiniti",
+        ["apply_fan_curve"] = "Applica Curve Ventola",
         ["disable"] = "Disattiva",
-        ["auto_apply"] = "Applicazione automatica",
         ["cpu_fan"] = "Ventola CPU",
         ["gpu_fan"] = "Ventola GPU",
         ["mid_fan"] = "Ventola centrale",
@@ -456,7 +457,7 @@ public static class Italian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Applica automaticamente i limiti di potenza al cambio modalità",
+        ["apply_power_limits"] = "Applica Limiti di Potenza",
         ["firmware_control"] = "Controllo firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

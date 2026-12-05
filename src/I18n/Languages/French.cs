@@ -439,15 +439,16 @@ public static class French
         ["appearance_header"] = "Apparence",
 
         // FANS WINDOW
-        ["fans_title"] = "Ventilateurs & Alimentation",
+        ["fans_title"] = "Ventilateurs + Puissance",
         ["fan_curves"] = "Courbes de ventilateurs",
         ["manual_fan_control"] = "Contrôle manuel des ventilateurs (expérimental)",
         ["manual_fan_hint"] = "Règle la puissance des ventilateurs via l'EC chaque seconde selon vos courbes, par le même chemin que le test de ventilateurs MyASUS. Pour les TUF FA506/FA507/FX506/FX507 et modèles similaires dont le firmware ne gère pas les courbes. Actif par mode avec Application auto dans la fenêtre Ventilateurs. Nécessite root via gpu-helper. Les ventilateurs reviennent au BIOS à la désactivation ou à la fermeture de l'application.",
         ["manual_fan_unsupported"] = "Le firmware de ce modèle n'a pas d'interface de contrôle des ventilateurs",
         ["fan_drag_all"] = "Maintenez Maj pour déplacer tous les points ensemble",
         ["reset"] = "Réinitialiser",
+        ["factory_defaults"] = "Paramètres d'usine",
+        ["apply_fan_curve"] = "Appliquer la courbe",
         ["disable"] = "Désactiver",
-        ["auto_apply"] = "Application auto",
         ["cpu_fan"] = "Ventilateur CPU",
         ["gpu_fan"] = "Ventilateur GPU",
         ["mid_fan"] = "Ventilateur central",
@@ -456,7 +457,7 @@ public static class French
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Appliquer automatiquement les limites de puissance au changement de mode",
+        ["apply_power_limits"] = "Appliquer les limites",
         ["firmware_control"] = "Contrôle firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

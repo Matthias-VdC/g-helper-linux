@@ -635,9 +635,26 @@ public partial class FansWindow : Window
         labelGpuOcWarning.IsVisible = true;
     }
 
+    private static string? ReadCpuName()
+    {
+        try
+        {
+            var line = File.ReadLines("/proc/cpuinfo").FirstOrDefault(l => l.StartsWith("model name", StringComparison.Ordinal));
+            return line?.Split(':', 2)[1].Trim();
+        }
+        catch { return null; }
+    }
+
     private void ApplyLabels()
     {
-        headerFanCurves.Text = Labels.Get("fan_curves");
+        // Windows: "BIOS Fan Curves", title "Fans and Power - <CPU name>".
+        headerFanCurves.Text = "BIOS " + Labels.Get("fan_curves");
+        var cpuName = ReadCpuName();
+        Title = string.IsNullOrEmpty(cpuName) ? Labels.Get("fans_title") : $"{Labels.Get("fans_title")} - {cpuName}";
+        bool amd = cpuName?.Contains("AMD", StringComparison.OrdinalIgnoreCase) == true;
+        labelPL1Label.Text = amd ? "SPL (CPU sustained)" : "PL1 (CPU sustained)";
+        labelPL2Label.Text = amd ? "sPPT (CPU long boost)" : "PL2 (CPU long boost)";
+        labelFpptLabel.Text = "fPPT (CPU short boost)";
         InitModeCombo();
         Avalonia.Controls.ToolTip.SetTip(checkApplyFans, Labels.Get("auto_apply_fans_tooltip"));
         Avalonia.Controls.ToolTip.SetTip(checkApplyPower, Labels.Get("auto_apply_power_tooltip"));

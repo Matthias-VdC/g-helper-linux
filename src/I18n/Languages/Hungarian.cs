@@ -439,15 +439,16 @@ public static class Hungarian
         ["appearance_header"] = "Megjelenés",
 
         // FANS WINDOW
-        ["fans_title"] = "Ventilátorok és teljesítmény",
+        ["fans_title"] = "Ventilátor és energia",
         ["fan_curves"] = "Ventilátor görbék",
         ["manual_fan_control"] = "Kézi ventilátorvezérlés (kísérleti)",
         ["manual_fan_hint"] = "Másodpercenként az EC-n keresztül állítja a ventilátorok teljesítményét a görbéid szerint, ugyanazon az úton, mint a MyASUS ventilátorteszt. TUF FA506/FA507/FX506/FX507 és hasonló, görbetámogatás nélküli firmware-rel rendelkező modellekhez. Módonként aktív az Auto-alkalmaz opcióval a ventilátor ablakban. Root szükséges a gpu-helper által. Kikapcsoláskor vagy az app bezárásakor a ventilátorok visszakerülnek a BIOS-hoz.",
         ["manual_fan_unsupported"] = "Ennek a modellnek a firmware-e nem kínál ventilátorvezérlő felületet",
         ["fan_drag_all"] = "Tartsa lenyomva a Shift billentyűt az összes pont együttes húzásához",
         ["reset"] = "Visszaállítás",
+        ["factory_defaults"] = "Gyári alapértékek",
+        ["apply_fan_curve"] = "Ventigörbe használata",
         ["disable"] = "Letiltás",
-        ["auto_apply"] = "Auto-alkalmaz",
         ["cpu_fan"] = "CPU ventilátor",
         ["gpu_fan"] = "GPU ventilátor",
         ["mid_fan"] = "Középső ventilátor",
@@ -456,7 +457,7 @@ public static class Hungarian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Teljesítmény korlátok automatikus alkalmazása mód váltáskor",
+        ["apply_power_limits"] = "Teljesítménykorlátok alkalmazása",
         ["firmware_control"] = "Firmware vezérlés",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

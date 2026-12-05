@@ -507,15 +507,16 @@ public static class English
         ["appearance_header"] = "Appearance",
 
         // FANS WINDOW
-        ["fans_title"] = "Fans & Power",
+        ["fans_title"] = "Fans and Power",
         ["fan_curves"] = "Fan Curves",
         ["manual_fan_control"] = "Manual fan control (experimental)",
         ["manual_fan_hint"] = "Sets fan duty through the EC every second along your curves, the same path MyASUS fan test uses. For TUF FA506/FA507/FX506/FX507 and similar models whose firmware has no fan curve support. Active per mode together with Auto-apply in the Fans window. Needs root via gpu-helper. Fans return to BIOS control when off or when the app exits.",
         ["manual_fan_unsupported"] = "Firmware on this model has no fan control interface",
         ["fan_drag_all"] = "Hold Shift to drag all points together",
         ["reset"] = "Reset",
+        ["factory_defaults"] = "Factory Defaults",
+        ["apply_fan_curve"] = "Apply Fan Curve",
         ["disable"] = "Disable",
-        ["auto_apply"] = "Auto-apply",
         ["cpu_fan"] = "CPU Fan",
         ["gpu_fan"] = "GPU Fan",
         ["mid_fan"] = "Mid Fan",
@@ -524,7 +525,7 @@ public static class English
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Auto-apply power limits on mode change",
+        ["apply_power_limits"] = "Apply Power Limits",
         ["firmware_control"] = "Firmware control",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

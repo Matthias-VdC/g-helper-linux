@@ -442,15 +442,16 @@ public static class Indonesian
         ["appearance_header"] = "Tampilan",
 
         // FANS WINDOW
-        ["fans_title"] = "Kipas & Daya",
+        ["fans_title"] = "Kipas dan Daya",
         ["fan_curves"] = "Kurva Kipas",
         ["manual_fan_control"] = "Kontrol kipas manual (eksperimental)",
         ["manual_fan_hint"] = "Mengatur duty kipas melalui EC setiap detik mengikuti kurva Anda, jalur yang sama dengan uji kipas MyASUS. Untuk TUF FA506/FA507/FX506/FX507 dan model serupa yang firmware-nya tidak mendukung kurva kipas. Aktif per mode bersama Terapkan otomatis di jendela kipas. Memerlukan root melalui gpu-helper. Kipas kembali ke kendali BIOS saat dimatikan atau aplikasi ditutup.",
         ["manual_fan_unsupported"] = "Firmware model ini tidak memiliki antarmuka kontrol kipas",
         ["fan_drag_all"] = "Tahan Shift untuk menyeret semua titik bersamaan",
         ["reset"] = "Reset",
+        ["factory_defaults"] = "Setelan Pabrik",
+        ["apply_fan_curve"] = "Terapkan Fan Curve",
         ["disable"] = "Nonaktifkan",
-        ["auto_apply"] = "Terapkan otomatis",
         ["cpu_fan"] = "Kipas CPU",
         ["gpu_fan"] = "Kipas GPU",
         ["mid_fan"] = "Kipas Tengah",
@@ -459,7 +460,7 @@ public static class Indonesian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "Boost CPU",
-        ["auto_apply_power_limits"] = "Terapkan batas daya otomatis saat ganti mode",
+        ["apply_power_limits"] = "Terapkan Batas Daya",
         ["firmware_control"] = "Kontrol firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

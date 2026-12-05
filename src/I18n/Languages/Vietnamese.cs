@@ -439,15 +439,16 @@ public static class Vietnamese
         ["appearance_header"] = "Giao diện",
 
         // FANS WINDOW
-        ["fans_title"] = "Quạt & Nguồn",
+        ["fans_title"] = "Quạt và Công suất",
         ["fan_curves"] = "Đường cong quạt",
         ["manual_fan_control"] = "Điều khiển quạt thủ công (thử nghiệm)",
         ["manual_fan_hint"] = "Đặt công suất quạt qua EC mỗi giây theo đường cong của bạn, cùng đường đi với bài kiểm tra quạt của MyASUS. Dành cho TUF FA506/FA507/FX506/FX507 và các mẫu tương tự có firmware không hỗ trợ đường cong quạt. Hoạt động theo từng chế độ cùng Tự động áp dụng trong cửa sổ quạt. Cần root qua gpu-helper. Quạt trở về BIOS điều khiển khi tắt hoặc thoát ứng dụng.",
         ["manual_fan_unsupported"] = "Firmware của mẫu máy này không có giao diện điều khiển quạt",
         ["fan_drag_all"] = "Giữ Shift để kéo tất cả các điểm cùng lúc",
         ["reset"] = "Đặt lại",
+        ["factory_defaults"] = "Đặt về mặc định",
+        ["apply_fan_curve"] = "Áp dụng Đường cong quạt",
         ["disable"] = "Tắt",
-        ["auto_apply"] = "Tự động áp dụng",
         ["cpu_fan"] = "Quạt CPU",
         ["gpu_fan"] = "Quạt GPU",
         ["mid_fan"] = "Quạt giữa",
@@ -456,7 +457,7 @@ public static class Vietnamese
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Tự động áp dụng giới hạn công suất khi đổi chế độ",
+        ["apply_power_limits"] = "Áp dụng Giới hạn công suất",
         ["firmware_control"] = "Điều khiển firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

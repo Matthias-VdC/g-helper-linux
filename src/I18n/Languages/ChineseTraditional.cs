@@ -442,15 +442,16 @@ public static class ChineseTraditional
         ["appearance_header"] = "外觀",
 
         // FANS WINDOW
-        ["fans_title"] = "風扇與功率",
+        ["fans_title"] = "風扇和電源",
         ["fan_curves"] = "風扇曲線",
         ["manual_fan_control"] = "手動風扇控制（實驗性）",
         ["manual_fan_hint"] = "每秒依你的曲線透過 EC 直接設定風扇占空比，與 MyASUS 風扇測試相同的路徑。適用於 TUF FA506/FA507/FX506/FX507 及韌體不支援風扇曲線的類似機型。依模式生效，需搭配風扇視窗中的自動套用。需透過 gpu-helper 取得 root 權限。關閉或結束應用程式後風扇交還 BIOS 控制。",
         ["manual_fan_unsupported"] = "此機型韌體沒有風扇控制介面",
         ["fan_drag_all"] = "按住 Shift 拖曳所有點",
         ["reset"] = "重設",
+        ["factory_defaults"] = "恢復原廠設定",
+        ["apply_fan_curve"] = "套用風扇曲線",
         ["disable"] = "停用",
-        ["auto_apply"] = "自動套用",
         ["cpu_fan"] = "CPU 風扇",
         ["gpu_fan"] = "GPU 風扇",
         ["mid_fan"] = "中間風扇",
@@ -459,7 +460,7 @@ public static class ChineseTraditional
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU 加速",
-        ["auto_apply_power_limits"] = "切換模式時自動套用功率限制",
+        ["apply_power_limits"] = "套用功率限制",
         ["firmware_control"] = "韌體控制",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

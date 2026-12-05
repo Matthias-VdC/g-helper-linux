@@ -439,15 +439,16 @@ public static class Polish
         ["appearance_header"] = "Wygląd",
 
         // FANS WINDOW
-        ["fans_title"] = "Wentylatory i zasilanie",
+        ["fans_title"] = "Wentylatory i moc",
         ["fan_curves"] = "Krzywe wentylatorów",
         ["manual_fan_control"] = "Ręczne sterowanie wentylatorami (eksperymentalne)",
         ["manual_fan_hint"] = "Co sekundę ustawia moc wentylatorów przez EC według twoich krzywych, tą samą drogą co test wentylatorów w MyASUS. Dla TUF FA506/FA507/FX506/FX507 i podobnych modeli, których firmware nie obsługuje krzywych. Aktywne per tryb razem z Auto-zastosuj w oknie wentylatorów. Wymaga root przez gpu-helper. Po wyłączeniu lub zamknięciu aplikacji wentylatory wracają pod kontrolę BIOS.",
         ["manual_fan_unsupported"] = "Firmware tego modelu nie ma interfejsu sterowania wentylatorami",
         ["fan_drag_all"] = "Przytrzymaj Shift, aby przeciągnąć wszystkie punkty razem",
         ["reset"] = "Resetuj",
+        ["factory_defaults"] = "Ustawienia fabryczne",
+        ["apply_fan_curve"] = "Zastosuj krzywe",
         ["disable"] = "Wyłącz",
-        ["auto_apply"] = "Auto-zastosuj",
         ["cpu_fan"] = "Wentylator CPU",
         ["gpu_fan"] = "Wentylator GPU",
         ["mid_fan"] = "Wentylator środkowy",
@@ -456,7 +457,7 @@ public static class Polish
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Automatycznie stosuj limity mocy przy zmianie trybu",
+        ["apply_power_limits"] = "Zastosuj limity",
         ["firmware_control"] = "Kontrola firmware",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

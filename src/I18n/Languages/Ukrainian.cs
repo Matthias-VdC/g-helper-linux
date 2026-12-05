@@ -439,15 +439,16 @@ public static class Ukrainian
         ["appearance_header"] = "Вигляд",
 
         // FANS WINDOW
-        ["fans_title"] = "Вентилятори та живлення",
+        ["fans_title"] = "Кулери та Потужність",
         ["fan_curves"] = "Криві вентиляторів",
         ["manual_fan_control"] = "Ручне керування вентиляторами (експериментально)",
         ["manual_fan_hint"] = "Щосекунди задає потужність вентиляторів через EC за вашими кривими, тим самим шляхом, що й тест вентиляторів MyASUS. Для TUF FA506/FA507/FX506/FX507 і подібних моделей, прошивка яких не підтримує криві. Діє за режимами разом з Авто-застосувати у вікні вентиляторів. Потребує root через gpu-helper. При вимкненні або виході з програми вентилятори повертаються під керування BIOS.",
         ["manual_fan_unsupported"] = "Прошивка цієї моделі не має інтерфейсу керування вентиляторами",
         ["fan_drag_all"] = "Утримуйте Shift, щоб перетягнути всі точки разом",
         ["reset"] = "Скинути",
+        ["factory_defaults"] = "Скинути",
+        ["apply_fan_curve"] = "Застосувати профілі кулерів",
         ["disable"] = "Вимкнути",
-        ["auto_apply"] = "Авто-застосувати",
         ["cpu_fan"] = "Вентилятор CPU",
         ["gpu_fan"] = "Вентилятор GPU",
         ["mid_fan"] = "Середній вентилятор",
@@ -456,7 +457,7 @@ public static class Ukrainian
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Автоматично застосовувати ліміти потужності при зміні режиму",
+        ["apply_power_limits"] = "Застосувати потужність",
         ["firmware_control"] = "Контроль прошивки",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

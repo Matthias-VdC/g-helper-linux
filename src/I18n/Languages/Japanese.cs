@@ -442,15 +442,16 @@ public static class Japanese
         ["appearance_header"] = "外観",
 
         // FANS WINDOW
-        ["fans_title"] = "ファン & 電力",
+        ["fans_title"] = "ファンとパワー",
         ["fan_curves"] = "ファンカーブ",
         ["manual_fan_control"] = "手動ファン制御（実験的）",
         ["manual_fan_hint"] = "毎秒カーブに従って EC 経由でファンのデューティを設定します。MyASUS のファンテストと同じ経路です。ファームウェアがファンカーブに対応しない TUF FA506/FA507/FX506/FX507 などの機種向け。ファンウィンドウの自動適用と併せてモードごとに有効。gpu-helper 経由で root が必要。オフにするかアプリを終了すると BIOS 制御に戻ります。",
         ["manual_fan_unsupported"] = "このモデルのファームウェアにはファン制御インターフェースがありません",
         ["fan_drag_all"] = "Shift を押しながらドラッグですべてのポイントを一括移動",
         ["reset"] = "リセット",
+        ["factory_defaults"] = "出荷時のデフォルト設定",
+        ["apply_fan_curve"] = "ファンカーブの適用",
         ["disable"] = "無効化",
-        ["auto_apply"] = "自動適用",
         ["cpu_fan"] = "CPU ファン",
         ["gpu_fan"] = "GPU ファン",
         ["mid_fan"] = "中間ファン",
@@ -459,7 +460,7 @@ public static class Japanese
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU ブースト",
-        ["auto_apply_power_limits"] = "モード変更時に電力制限を自動適用",
+        ["apply_power_limits"] = "電力制限を適用する",
         ["firmware_control"] = "ファームウェア制御",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",

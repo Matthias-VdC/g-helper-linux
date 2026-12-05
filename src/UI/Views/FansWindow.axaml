@@ -52,41 +52,45 @@
                                 <StackPanel x:Name="panelTdpPresets" Orientation="Horizontal"
                                             Spacing="6" Margin="0,0,0,8" IsVisible="False" />
 
-                                <Grid ColumnDefinitions="100,*,35" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="{i18n:Label cpu_pl1}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <Slider Grid.Column="1" x:Name="sliderPL1"
+                                <!-- Windows: label left, bold value right, slider below. -->
+                                <StackPanel Margin="0,6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="{i18n:Label cpu_pl1}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" x:Name="labelPL1" Classes="value" FontWeight="Bold"
+                                                   Text="45W" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Slider x:Name="sliderPL1"
                                             Minimum="5" Maximum="120" Value="45"
                                             TickFrequency="5"
                                             ValueChanged="SliderPL1_ValueChanged" />
-                                    <TextBlock Grid.Column="2" x:Name="labelPL1" Classes="value"
-                                               Text="45W" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
-                                </Grid>
+                                </StackPanel>
 
-                                <Grid ColumnDefinitions="100,*,45" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="{i18n:Label cpu_pl2}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <Slider Grid.Column="1" x:Name="sliderPL2"
+                                <StackPanel Margin="0,6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="{i18n:Label cpu_pl2}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" x:Name="labelPL2" Classes="value" FontWeight="Bold"
+                                                   Text="65W" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Slider x:Name="sliderPL2"
                                             Minimum="5" Maximum="150" Value="65"
                                             TickFrequency="5"
                                             ValueChanged="SliderPL2_ValueChanged" />
-                                    <TextBlock Grid.Column="2" x:Name="labelPL2" Classes="value"
-                                               Text="65W" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
-                                </Grid>
+                                </StackPanel>
 
-                                <Grid x:Name="gridFppt" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelFpptLabel" Text="{i18n:Label cpu_fppt}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <Slider Grid.Column="1" x:Name="sliderFppt"
+                                <StackPanel x:Name="gridFppt" IsVisible="False" Margin="0,6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" x:Name="labelFpptLabel" Text="{i18n:Label cpu_fppt}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" x:Name="labelFppt" Classes="value" FontWeight="Bold"
+                                                   Text="65W" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Slider x:Name="sliderFppt"
                                             Minimum="5" Maximum="150" Value="65"
                                             TickFrequency="5"
                                             ValueChanged="SliderFppt_ValueChanged" />
-                                    <TextBlock Grid.Column="2" x:Name="labelFppt" Classes="value"
-                                               Text="65W" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
-                                </Grid>
+                                </StackPanel>
 
                                 <Grid ColumnDefinitions="100,*" Margin="0,8,0,0">
                                     <TextBlock Grid.Column="0" x:Name="labelCpuBoostLabel" Text="{i18n:Label cpu_boost}"
@@ -100,7 +104,7 @@
                                 </Grid>
 
                                 <CheckBox x:Name="checkApplyPower"
-                                          Content="{i18n:Label auto_apply_power_limits}"
+                                          Content="{i18n:Label apply_power_limits}"
                                           ToolTip.Tip=""
                                           Margin="0,8,0,0"
                                            IsCheckedChanged="CheckApplyPower_Changed" />
@@ -533,7 +537,7 @@
         </Border>
 
         <!-- ============ RIGHT COLUMN: panelFans ============ -->
-        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto">
 
             <!-- HEADER -->
             <Border Grid.Row="0" Classes="panel-header" Margin="10,10,10,5">
@@ -543,18 +547,6 @@
                         <ComboBox x:Name="comboMode" Width="200" Height="28"
                                   VerticalAlignment="Center"
                                   SelectionChanged="ComboMode_Changed" />
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,2,0,0">
-                        <Button x:Name="buttonApplyFans" Classes="ghelper"
-                                Content="{i18n:Label apply}" Click="ButtonApplyFans_Click" />
-                        <Button x:Name="buttonReset" Classes="ghelper"
-                                Content="{i18n:Label reset}" Click="ButtonReset_Click" />
-                        <Button x:Name="buttonDisable" Classes="ghelper"
-                                Content="{i18n:Label disable}" Click="ButtonDisable_Click" />
-                        <CheckBox x:Name="checkApplyFans"
-                                  Content="{i18n:Label auto_apply}" Margin="8,0,0,0"
-                                  VerticalAlignment="Center"
-                                  IsCheckedChanged="CheckApplyFans_Changed" />
                     </StackPanel>
                     <!-- experimental EC manual fan follower: live duties or a status key -->
                     <TextBlock x:Name="labelManualFanStatus" Classes="label-dim"
@@ -619,6 +611,26 @@
                     </Grid>
                 </StackPanel>
             </Border>
+
+
+            <!-- Windows footer: Factory Defaults on the left, Apply Fan Curve
+                 on the right. Apply/Disable are this port's manual controls. -->
+            <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" Margin="10,0,10,10">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="buttonReset" Classes="ghelper"
+                            Content="{i18n:Label factory_defaults}" Click="ButtonReset_Click" />
+                    <Button x:Name="buttonApplyFans" Classes="ghelper"
+                            Content="{i18n:Label apply}" Click="ButtonApplyFans_Click" />
+                    <Button x:Name="buttonDisable" Classes="ghelper"
+                            Content="{i18n:Label disable}" Click="ButtonDisable_Click" />
+                </StackPanel>
+                <Border Grid.Column="3" Classes="panel-header" Padding="8,4">
+                    <CheckBox x:Name="checkApplyFans"
+                              Content="{i18n:Label apply_fan_curve}"
+                              VerticalAlignment="Center"
+                              IsCheckedChanged="CheckApplyFans_Changed" />
+                </Border>
+            </Grid>
 
         </Grid>
 

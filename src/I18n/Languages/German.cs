@@ -439,15 +439,16 @@ public static class German
         ["appearance_header"] = "Darstellung",
 
         // FANS WINDOW
-        ["fans_title"] = "Lüfter & Leistung",
+        ["fans_title"] = "Lüfter und Leistung",
         ["fan_curves"] = "Lüfterkurven",
         ["manual_fan_control"] = "Manuelle Lüftersteuerung (experimentell)",
         ["manual_fan_hint"] = "Setzt jede Sekunde die Lüfterleistung über den EC nach deinen Kurven, auf demselben Weg wie der MyASUS-Lüftertest. Für TUF FA506/FA507/FX506/FX507 und ähnliche Modelle ohne Lüfterkurven-Unterstützung in der Firmware. Pro Modus aktiv zusammen mit Automatisch anwenden im Lüfterfenster. Benötigt root über gpu-helper. Beim Abschalten oder Beenden der App übernimmt wieder das BIOS.",
         ["manual_fan_unsupported"] = "Die Firmware dieses Modells hat keine Schnittstelle zur Lüftersteuerung",
         ["fan_drag_all"] = "Umschalttaste gedrückt halten, um alle Punkte gemeinsam zu ziehen",
         ["reset"] = "Zurücksetzen",
+        ["factory_defaults"] = "Werkseinstellungen",
+        ["apply_fan_curve"] = "Lüfterkurve anwenden",
         ["disable"] = "Deaktivieren",
-        ["auto_apply"] = "Automatisch anwenden",
         ["cpu_fan"] = "CPU-Lüfter",
         ["gpu_fan"] = "GPU-Lüfter",
         ["mid_fan"] = "Mittlerer Lüfter",
@@ -456,7 +457,7 @@ public static class German
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
         ["cpu_boost"] = "CPU Boost",
-        ["auto_apply_power_limits"] = "Leistungslimits automatisch bei Moduswechsel anwenden",
+        ["apply_power_limits"] = "Leistungsgrenzen anwenden",
         ["firmware_control"] = "Firmware-Steuerung",
 
         ["optimal_brightness_label"] = "Optimal Display Brightness",
