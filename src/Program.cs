@@ -22,11 +22,6 @@ class Program
             return;
         }
 
-        // Early-start systemd units (COSMIC autostart) may lack session vars;
-        // import them from the systemd user manager before anything reads them.
-        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP")))
-            Cosmic.ImportSessionEnvironment();
-
         SetGpuPreferenceEnv();
 
         // Last-resort logging: capture fatal exceptions to the log file before

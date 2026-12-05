@@ -708,30 +708,14 @@ public static class SysfsHelper
     /// <summary>Where the package installs gpu-helper (root-owned, named in sudoers).</summary>
     internal static string DefaultGpuHelperInstallPath => "/usr/lib/ghelper/gpu-helper";
 
-    private static string ResolveGpuHelperPath()
-    {
-        // NixOS: module puts a Nix-native gpu-helper on PATH
-        var nixPath = NixOS.ResolveGpuHelper();
-        if (nixPath != null)
-            return nixPath;
-
-        return DefaultGpuHelperInstallPath;
-    }
+    private static string ResolveGpuHelperPath() => DefaultGpuHelperInstallPath;
 
     public static string RyzenadjPath => ResolveRyzenadjPath();
 
     /// <summary>Where the package installs ryzenadj (root-owned, named in sudoers).</summary>
     internal static string DefaultRyzenadjInstallPath => "/usr/lib/ghelper/ryzenadj";
 
-    private static string ResolveRyzenadjPath()
-    {
-        // NixOS: module puts the nixpkgs ryzenadj on PATH
-        var nixPath = NixOS.ResolveRyzenadj();
-        if (nixPath != null)
-            return nixPath;
-
-        return DefaultRyzenadjInstallPath;
-    }
+    private static string ResolveRyzenadjPath() => DefaultRyzenadjInstallPath;
 
     internal static string ResolvePkexecPath(string? pathVariable)
     {

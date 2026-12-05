@@ -86,36 +86,9 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     /// <summary>
     /// Resolves the path to write into a <c>.desktop</c> <c>Exec=</c> field
-    /// (autostart entry and the application-menu entry both use this).
-    ///
-    /// When running from an AppImage, <see cref="GetExecutablePath"/> returns
-    /// something like <c>/tmp/.mount_GHelpeemfglL/usr/bin/ghelper</c> - a
-    /// FUSE mount that disappears the moment the AppImage process exits.
-    /// Writing that into a launcher entry breaks it on the next boot.
-    ///
-    /// AppImage's runtime sets the <c>APPIMAGE</c> env var to the original
-    /// <c>.AppImage</c> file path, which is what we actually want to launch.
-    /// We prefer that when present, falling back to the regular binary path
-    /// for direct-binary deployments (~/ghelper/ghelper, /usr/local/bin/ghelper).
-    ///
-    /// Must be called from the unprivileged process: pkexec strips the
-    /// environment, so <c>APPIMAGE</c> is not visible to the privileged writer.
+    /// (the autostart entry uses this).
     /// </summary>
-    internal static string ResolveLauncherExec()
-    {
-        // NixOS: store paths change on rebuild, use stable PATH name
-        var nixExec = NixOS.StableLauncherExec();
-        if (nixExec != null)
-            return nixExec;
-
-        var appImagePath = Environment.GetEnvironmentVariable("APPIMAGE");
-        if (!string.IsNullOrEmpty(appImagePath) && File.Exists(appImagePath))
-        {
-            Helpers.Logger.WriteLine($"Launcher exec: using APPIMAGE path {appImagePath}");
-            return appImagePath;
-        }
-        return GetExecutablePath();
-    }
+    internal static string ResolveLauncherExec() => GetExecutablePath();
 
     /// <summary>
     /// The resolved launcher path as a ready-to-write <c>Exec=</c> field value,
@@ -261,8 +234,6 @@ public class LinuxSystemIntegration : ISystemIntegration
                     return IsTouchpadEnabledKwin();
                 case "gnome-shell":
                     return IsTouchpadEnabledGnome();
-                case "cosmic":
-                    return IsTouchpadEnabledCosmic();
             }
         }
         return IsTouchpadEnabledXinput();
@@ -282,9 +253,6 @@ public class LinuxSystemIntegration : ISystemIntegration
                     return;
                 case "gnome-shell":
                     SetTouchpadEnabledGnome(enabled);
-                    return;
-                case "cosmic":
-                    SetTouchpadEnabledCosmic(enabled);
                     return;
             }
         }
@@ -471,45 +439,6 @@ public class LinuxSystemIntegration : ISystemIntegration
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine($"GNOME touchpad set failed: {ex.Message}");
-        }
-    }
-
-    // COSMIC Wayland: write config file, cosmic-comp watches it via inotify
-
-    private static readonly string CosmicTouchpadOverridePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-        ".config/cosmic/com.system76.CosmicComp/v1/input_touchpad_override");
-
-    private static bool? IsTouchpadEnabledCosmic()
-    {
-        try
-        {
-            if (!File.Exists(CosmicTouchpadOverridePath))
-                return true; // absent = enabled
-            var content = File.ReadAllText(CosmicTouchpadOverridePath).Trim().Trim('"');
-            return !content.Equals("ForceDisable", StringComparison.OrdinalIgnoreCase);
-        }
-        catch (Exception ex)
-        {
-            Helpers.Logger.WriteLine($"COSMIC touchpad state query failed: {ex.Message}");
-            return null;
-        }
-    }
-
-    private static void SetTouchpadEnabledCosmic(bool enabled)
-    {
-        try
-        {
-            string dir = Path.GetDirectoryName(CosmicTouchpadOverridePath)!;
-            if (!Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
-            string value = enabled ? "\"None\"" : "\"ForceDisable\"";
-            File.WriteAllText(CosmicTouchpadOverridePath, value);
-            Helpers.Logger.WriteLine($"Touchpad {(enabled ? "enabled" : "disabled")} via cosmic-config");
-        }
-        catch (Exception ex)
-        {
-            Helpers.Logger.WriteLine($"COSMIC touchpad set failed: {ex.Message}");
         }
     }
 

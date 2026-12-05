@@ -367,12 +367,6 @@ internal static class DgpuDriver
     /// </summary>
     internal static void ApplyVulkanIcd(bool dgpuAvailable)
     {
-        // NixOS: ICD/EGL vendor files live under /run/opengl-driver (read-only
-        // store), not /usr/share. The FHS paths don't exist and can't be
-        // renamed, so this is a no-op there.
-        if (NixOS.IsNixOS)
-            return;
-
         string verb = dgpuAvailable ? "show" : "hide";
         if (File.Exists(NvidiaVulkanIcd) || File.Exists(NvidiaVulkanIcd + "_inactive"))
             SysfsHelper.RunSudoOrPkexec(

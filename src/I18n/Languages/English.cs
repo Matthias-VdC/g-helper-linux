@@ -204,7 +204,7 @@ public static class English
         ["auto_screen_ac"] = "Auto: {0}Hz, overdrive on",
         ["auto_screen_battery"] = "Auto: {0}Hz, overdrive off",
         ["setup_required"] = "Setup Required",
-        ["udev_not_installed"] = "udev rules not installed. Run install.sh for full functionality (battery limit, fan control, etc.)",
+        ["udev_not_installed"] = "udev rules not installed. Install the g-helper-linux-fork package for full functionality (battery limit, fan control, etc.)",
 
         // SYSTEM TRAY
         ["tray_gpu_eco"] = "GPU: Eco (iGPU only)",

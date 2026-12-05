@@ -22,7 +22,7 @@ public static class GpuModuleTests
                 [".SetGpuMuxMode("] = new[] { "MuxLatch.cs", "FirmwareGpuBackend.cs" },
                 ["ghelper-gpu-block.conf"] = new[] { "GpuBootFiles.cs" },
                 ["50-ghelper-remove-dgpu.rules"] = new[] { "GpuBootFiles.cs" },
-                ["gpu-block-helper.sh\""] = new[] { "GpuBootFiles.cs", "Installer.cs", "NixOS.cs" },
+                ["gpu-block-helper.sh\""] = new[] { "GpuBootFiles.cs" },
             };
             foreach (var file in Directory.EnumerateFiles(Path.Combine(dir, "src"), "*.cs", SearchOption.AllDirectories))
             {

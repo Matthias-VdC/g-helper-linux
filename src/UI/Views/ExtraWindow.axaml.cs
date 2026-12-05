@@ -126,7 +126,6 @@ public partial class ExtraWindow : Window
         InitXgmPanel();
         InitNvidiaPowerdBattery();
         InitRenderModeCombo();
-        // NixOS updates through nixos-rebuild, which installs the latest release.
 
         // System Tray Icons
 

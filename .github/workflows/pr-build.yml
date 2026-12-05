@@ -34,21 +34,6 @@ jobs:
       - name: Run GpuModeController scenarios
         run: dotnet run -c Debug --project tests/GHelper.Linux.Tests
 
-  nix-build:
-    name: NixOS package build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-
-      # Full build: catches stale deps.json, SDK fallback-package collisions
-      # and fetchNupkg patchelf breakage that a plain dotnet restore misses.
-      - name: Build ghelper flake package
-        run: nix build ./nixos#ghelper
-
   bash-tests:
     name: Boot script scenario tests
     runs-on: ubuntu-latest

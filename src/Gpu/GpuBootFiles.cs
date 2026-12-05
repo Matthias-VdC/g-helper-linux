@@ -555,15 +555,6 @@ internal static class GpuBootFiles
             return _cachedHelperPath;
         _helperPathScanned = true;
 
-        // NixOS: module puts gpu-block-helper.sh on PATH
-        var nixPath = NixOS.ResolveGpuBlockHelper();
-        if (nixPath != null)
-        {
-            _cachedHelperPath = nixPath;
-            Logger.WriteLine($"GPUModeControl: GPU block helper found at {nixPath} (NixOS)");
-            return nixPath;
-        }
-
         foreach (var path in HelperSearchPaths)
         {
             if (File.Exists(path))
