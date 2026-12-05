@@ -94,18 +94,16 @@ public class ModeControl
     }
 
     private readonly object _setLock = new();
+    private int _modeGeneration;
+    private int _appliedMode = -1;
 
     /// <summary>
-    /// Set performance mode and apply all associated settings.
+    /// Set performance mode and apply all associated settings. Like Windows
+    /// ModeControl: config and toast first (callers refresh their buttons right
+    /// after), hardware on a background worker. A newer switch supersedes one
+    /// that has not started writing yet, so rapid presses do not interleave.
     /// </summary>
     public void SetPerformanceMode(int mode = -1, bool notify = false, bool persist = true)
-    {
-        // Serialized: startup applies the saved mode off the UI thread.
-        lock (_setLock)
-            SetPerformanceModeLocked(mode, notify, persist);
-    }
-
-    private void SetPerformanceModeLocked(int mode, bool notify, bool persist)
     {
         int oldMode = Modes.GetCurrent();
         if (mode < 0)
@@ -114,6 +112,34 @@ public class ModeControl
             mode = 0;
 
         Modes.SetCurrent(mode, persist);
+        if (notify)
+            UI.Views.ToastWindow.Run(Modes.GetName(mode));
+
+        int generation = Interlocked.Increment(ref _modeGeneration);
+        _modeTask = Task.Run(() =>
+        {
+            lock (_setLock)
+            {
+                if (generation != Volatile.Read(ref _modeGeneration))
+                {
+                    Helpers.Logger.WriteLine($"SetPerformanceMode: {Modes.GetName(mode)} superseded before apply");
+                    return;
+                }
+                try
+                {
+                    ApplyPerformanceModeLocked(mode, _appliedMode >= 0 ? _appliedMode : oldMode);
+                    _appliedMode = mode;
+                }
+                catch (Exception ex)
+                {
+                    Helpers.Logger.WriteLine("SetPerformanceMode apply failed", ex);
+                }
+            }
+        });
+    }
+
+    private void ApplyPerformanceModeLocked(int mode, int oldMode)
+    {
         int baseMode = Modes.GetBase(mode);
         int oldBaseMode = Modes.GetBase(oldMode);
 
@@ -210,7 +236,8 @@ public class ModeControl
         //   reset curves
         // The final write ensures curves are authoritative after all other
         // EC interactions settle.
-        _modeTask = Task.Run(async () =>
+        // Runs inside the worker that holds _setLock, so the next switch waits for it.
+        Task.Run(async () =>
         {
             // If reset was needed, wait for firmware to process the bounce
             if (needsReset)
@@ -286,12 +313,7 @@ public class ModeControl
             { ModeApplied?.Invoke(mode); }
             catch (Exception ex) { Helpers.Logger.WriteLine("ModeApplied handler threw", ex); }
 
-        });
-
-        if (notify)
-        {
-            UI.Views.ToastWindow.Run(Modes.GetName(mode));
-        }
+        }).Wait();
     }
 
     /// <summary>
