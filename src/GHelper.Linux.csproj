@@ -60,18 +60,6 @@
   <ItemGroup>
     <AvaloniaResource Include="UI\Assets\**" />
     <AvaloniaResource Include="UI\Styles\**" />
-    <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="GHelper.Linux.CHANGELOG.md" Condition="Exists('..\CHANGELOG.md')" />
-
-    <!-- Installer assets: the static files install.sh and the app write onto
-         the system. Embedded here so the running binary can self-provision/repair
-         them (see src/Install/Installer.cs). gpu-helper is embedded separately
-         in the EmbedNativeLibraries target since it is a build artifact. -->
-    <EmbeddedResource Include="../install/90-ghelper.rules" LogicalName="90-ghelper.rules" Condition="Exists('../install/90-ghelper.rules')" />
-    <EmbeddedResource Include="../install/gpu-block-helper.sh" LogicalName="gpu-block-helper.sh" Condition="Exists('../install/gpu-block-helper.sh')" />
-    <EmbeddedResource Include="../install/ghelper-gpu-boot.sh" LogicalName="ghelper-gpu-boot.sh" Condition="Exists('../install/ghelper-gpu-boot.sh')" />
-    <EmbeddedResource Include="../install/ghelper-gpu-boot.service" LogicalName="ghelper-gpu-boot.service" Condition="Exists('../install/ghelper-gpu-boot.service')" />
-    <EmbeddedResource Include="../install/ghelper.desktop" LogicalName="ghelper.desktop" Condition="Exists('../install/ghelper.desktop')" />
-    <EmbeddedResource Include="../install/ghelper.png" LogicalName="ghelper.png" Condition="Exists('../install/ghelper.png')" />
   </ItemGroup>
 
   <!--
@@ -88,10 +76,6 @@
       <!-- wlr-randr: Wayland display tool (vendored v0.5.0, MIT license).
            Built by build.sh before dotnet publish. Only embedded if the binary exists. -->
       <EmbeddedResource Include="../vendor/wlr-randr/wlr-randr" Condition="Exists('../vendor/wlr-randr/wlr-randr')" LogicalName="wlr-randr" />
-      <EmbeddedResource Include="../vendor/gpu-helper/gpu-helper" LogicalName="gpu-helper" />
-      <!-- ryzenadj: upstream RyzenAdj CLI (static musl build from GitHub
-           releases, vendored in git). Updated via scripts/update-ryzenadj.sh. -->
-      <EmbeddedResource Include="../vendor/ryzenadj/ryzenadj" Condition="Exists('../vendor/ryzenadj/ryzenadj')" LogicalName="ryzenadj" />
     </ItemGroup>
   </Target>
 

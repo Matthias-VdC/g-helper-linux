@@ -29,13 +29,6 @@ class Program
 
         SetGpuPreferenceEnv();
 
-        var rc = ResourceExtractorCli.TryDispatch(args);
-        if (rc.HasValue)
-        {
-            Environment.Exit(rc.Value);
-            return;
-        }
-
         // Last-resort logging: capture fatal exceptions to the log file before
         // the process dies (stderr is swallowed under Steam game mode).
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>

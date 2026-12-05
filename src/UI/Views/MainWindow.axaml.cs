@@ -2630,11 +2630,60 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Open Updates on the system files, scrolled to the eBPF rows.</summary>
-    public void ShowUpdatesEbpfRows()
+    /// <summary>
+    /// The eBPF backend was picked but cannot run yet. The package installs
+    /// the helpers; what can still be missing is bpf in the kernel's LSM list
+    /// (gpu-helper's lsm-enable adds it to the boot loader, active after a
+    /// reboot) and libbpf. Shows what is missing and offers the LSM step.
+    /// </summary>
+    public void ShowEbpfSetup()
     {
-        ButtonUpdates_Click(null, new RoutedEventArgs());
-        _updatesWindow?.FocusEbpfRows();
+        string reason = Gpu.Block.GpuBlockCapability.UnavailableKey();
+        if (reason.Length == 0)
+            return;
+
+        var text = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = Labels.Get(reason) };
+        var steps = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Gray, FontSize = 11 };
+        var result = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+        var enable = new Button { Content = "Add bpf to the kernel command line", IsVisible = reason == "gpu_block_unavail_lsm" };
+        var close = new Button { Content = "OK" };
+
+        if (reason == "gpu_block_unavail_lsm")
+            steps.Text = "Kernel parameter: " + Gpu.Block.GpuBlockSetup.ManualParameter();
+        else if (reason == "gpu_block_unavail_libbpf")
+            steps.Text = Gpu.Block.GpuBlockSetup.LibbpfInstallCommand() ?? "Install libbpf with your package manager.";
+
+        var dialog = new Window
+        {
+            Title = "eBPF",
+            Width = 440,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new StackPanel
+            {
+                Margin = new Avalonia.Thickness(16),
+                Spacing = 10,
+                Children =
+                {
+                    text, steps, result,
+                    new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8,
+                        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, Children = { enable, close } },
+                },
+            },
+        };
+        close.Click += (_, _) => dialog.Close();
+        enable.Click += async (_, _) =>
+        {
+            enable.IsEnabled = false;
+            // 5: written, active after a reboot.
+            var (_, stderr, rc) = await Task.Run(() => Platform.Linux.SysfsHelper.RunSudoOrPkexecEx(
+                Platform.Linux.SysfsHelper.GpuHelperPath, new[] { "lsm-enable" }));
+            result.Text = rc is 0 or 5 ? Labels.Get("gpu_block_unavail_reboot") : $"lsm-enable failed ({rc}): {stderr.Trim()}";
+            enable.IsVisible = rc is not (0 or 5);
+            enable.IsEnabled = true;
+        };
+        dialog.ShowDialog(this);
     }
 
     private void ButtonQuit_Click(object? sender, RoutedEventArgs e)

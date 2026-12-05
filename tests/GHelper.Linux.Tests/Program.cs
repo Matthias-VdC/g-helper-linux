@@ -31,8 +31,6 @@ public static class Program
             XrandrPanelTests.RunAll();
             HidPPDecodeTests.RunAll();
             NumberPadLayoutTests.RunAll();
-            BugReportTests.RunAll();
-            AppUpdateTests.RunAll();
             LenovoCatalogTests.RunAll();
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();

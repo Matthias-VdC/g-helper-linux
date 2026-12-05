@@ -18,6 +18,11 @@ post_upgrade() {
 
 pre_remove() {
     systemctl disable ghelper-gpu-boot.service 2>/dev/null
+    # eBPF dGPU block: detach the filter and undo G-Helper's kernel LSM change
+    # while the helper still exists (exit 5: reverted, active after a reboot).
+    /usr/lib/ghelper/gpu-helper bpf-block uninstall >/dev/null 2>&1
+    [ $? -eq 5 ] && echo ":: eBPF kernel setting reverted; reboot to finish."
+    rm -rf /sys/fs/bpf/ghelper 2>/dev/null
     return 0
 }
 

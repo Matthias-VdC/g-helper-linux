@@ -16,14 +16,12 @@ public partial class DevWindowsWindow : Window
         ("Updates", () => new UpdatesWindow()),
         ("Matrix", () => new MatrixWindow()),
         ("Battery Info", () => new BatteryInfoWindow()),
-        ("System Info", () => new SystemInfoWindow()),
         ("Nvidia Processes", () => new NvidiaProcessesWindow()),
         ("dGPU Apps", () => new GpuAppsWindow()),
         ("Fn Lock Remap", () => new FnLockWindow()),
         ("Handheld (Ally)", () => new HandheldWindow()),
         ("NumberPad", () => new NumberPadWindow()),
         ("Mouse", () => new MouseWindow()),
-        ("Changelog", () => new ChangelogWindow()),
     };
 
     public DevWindowsWindow()

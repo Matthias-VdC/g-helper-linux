@@ -3,30 +3,6 @@
 
 using GHelper.Linux.Platform;
 
-namespace GHelper.Linux.Install
-{
-    internal static class Installer
-    {
-        public static bool StartupWillPrompt => false;
-        public static void WaitForStartupDecision() { }
-    }
-}
-
-namespace GHelper.Linux.Platform.Linux
-{
-    partial class LinuxSystemIntegration
-    {
-        public sealed class PrivilegedSelf : IDisposable
-        {
-            public string Path { get; }
-            internal PrivilegedSelf(string path, string? tempCopy) => Path = path;
-            public void Dispose() { }
-        }
-
-        public static PrivilegedSelf ResolvePrivilegedSelf()
-            => new(Environment.ProcessPath ?? "/proc/self/exe", null);
-    }
-}
 
 namespace GHelper.Linux
 {

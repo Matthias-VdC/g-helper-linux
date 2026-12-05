@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.Install;
 using GHelper.Linux.Platform.Linux;
 
 namespace GHelper.Linux.Gpu.NVidia;
@@ -14,7 +13,6 @@ namespace GHelper.Linux.Gpu.NVidia;
 /// Sync state of the on-disk gpu-helper vs the copy embedded in this ghelper
 /// binary. Drives the startup self-update prompt.
 /// </summary>
-public enum HelperState { InSync, Stale, Missing }
 
 /// <summary>
 /// One process detected as a NVIDIA holder. Categories:
@@ -49,8 +47,6 @@ public static class NvidiaProcessScanner
     private static readonly int _selfPid = Environment.ProcessId;
 
     private static string HelperPath => SysfsHelper.GpuHelperPath;
-    private static volatile bool _helperChecked;
-    private static readonly object _helperLock = new();
 
     private static readonly object _privCacheLock = new();
     private static DateTime _privCacheTime = DateTime.MinValue;
@@ -327,133 +323,8 @@ public static class NvidiaProcessScanner
         return result;
     }
 
-    public static bool EnsureHelper()
-    {
-        // Cheap re-check on every call: a later install (via the startup
-        // system-files prompt or its Install/Repair button) is picked up at once.
-        if (File.Exists(HelperPath))
-            return true;
-        if (_helperChecked)
-            return false; // self-install already attempted/decided this process
-
-        // Don't race the startup system-files prompt's pkexec: wait for the user's
-        // decision first. No-op on the UI thread and once the decision is made, so
-        // this never blocks the thread showing the (modal) prompt. Done OUTSIDE
-        // the lock below so a long wait can't block UI-thread callers on the lock.
-        Installer.WaitForStartupDecision();
-
-        // The prompt may have just installed the helper.
-        if (File.Exists(HelperPath))
-            return true;
-
-        // When the startup prompt criteria were met, that prompt owns the
-        // gpu-helper install. It is still absent here => either it is mid-flight
-        // or the user declined; in both cases we must NOT fire a second, competing
-        // pkexec (the user's rule: the same check that shows the window cancels
-        // this self-install).
-        if (Installer.StartupWillPrompt)
-        {
-            _helperChecked = true;
-            Helpers.Logger.WriteLine(
-                "NvidiaProcessScanner: startup system-files prompt handles gpu-helper - skipping self-install pkexec");
-            return false;
-        }
-
-        // No prompt in play (check disabled, or no other problems): self-install,
-        // serialized so concurrent callers can't fire two pkexec dialogs.
-        lock (_helperLock)
-        {
-            if (File.Exists(HelperPath))
-                return true;
-            if (_helperChecked)
-                return false;
-            _helperChecked = true;
-            Helpers.Logger.WriteLine(
-                $"NvidiaProcessScanner: {HelperPath} not found - attempting pkexec self-install");
-            return RunPkexecInstall();
-        }
-    }
-
-    public static HelperState CheckHelper()
-    {
-        try
-        {
-            if (!File.Exists(HelperPath))
-                return HelperState.Missing;
-
-            using var res = typeof(NvidiaProcessScanner).Assembly
-                .GetManifestResourceStream("gpu-helper");
-            if (res == null)
-                return HelperState.InSync; // no embedded copy to compare against
-
-            using var sha = SHA256.Create();
-            byte[] embedded = sha.ComputeHash(res);
-            byte[] installed;
-            using (var fs = File.OpenRead(HelperPath))
-                installed = sha.ComputeHash(fs);
-
-            return embedded.AsSpan().SequenceEqual(installed)
-                ? HelperState.InSync
-                : HelperState.Stale;
-        }
-        catch (Exception ex)
-        {
-            Helpers.Logger.WriteLine($"NvidiaProcessScanner: CheckHelper failed: {ex.Message}");
-            return HelperState.InSync;
-        }
-    }
-
-    public static bool RunPkexecInstall()
-    {
-        // Under an AppImage, ProcessPath is inside the per-user FUSE mount which
-        // root cannot read; resolve a root-runnable copy (deleted on dispose,
-        // after pkexec returns).
-        using var self = LinuxSystemIntegration.ResolvePrivilegedSelf();
-        if (string.IsNullOrEmpty(self.Path) || !File.Exists(self.Path))
-        {
-            Helpers.Logger.WriteLine(
-                "NvidiaProcessScanner: cannot self-install scan helper - executable path unknown");
-            return false;
-        }
-
-        try
-        {
-            var psi = new System.Diagnostics.ProcessStartInfo
-            {
-                FileName = SysfsHelper.PkexecPath,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            };
-            psi.ArgumentList.Add(self.Path);
-            psi.ArgumentList.Add("--install-gpu-helper");
-            psi.ArgumentList.Add(Path.GetDirectoryName(HelperPath)!);
-
-            using var proc = System.Diagnostics.Process.Start(psi);
-            if (proc == null)
-                return false;
-
-            var stdout = proc.StandardOutput.ReadToEnd().Trim();
-            var stderr = proc.StandardError.ReadToEnd().Trim();
-            proc.WaitForExit(60000);
-
-            bool ok = File.Exists(HelperPath);
-            if (!string.IsNullOrEmpty(stdout))
-                Helpers.Logger.WriteLine($"NvidiaProcessScanner: install-gpu-helper: {stdout}");
-            if (!string.IsNullOrEmpty(stderr))
-                Helpers.Logger.WriteLine($"NvidiaProcessScanner: install-gpu-helper stderr: {stderr}");
-            Helpers.Logger.WriteLine(ok
-                ? "NvidiaProcessScanner: gpu-helper installed OK"
-                : $"NvidiaProcessScanner: gpu-helper install failed (exit {proc.ExitCode})");
-            return ok;
-        }
-        catch (Exception ex)
-        {
-            Helpers.Logger.WriteLine($"NvidiaProcessScanner: pkexec self-install exception: {ex.Message}");
-            return false;
-        }
-    }
+    /// <summary>gpu-helper is installed by the package; nothing to self-install.</summary>
+    public static bool EnsureHelper() => File.Exists(HelperPath);
 
     private static bool IsNvidiaDevice(string path)
         => path.StartsWith("/dev/nvidia", StringComparison.Ordinal);

@@ -179,20 +179,6 @@
                             <CheckBox x:Name="checkSilentStart" Content="{i18n:Label start_minimized}"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckSilentStart_Changed" />
-                            <CheckBox x:Name="checkSkipUpdatePrompt" Content="{i18n:Label skip_update_prompt_label}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckSkipUpdatePrompt_Changed" />
-                            <StackPanel x:Name="rowBetaChannel">
-                                <CheckBox x:Name="checkBetaChannel" Content="{i18n:Label beta_channel_label}"
-                                          Margin="0,4"
-                                          IsCheckedChanged="CheckBetaChannel_Changed" />
-                                <TextBlock x:Name="labelBetaChannelHint" Text="{i18n:Label beta_channel_hint}"
-                                           Classes="hint" Margin="24,0,0,4"
-                                           TextWrapping="Wrap" />
-                            </StackPanel>
-                            <CheckBox x:Name="checkSkipSysfilesPopup" Content="{i18n:Label sysfiles_skip_startup_label}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckSkipSysfilesPopup_Changed" />
                         </StackPanel>
                     </Border>
 
@@ -214,15 +200,6 @@
                             <Border Classes="panel-header" Margin="0,0,0,8">
                                 <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" />
                             </Border>
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkUdevPerMachine" Content="{i18n:Label udev_per_machine_label}"
-                                          Margin="0,4"
-                                          IsCheckedChanged="CheckUdevPerMachine_Changed" />
-                                <TextBlock x:Name="labelUdevPerMachineHint" Text="{i18n:Label udev_per_machine_hint}"
-                                           Classes="hint" Margin="24,0,0,4"
-                                           TextWrapping="Wrap" />
-                            </StackPanel>
 
                             <StackPanel>
                                 <Grid ColumnDefinitions="*,160" Margin="0,4">
@@ -253,31 +230,11 @@
                                        Text="Kernel: --" Margin="0,4,0,0" />
                             <TextBlock x:Name="labelAsusWmi" Classes="label-dim"
                                        Text="asus-wmi: --" Margin="0,4,0,0" />
-                            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                                <TextBlock Grid.Column="0" x:Name="labelFeatures" Classes="label-dim"
-                                           Text="" TextWrapping="Wrap" VerticalAlignment="Center" />
-                                <Button Grid.Column="1" x:Name="buttonSystemInfo" Classes="ghelper"
-                                        Height="28" VerticalAlignment="Center"
-                                        Click="ButtonSystemInfo_Click">
-                                    <TextBlock x:Name="labelSystemInfoMore" Text="{i18n:Label details}" FontSize="11" />
-                                </Button>
-                            </Grid>
+                            <TextBlock x:Name="labelFeatures" Classes="label-dim"
+                                       Text="" TextWrapping="Wrap" Margin="0,4,0,0" />
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerHelp" Classes="header" Text="{i18n:Label help}" />
-                            </Border>
-
-                            <Button x:Name="buttonDocs" Classes="ghelper" Height="28"
-                                    HorizontalAlignment="Left"
-                                    Click="ButtonDocs_Click">
-                                <TextBlock x:Name="labelDocs" Text="{i18n:Label documentation}" FontSize="11" />
-                            </Button>
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
 
                 <!-- POWER -->

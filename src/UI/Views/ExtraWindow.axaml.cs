@@ -128,8 +128,6 @@ public partial class ExtraWindow : Window
         InitNvidiaPowerdBattery();
         InitRenderModeCombo();
         // NixOS updates through nixos-rebuild, which installs the latest release.
-        rowBetaChannel.IsVisible = Helpers.AppUpdate.Enabled && !NixOS.IsNixOS;
-        checkSkipUpdatePrompt.IsVisible = Helpers.AppUpdate.Enabled;
 
         // System Tray Icons
 
@@ -1066,15 +1064,6 @@ public partial class ExtraWindow : Window
         // Silent start (minimized to tray)
         checkSilentStart.IsChecked = Helpers.AppConfig.Is("silent_start");
 
-        // Skip the system-files integrity popup at startup
-        checkSkipSysfilesPopup.IsChecked = Helpers.AppConfig.Is("sysfiles_skip_startup");
-
-        // Opt-in per-machine udev rules (filter by vendor / hardware, tighten
-        // uinput+i2c to uaccess+0660). Off by default writes the full template.
-        checkUdevPerMachine.IsChecked = Helpers.AppConfig.Is("udev_per_machine");
-
-        checkSkipUpdatePrompt.IsChecked = Helpers.AppConfig.Is("skip_update_prompt");
-        checkBetaChannel.IsChecked = Helpers.AppConfig.Is("beta_channel");
 
 
         // Disable OSD/notifications
@@ -1538,23 +1527,6 @@ public partial class ExtraWindow : Window
         Helpers.AppConfig.Set("silent_start", (checkSilentStart.IsChecked ?? false) ? 1 : 0);
     }
 
-    private void CheckSkipSysfilesPopup_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("sysfiles_skip_startup", (checkSkipSysfilesPopup.IsChecked ?? false) ? 1 : 0);
-    }
-
-    /// <summary>Toggle per-machine udev tailoring. Config-only; the file
-    /// is rewritten next time the user runs Fix in the Updates window
-    /// (or on the next startup integrity check).</summary>
-    private void CheckUdevPerMachine_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("udev_per_machine", (checkUdevPerMachine.IsChecked ?? false) ? 1 : 0);
-    }
-
     // Empty tag = Auto (Program.BuildX11Options picks EGL on Wayland, GLX on
     // Xorg). Backend names are technical labels, not translated.
     private void InitRenderModeCombo()
@@ -1589,22 +1561,6 @@ public partial class ExtraWindow : Window
             Helpers.AppConfig.Remove("render_mode");
         else
             Helpers.AppConfig.Set("render_mode", tag);
-    }
-
-    private void CheckSkipUpdatePrompt_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("skip_update_prompt", (checkSkipUpdatePrompt.IsChecked ?? false) ? 1 : 0);
-    }
-
-    private void CheckBetaChannel_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("beta_channel", (checkBetaChannel.IsChecked ?? false) ? 1 : 0);
-        // Offer the build of the new channel now, not at the next start.
-        UpdatesWindow.CheckForUpdateAtStartup(this);
     }
 
     private void CheckDisableOsd_Changed(object? sender, RoutedEventArgs e)
@@ -1946,7 +1902,6 @@ public partial class ExtraWindow : Window
         => OnEppComboChanged(1, comboEppTurbo);
 
     private BatteryInfoWindow? _batteryInfoWindow;
-    private SystemInfoWindow? _systemInfoWindow;
 
     private void ButtonBatteryInfo_Click(object? sender, RoutedEventArgs e)
     {
@@ -1966,27 +1921,6 @@ public partial class ExtraWindow : Window
 
     private void ButtonLogitechReceivers_Click(object? sender, RoutedEventArgs e)
         => ReceiverWindow.ShowOrActivate();
-
-    private const string DocsUrl = "https://g-helper-linux.elevatech.xyz/docs/";
-
-    private void ButtonDocs_Click(object? sender, RoutedEventArgs e)
-        => ChangelogRenderer.OpenInBrowser(DocsUrl);
-
-    private void ButtonSystemInfo_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_systemInfoWindow == null || !_systemInfoWindow.IsVisible)
-        {
-            _systemInfoWindow = new SystemInfoWindow();
-            if (Helpers.AppConfig.Is("topmost"))
-                _systemInfoWindow.Topmost = true;
-            Helpers.WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_systemInfoWindow);
-            _systemInfoWindow.Show();
-        }
-        else
-        {
-            _systemInfoWindow.Activate();
-        }
-    }
 
     // SYSTEM INFO
 
@@ -2316,10 +2250,10 @@ public partial class ExtraWindow : Window
         App.MainWindowInstance?.RefreshGpuModePublic();
         RunBackendCleanup(oldBackend, newBackend);
 
-        // Something is missing: show the Updates rows that add it.
+        // Something is missing: show what, and offer the step that adds it.
         string reason = Gpu.Block.GpuBlockCapability.UnavailableKey();
         if (newBackend == Gpu.GpuBackendKind.Ebpf && reason.Length > 0 && reason != "gpu_block_unavail_reboot")
-            App.MainWindowInstance?.ShowUpdatesEbpfRows();
+            App.MainWindowInstance?.ShowEbpfSetup();
     }
 
     /// <summary>Undo the old backend off the UI thread, then refresh the GPU panel.</summary>

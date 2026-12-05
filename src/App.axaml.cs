@@ -330,9 +330,7 @@ public class App : Application
 
                 GpuModeCtrl?.CacheDgpuSlotIfPresent();
 
-                // The system files prompt can make eBPF possible while the app owns the choice.
-                if (Gpu.GpuBackendChoice.RetryAutoDefault(Wmi, Gpu.Block.GpuBlockCapability.IsAvailable,
-                        Install.Installer.WaitForStartupDecision))
+                if (Gpu.GpuBackendChoice.RetryAutoDefault(Wmi, Gpu.Block.GpuBlockCapability.IsAvailable, () => { }))
                 {
                     SyncUdevMonitor();
                     RefreshTrayMenu();
@@ -410,12 +408,6 @@ public class App : Application
             // at startup and after every resume while the option is on.
             if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))
                 Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
-
-            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                Install.Installer.CheckAndPromptAtStartup(MainWindowInstance));
-
-            if (MainWindowInstance != null)
-                UI.Views.UpdatesWindow.CheckForUpdateAtStartup(MainWindowInstance);
 
             // Register Unix signal handlers for clean shutdown on SIGTERM/SIGINT
             // This prevents KDE/GNOME from hanging on logout/reboot

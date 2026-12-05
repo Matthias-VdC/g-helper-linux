@@ -569,7 +569,7 @@ test_contract_app_finds_installed_helper() {
     local first
     first=$(grep -A3 'HelperSearchPaths = new' "$GPU_MODE_CS" | grep -m1 -oE '"/[^"]+"' | tr -d '"')
     [[ "$first" == /usr/lib/ghelper/gpu-block-helper.sh ]] || { fail "app looks first at $first"; return 1; }
-    grep -q 'Dest = "/usr/lib/ghelper/gpu-block-helper.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the helper elsewhere"
+    grep -q 'install/gpu-block-helper.sh "$lib/gpu-block-helper.sh"' "$REPO_DIR/packaging/arch/PKGBUILD" || fail "the package installs the helper elsewhere"
 }
 
 test_contract_gpu_helper_path() {
@@ -583,7 +583,7 @@ test_contract_gpu_helper_path() {
 
 test_contract_boot_service_execstart() {
     grep -qx 'ExecStart=/usr/lib/ghelper/ghelper-gpu-boot.sh' "$INSTALL_DIR/ghelper-gpu-boot.service" || { fail "service ExecStart moved"; return 1; }
-    grep -q 'Dest = "/usr/lib/ghelper/ghelper-gpu-boot.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the boot script elsewhere"
+    grep -q 'install/ghelper-gpu-boot.sh "$lib/ghelper-gpu-boot.sh"' "$REPO_DIR/packaging/arch/PKGBUILD" || fail "the package installs the boot script elsewhere"
 }
 
 test_contract_boot_service_can_write_artifacts() {
@@ -596,49 +596,18 @@ test_contract_boot_service_can_write_artifacts() {
 }
 
 test_contract_sudoers_grant_both_helpers() {
-    grep -q 'IDS+=",udev_rules,kernel_modules,desktop,icon,sudoers"' "$INSTALL_DIR/install.sh" || { fail "install.sh does not apply the sudoers rule"; return 1; }
-    grep -q 'NOPASSWD: {GpuHelperDest}' "$REPO_DIR/src/Install/Installer.cs" || { fail "Repair sudoers has no gpu-helper line"; return 1; }
-    grep -q 'NOPASSWD: /usr/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair sudoers has no block helper line"
-}
-
-test_contract_root_never_runs_user_owned_binary() {
-    # /opt/ghelper belongs to the user; running its binary as root lets the user become root.
-    ! grep -nE '"\$INSTALL_DIR/ghelper" +--' "$INSTALL_DIR/install.sh" > "$SB/out" \
-        || fail "install.sh runs \$INSTALL_DIR/ghelper as root: $(cat "$SB/out")"
-}
-
-test_contract_work_dir_ignores_tmpdir() {
-    # Root runs the binary from the work dir; a kept $TMPDIR can point into a user-owned dir.
-    ! grep -nE 'mktemp -d *(\)|\|\||$)' "$INSTALL_DIR/install.sh" > "$SB/out" \
-        || fail "install.sh makes a work dir that follows \$TMPDIR: $(cat "$SB/out")"
-}
-
-test_contract_root_runs_only_root_owned_helper() {
-    # GpuHelperPath can resolve to the legacy user-owned /opt/ghelper copy.
-    ! grep -n 'Run(SysfsHelper.GpuHelperPath' "$REPO_DIR/src/Install/Installer.cs" > "$SB/out" \
-        || fail "Installer root half runs SysfsHelper.GpuHelperPath: $(cat "$SB/out")"
+    grep -qx 'ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/gpu-helper' "$REPO_DIR/packaging/arch/ghelper.sudoers" || { fail "sudoers has no gpu-helper line"; return 1; }
+    grep -qx 'ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/packaging/arch/ghelper.sudoers" || fail "sudoers has no block helper line"
 }
 
 test_contract_uninstall_reverts_ebpf() {
-    local f="$INSTALL_DIR/install.sh" nix
-    nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
-    grep -q 'gpu-helper bpf-block uninstall' <<<"$nix" || { fail "install.sh: NixOS uninstall keeps the eBPF filter"; return 1; }
-    [[ $(grep -c 'gpu-helper bpf-block uninstall' "$f") -ge 2 ]] || fail "install.sh: uninstall keeps the eBPF filter"
+    sed -n '/^pre_remove()/,/^}/p' "$REPO_DIR/packaging/arch/ghelper.install" | grep -q 'gpu-helper bpf-block uninstall' \
+        || fail "package removal keeps the eBPF filter"
 }
 
 test_contract_helper_syntax() {
     bash -n "$HELPER" > "$SB/out" 2>&1 || { fail "bash -n gpu-block-helper.sh"; return 1; }
     bash -n "$BOOT_SCRIPT" > "$SB/out" 2>&1 || fail "bash -n ghelper-gpu-boot.sh"
-}
-
-# -- install.sh dGPU detection ----------------------------------------------------
-# Runs install.sh's has_discrete_gpu with /sys moved into the sandbox. Exit code in RC.
-has_dgpu() {
-    local fn
-    fn=$(sed -n '/^has_discrete_gpu() {$/,/^}$/p' "$INSTALL_DIR/install.sh")
-    [[ -n "$fn" ]] || { echo "has_discrete_gpu not found in install.sh" > "$SB/out"; RC=2; return; }
-    (eval "${fn//\/sys\//$SB/sys/}" && has_discrete_gpu) > "$SB/out" 2>&1
-    RC=$?
 }
 
 # pci_dev <bdf> <vendor> <class> [boot_vga]
@@ -648,34 +617,6 @@ pci_dev() {
     echo "$2" > "$d/vendor"
     echo "$3" > "$d/class"
     [[ -z "${4:-}" ]] || echo "$4" > "$d/boot_vga"
-}
-
-test_install_dgpu_nvidia_on_bus() {
-    pci_dev 0000:00:02.0 0x8086 0x030000 1
-    pci_dev 0000:01:00.0 0x10de 0x030200
-    has_dgpu
-    expect_rc 0
-}
-
-test_install_dgpu_igpu_only() {
-    pci_dev 0000:00:02.0 0x8086 0x030000 1
-    has_dgpu
-    expect_rc 1
-}
-
-test_install_dgpu_asus_eco_armoury() {
-    # Issue #337: in Eco the dGPU is off the bus; asus-armoury still has dgpu_disable.
-    pci_dev 0000:00:02.0 0x8086 0x030000 1
-    put /sys/class/firmware-attributes/asus-armoury/attributes/dgpu_disable/current_value 1
-    has_dgpu
-    expect_rc 0
-}
-
-test_install_dgpu_asus_eco_legacy() {
-    pci_dev 0000:00:02.0 0x8086 0x030000 1
-    put /sys/bus/platform/devices/asus-nb-wmi/gpu_mux_mode 1
-    has_dgpu
-    expect_rc 0
 }
 
 # -- Run ------------------------------------------------------------------------
@@ -737,15 +678,8 @@ for name in \
     contract_boot_service_execstart \
     contract_boot_service_can_write_artifacts \
     contract_sudoers_grant_both_helpers \
-    contract_root_never_runs_user_owned_binary \
-    contract_work_dir_ignores_tmpdir \
-    contract_root_runs_only_root_owned_helper \
     contract_uninstall_reverts_ebpf \
     contract_helper_syntax \
-    install_dgpu_nvidia_on_bus \
-    install_dgpu_igpu_only \
-    install_dgpu_asus_eco_armoury \
-    install_dgpu_asus_eco_legacy \
 ; do
     scenario "$name"
 done
