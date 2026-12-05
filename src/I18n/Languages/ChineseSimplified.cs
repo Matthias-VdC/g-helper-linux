@@ -906,13 +906,6 @@ public static class ChineseSimplified
         ["sysfiles_name_ebpf_libbpf"] = "eBPF：libbpf 库",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF：允许的应用列表",
         ["sysfiles_libbpf_manual"] = "请使用包管理器安装 libbpf 软件包。",
-        ["sysfiles_name_steam"] = "Steam 库快捷方式",
-        ["steam_added"] = "已添加到 Steam。重启 Steam 后可见。",
-        ["steam_removed"] = "已从 Steam 移除。重启 Steam 后生效。",
-        ["steam_failed"] = "更新 Steam 快捷方式失败",
-        ["steam_offer_text"] = "检测到已安装 Steam。要将 G-Helper 添加到 Steam 库以便从游戏模式启动吗？",
-        ["steam_offer_add"] = "添加到 Steam",
-        ["steam_offer_no"] = "暂不",
         // PERIPHERALS
         ["peripherals_header"] = "外设",
         ["peripherals_disable_logitech"] = "禁用 Logitech 鼠标/键盘支持",

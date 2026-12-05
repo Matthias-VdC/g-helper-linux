@@ -906,13 +906,6 @@ public static class Japanese
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf ライブラリ",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: 許可アプリの一覧",
         ["sysfiles_libbpf_manual"] = "パッケージマネージャーで libbpf パッケージをインストールしてください。",
-        ["sysfiles_name_steam"] = "Steam ライブラリのショートカット",
-        ["steam_added"] = "Steam に追加しました。表示するには Steam を再起動してください。",
-        ["steam_removed"] = "Steam から削除しました。適用するには Steam を再起動してください。",
-        ["steam_failed"] = "Steam ショートカットの更新に失敗しました",
-        ["steam_offer_text"] = "Steam がインストールされています。ゲームモードから起動できるよう G-Helper を Steam ライブラリに追加しますか？",
-        ["steam_offer_add"] = "Steam に追加",
-        ["steam_offer_no"] = "今はしない",
         // PERIPHERALS
         ["peripherals_header"] = "周辺機器",
         ["peripherals_disable_logitech"] = "Logitechマウス/キーボードのサポートを無効化",

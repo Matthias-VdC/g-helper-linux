@@ -958,13 +958,6 @@ public static class Slovenian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knjižnica libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: seznam dovoljenih aplikacij",
         ["sysfiles_libbpf_manual"] = "Namestite paket libbpf z upraviteljem paketov.",
-        ["sysfiles_name_steam"] = "Bližnjica v knjižnici Steam",
-        ["steam_added"] = "Dodano v Steam. Znova zaženite Steam, da jo vidite.",
-        ["steam_removed"] = "Odstranjeno iz Steama. Znova zaženite Steam, da se uveljavi.",
-        ["steam_failed"] = "Posodobitev bližnjic Steam ni uspela",
-        ["steam_offer_text"] = "Steam je nameščen. Dodam G-Helper v knjižnico Steam, da ga lahko zaženete iz igralnega načina?",
-        ["steam_offer_add"] = "Dodaj v Steam",
-        ["steam_offer_no"] = "Ne zdaj",
         // PERIPHERALS
         ["peripherals_header"] = "Periferne naprave",
         ["peripherals_disable_logitech"] = "Onemogoči podporo za miške/tipkovnice Logitech",

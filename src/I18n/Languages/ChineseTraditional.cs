@@ -906,13 +906,6 @@ public static class ChineseTraditional
         ["sysfiles_name_ebpf_libbpf"] = "eBPF：libbpf 函式庫",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF：允許的應用程式清單",
         ["sysfiles_libbpf_manual"] = "請使用套件管理員安裝 libbpf 套件。",
-        ["sysfiles_name_steam"] = "Steam 收藏庫捷徑",
-        ["steam_added"] = "已加入 Steam。重新啟動 Steam 後可見。",
-        ["steam_removed"] = "已從 Steam 移除。重新啟動 Steam 後生效。",
-        ["steam_failed"] = "更新 Steam 捷徑失敗",
-        ["steam_offer_text"] = "偵測到已安裝 Steam。要將 G-Helper 加入 Steam 收藏庫，以便從遊戲模式啟動嗎？",
-        ["steam_offer_add"] = "加入 Steam",
-        ["steam_offer_no"] = "暫時不要",
         // PERIPHERALS
         ["peripherals_header"] = "周邊裝置",
         ["peripherals_disable_logitech"] = "停用 Logitech 滑鼠/鍵盤支援",

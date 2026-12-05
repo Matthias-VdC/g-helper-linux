@@ -903,13 +903,6 @@ public static class Vietnamese
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: thư viện libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: danh sách ứng dụng được phép",
         ["sysfiles_libbpf_manual"] = "Cài gói libbpf bằng trình quản lý gói của bạn.",
-        ["sysfiles_name_steam"] = "Lối tắt thư viện Steam",
-        ["steam_added"] = "Đã thêm vào Steam. Khởi động lại Steam để thấy.",
-        ["steam_removed"] = "Đã xóa khỏi Steam. Khởi động lại Steam để áp dụng.",
-        ["steam_failed"] = "Cập nhật lối tắt Steam thất bại",
-        ["steam_offer_text"] = "Steam đã được cài đặt. Thêm G-Helper vào thư viện Steam để khởi chạy từ chế độ chơi game?",
-        ["steam_offer_add"] = "Thêm vào Steam",
-        ["steam_offer_no"] = "Để sau",
         // PERIPHERALS
         ["peripherals_header"] = "Thiết bị ngoại vi",
         ["peripherals_disable_logitech"] = "Tắt hỗ trợ chuột/bàn phím Logitech",

@@ -958,13 +958,6 @@ public static class Slovak
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knižnica libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: zoznam povolených aplikácií",
         ["sysfiles_libbpf_manual"] = "Nainštalujte balík libbpf pomocou správcu balíkov.",
-        ["sysfiles_name_steam"] = "Odkaz v knižnici Steam",
-        ["steam_added"] = "Pridané do Steamu. Reštartujte Steam, aby sa zobrazil.",
-        ["steam_removed"] = "Odstránené zo Steamu. Reštartujte Steam pre použitie zmeny.",
-        ["steam_failed"] = "Aktualizácia odkazov Steam zlyhala",
-        ["steam_offer_text"] = "Steam je nainštalovaný. Pridať G-Helper do knižnice Steam, aby sa dal spustiť z herného režimu?",
-        ["steam_offer_add"] = "Pridať do Steamu",
-        ["steam_offer_no"] = "Teraz nie",
         // PERIPHERALS
         ["peripherals_header"] = "Periférie",
         ["peripherals_disable_logitech"] = "Vypnúť podporu pre myš/klávesnicu Logitech",

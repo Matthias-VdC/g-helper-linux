@@ -906,13 +906,6 @@ public static class Arabic
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: مكتبة libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: قائمة التطبيقات المسموح بها",
         ["sysfiles_libbpf_manual"] = "ثبّت حزمة libbpf باستخدام مدير الحزم.",
-        ["sysfiles_name_steam"] = "اختصار مكتبة Steam",
-        ["steam_added"] = "تمت الإضافة إلى Steam. أعد تشغيل Steam لرؤيته.",
-        ["steam_removed"] = "تمت الإزالة من Steam. أعد تشغيل Steam لتطبيق التغيير.",
-        ["steam_failed"] = "فشل تحديث اختصارات Steam",
-        ["steam_offer_text"] = "Steam مثبت. هل تريد إضافة G-Helper إلى مكتبة Steam لتشغيله من وضع الألعاب؟",
-        ["steam_offer_add"] = "أضف إلى Steam",
-        ["steam_offer_no"] = "ليس الآن",
         // PERIPHERALS
         ["peripherals_header"] = "الأجهزة الطرفية",
         ["peripherals_disable_logitech"] = "تعطيل دعم فأرة/لوحة مفاتيح Logitech",

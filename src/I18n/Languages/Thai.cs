@@ -906,13 +906,6 @@ public static class Thai
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: ไลบรารี libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: รายการแอปที่อนุญาต",
         ["sysfiles_libbpf_manual"] = "ติดตั้งแพ็กเกจ libbpf ด้วยตัวจัดการแพ็กเกจของคุณ",
-        ["sysfiles_name_steam"] = "ทางลัดคลัง Steam",
-        ["steam_added"] = "เพิ่มลงใน Steam แล้ว รีสตาร์ท Steam เพื่อดู",
-        ["steam_removed"] = "ลบออกจาก Steam แล้ว รีสตาร์ท Steam เพื่อใช้งาน",
-        ["steam_failed"] = "อัปเดตทางลัด Steam ล้มเหลว",
-        ["steam_offer_text"] = "ติดตั้ง Steam ไว้แล้ว ต้องการเพิ่ม G-Helper ลงในคลัง Steam เพื่อเปิดจากโหมดเกมหรือไม่?",
-        ["steam_offer_add"] = "เพิ่มลงใน Steam",
-        ["steam_offer_no"] = "ยังไม่ใช่ตอนนี้",
         // PERIPHERALS
         ["peripherals_header"] = "อุปกรณ์ต่อพ่วง",
         ["peripherals_disable_logitech"] = "ปิดการใช้งานเมาส์/คีย์บอร์ด Logitech",

@@ -906,13 +906,6 @@ public static class Serbian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: библиотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: листа дозвољених апликација",
         ["sysfiles_libbpf_manual"] = "Инсталирајте пакет libbpf помоћу менаџера пакета.",
-        ["sysfiles_name_steam"] = "Пречица у Steam библиотеци",
-        ["steam_added"] = "Додато у Steam. Поново покрените Steam да бисте је видели.",
-        ["steam_removed"] = "Уклоњено из Steam-а. Поново покрените Steam да би се применило.",
-        ["steam_failed"] = "Ажурирање Steam пречица није успело",
-        ["steam_offer_text"] = "Steam је инсталиран. Додати G-Helper у Steam библиотеку да би могао да се покреће из режима за игре?",
-        ["steam_offer_add"] = "Додај у Steam",
-        ["steam_offer_no"] = "Не сада",
         // PERIPHERALS
         ["peripherals_header"] = "Периферије",
         ["peripherals_disable_logitech"] = "Онемогући подршку за Logitech миш/тастатуру",

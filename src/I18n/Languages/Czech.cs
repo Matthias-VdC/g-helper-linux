@@ -903,13 +903,6 @@ public static class Czech
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knihovna libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: seznam povolených aplikací",
         ["sysfiles_libbpf_manual"] = "Nainstalujte balíček libbpf pomocí správce balíčků.",
-        ["sysfiles_name_steam"] = "Zástupce v knihovně Steam",
-        ["steam_added"] = "Přidáno do Steamu. Restartujte Steam, aby se zobrazil.",
-        ["steam_removed"] = "Odebráno ze Steamu. Restartujte Steam pro použití změny.",
-        ["steam_failed"] = "Aktualizace zástupců Steam selhala",
-        ["steam_offer_text"] = "Steam je nainstalován. Přidat G-Helper do knihovny Steam, aby šel spustit z herního režimu?",
-        ["steam_offer_add"] = "Přidat do Steamu",
-        ["steam_offer_no"] = "Teď ne",
         // PERIPHERALS
         ["peripherals_header"] = "Periferie",
         ["peripherals_disable_logitech"] = "Vypnout podporu myší/klávesnic Logitech",

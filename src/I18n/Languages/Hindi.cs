@@ -958,13 +958,6 @@ public static class Hindi
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf लाइब्रेरी",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: अनुमत ऐप्स की सूची",
         ["sysfiles_libbpf_manual"] = "अपने पैकेज मैनेजर से libbpf पैकेज स्थापित करें।",
-        ["sysfiles_name_steam"] = "Steam लाइब्रेरी शॉर्टकट",
-        ["steam_added"] = "Steam में जोड़ा गया। देखने के लिए Steam पुनः प्रारंभ करें।",
-        ["steam_removed"] = "Steam से हटाया गया। लागू करने के लिए Steam पुनः प्रारंभ करें।",
-        ["steam_failed"] = "Steam शॉर्टकट अपडेट विफल रहा",
-        ["steam_offer_text"] = "Steam इंस्टॉल है। गेम मोड से चलाने के लिए G-Helper को अपनी Steam लाइब्रेरी में जोड़ें?",
-        ["steam_offer_add"] = "Steam में जोड़ें",
-        ["steam_offer_no"] = "अभी नहीं",
         // PERIPHERALS
         ["peripherals_header"] = "पेरिफेरल्स",
         ["peripherals_disable_logitech"] = "Logitech माउस/कीबोर्ड समर्थन अक्षम करें",

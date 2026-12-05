@@ -903,13 +903,6 @@ public static class French
         ["sysfiles_name_ebpf_libbpf"] = "eBPF : bibliothèque libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF : liste des applications autorisées",
         ["sysfiles_libbpf_manual"] = "Installez le paquet libbpf avec votre gestionnaire de paquets.",
-        ["sysfiles_name_steam"] = "Raccourci de la bibliothèque Steam",
-        ["steam_added"] = "Ajouté à Steam. Redémarrez Steam pour le voir.",
-        ["steam_removed"] = "Retiré de Steam. Redémarrez Steam pour appliquer.",
-        ["steam_failed"] = "Échec de la mise à jour des raccourcis Steam",
-        ["steam_offer_text"] = "Steam est installé. Ajouter G-Helper à votre bibliothèque Steam pour le lancer depuis le mode jeu ?",
-        ["steam_offer_add"] = "Ajouter à Steam",
-        ["steam_offer_no"] = "Pas maintenant",
         // PERIPHERALS
         ["peripherals_header"] = "Périphériques",
         ["peripherals_disable_logitech"] = "Désactiver la prise en charge souris/clavier Logitech",

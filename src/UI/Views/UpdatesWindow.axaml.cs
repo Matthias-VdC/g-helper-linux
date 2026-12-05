@@ -102,7 +102,6 @@ public partial class UpdatesWindow : Window
             var results = await Task.Run(Installer.ComputeStatus);
             Installer.PopulateIntegrityPanel(panelSystemFiles, results,
                 OnRepairOneAsync, OnRemoveOneAsync, OnShowDiffAsync, _repairTried);
-            AppendSteamRow();
             _sysFilesExpanded = _focusEbpf || results.Any(r =>
                 r.State != Installer.FileState.Ok &&
                 r.State != Installer.FileState.Unknown &&
@@ -121,115 +120,6 @@ public partial class UpdatesWindow : Window
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine($"UpdatesWindow.RefreshSystemFiles failed: {ex.Message}");
-        }
-    }
-
-    /// <summary>Optional "Steam library shortcut" row at the bottom of the
-    /// integrity list. Hidden when Steam is not installed. The toggle adds or
-    /// removes G-Helper as a non-Steam app (SteamShortcuts); it is never part
-    /// of Install / Repair and never triggers the auto-expand or the startup
-    /// popup.</summary>
-    private void AppendSteamRow()
-    {
-        if (!SteamShortcuts.IsSteamAvailable())
-            return;
-
-        bool added = SteamShortcuts.IsAdded();
-
-        var grid = new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"),
-            Margin = new Avalonia.Thickness(0, 2, 0, 2),
-        };
-
-        var mark = new TextBlock
-        {
-            Text = added ? "\u2713" : "\u2013",
-            Foreground = added ? ColorGreen : ColorGray,
-            FontWeight = FontWeight.Bold,
-            FontSize = 14,
-            Width = 20,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextAlignment = TextAlignment.Center,
-        };
-        Grid.SetColumn(mark, 0);
-        grid.Children.Add(mark);
-
-        var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 1 };
-        info.Children.Add(new TextBlock
-        {
-            Text = Labels.Get("sysfiles_name_steam"),
-            FontSize = 13,
-            Foreground = ColorWhite,
-        });
-        info.Children.Add(new TextBlock
-        {
-            Text = SteamShortcuts.UserdataPath() ?? "",
-            FontSize = 10,
-            Foreground = new SolidColorBrush(Color.Parse("#888888")),
-            FontFamily = new FontFamily("monospace"),
-            TextTrimming = TextTrimming.CharacterEllipsis,
-        });
-        Grid.SetColumn(info, 1);
-        grid.Children.Add(info);
-
-        var status = new TextBlock
-        {
-            Text = added ? Labels.Get("sysfiles_status_ok") : "",
-            FontSize = 11,
-            Foreground = ColorGreen,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Avalonia.Thickness(8, 0, 0, 0),
-        };
-        Grid.SetColumn(status, 2);
-        grid.Children.Add(status);
-
-        // Content set to null so the default "On"/"Off" strings never show.
-        var toggle = new ToggleSwitch
-        {
-            Name = "toggleSteamShortcut",
-            IsChecked = added,
-            OnContent = null,
-            OffContent = null,
-            Margin = new Avalonia.Thickness(8, 0, 0, 0),
-            VerticalAlignment = VerticalAlignment.Center,
-            Cursor = new Cursor(StandardCursorType.Hand),
-        };
-        toggle.IsCheckedChanged += async (_, _) => await OnSteamToggleAsync(toggle);
-        Grid.SetColumn(toggle, 3);
-        grid.Children.Add(toggle);
-
-        panelSystemFiles.Children.Add(grid);
-    }
-
-    private async Task OnSteamToggleAsync(ToggleSwitch toggle)
-    {
-        bool turnOn = toggle.IsChecked == true;
-        if (turnOn == SteamShortcuts.IsAdded())
-            return; // programmatic rebuild, no change
-
-        toggle.IsEnabled = false;
-        try
-        {
-            string error = "";
-            bool ok = await Task.Run(() =>
-                turnOn ? SteamShortcuts.Add(out error) : SteamShortcuts.Remove(out error));
-            labelSysFilesResult.Text = ok
-                ? Labels.Get(turnOn ? "steam_added" : "steam_removed")
-                : Labels.Get("steam_failed");
-            labelSysFilesResult.IsVisible = true;
-            if (!string.IsNullOrEmpty(error))
-                Helpers.Logger.WriteLine($"UpdatesWindow: Steam toggle error: {error}");
-        }
-        catch (Exception ex)
-        {
-            Helpers.Logger.WriteLine($"UpdatesWindow.OnSteamToggleAsync failed: {ex.Message}");
-            labelSysFilesResult.Text = Labels.Get("steam_failed");
-            labelSysFilesResult.IsVisible = true;
-        }
-        finally
-        {
-            RefreshSystemFiles();
         }
     }
 
@@ -360,8 +250,6 @@ public partial class UpdatesWindow : Window
         buttonSysFilesRecheck.IsEnabled = false;
         try
         {
-            // Best-effort: the shortcut points at the binary being removed.
-            await Task.Run(() => SteamShortcuts.Remove(out _));
             string msg = await Installer.RunRemoveFromUiAsync();
             // The eBPF backend left with its helper; the GPU panel must stop using it.
             if (Helpers.AppConfig.IsBpfGpuBackend() && !File.Exists(SysfsHelper.GpuHelperPath))

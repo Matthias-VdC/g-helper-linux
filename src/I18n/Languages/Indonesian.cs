@@ -906,13 +906,6 @@ public static class Indonesian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: pustaka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: daftar aplikasi yang diizinkan",
         ["sysfiles_libbpf_manual"] = "Pasang paket libbpf dengan manajer paket Anda.",
-        ["sysfiles_name_steam"] = "Pintasan pustaka Steam",
-        ["steam_added"] = "Ditambahkan ke Steam. Mulai ulang Steam untuk melihatnya.",
-        ["steam_removed"] = "Dihapus dari Steam. Mulai ulang Steam untuk menerapkan.",
-        ["steam_failed"] = "Gagal memperbarui pintasan Steam",
-        ["steam_offer_text"] = "Steam terpasang. Tambahkan G-Helper ke pustaka Steam agar bisa dijalankan dari mode game?",
-        ["steam_offer_add"] = "Tambahkan ke Steam",
-        ["steam_offer_no"] = "Nanti saja",
         // PERIPHERALS
         ["peripherals_header"] = "Periferal",
         ["peripherals_disable_logitech"] = "Nonaktifkan dukungan mouse/keyboard Logitech",

@@ -906,13 +906,6 @@ public static class Korean
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf 라이브러리",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: 허용된 앱 목록",
         ["sysfiles_libbpf_manual"] = "패키지 관리자로 libbpf 패키지를 설치하세요.",
-        ["sysfiles_name_steam"] = "Steam 라이브러리 바로 가기",
-        ["steam_added"] = "Steam에 추가되었습니다. 확인하려면 Steam을 다시 시작하세요.",
-        ["steam_removed"] = "Steam에서 제거되었습니다. 적용하려면 Steam을 다시 시작하세요.",
-        ["steam_failed"] = "Steam 바로 가기 업데이트에 실패했습니다",
-        ["steam_offer_text"] = "Steam이 설치되어 있습니다. 게임 모드에서 실행할 수 있도록 G-Helper를 Steam 라이브러리에 추가할까요?",
-        ["steam_offer_add"] = "Steam에 추가",
-        ["steam_offer_no"] = "나중에",
         // PERIPHERALS
         ["peripherals_header"] = "주변 기기",
         ["peripherals_disable_logitech"] = "Logitech 마우스/키보드 지원 비활성화",

@@ -164,18 +164,8 @@ public class App : Application
             if (AppConfig.Is("topmost"))
                 MainWindowInstance.Topmost = true;
 
-            bool gameMode = Platform.Linux.SteamShortcuts.IsSteamDeckGameMode;
-
-            if (gameMode)
-            {
-                // gamescope (SteamOS game mode): run fullscreen like Heroic
-                // does - floating windows get broken input coordinate mapping
-                // under gamescope, and the session shows one app anyway.
-                MainWindowInstance.WindowState = WindowState.FullScreen;
-                desktop.MainWindow = MainWindowInstance;
-            }
             // Show main window on startup unless "Start minimized to tray" is enabled.
-            else if (!AppConfig.Is("silent_start"))
+            if (!AppConfig.Is("silent_start"))
             {
                 WindowPositioner.BottomRight(MainWindowInstance);
                 desktop.MainWindow = MainWindowInstance;
@@ -198,16 +188,8 @@ public class App : Application
                     Avalonia.Threading.Dispatcher.UIThread.Post(ShowMainWindow);
             });
 
-            // Controller-driven focus navigation (game mode / handhelds).
-            GHelper.Linux.Input.GamepadNav.Start();
-
             // Z13: keyboard attach, lid open and the optional tablet-mode switch.
             GHelper.Linux.Input.Z13Keyboard.Start();
-
-            // One-time "add to Steam library?" offer. Not in game mode: the
-            // app was just launched from Steam there.
-            if (!gameMode)
-                OfferSteamShortcutOnce();
 
             // Apply saved performance mode on startup. Off the UI thread: the
             // sysfs/WMI writes can take hundreds of ms before the first frame.
@@ -1024,40 +1006,6 @@ public class App : Application
     }
 
     /// <summary>
-    /// One-time offer to add G-Helper to the Steam library. Shown when Steam
-    /// is installed and the shortcut is absent; remembered either way so it
-    /// never nags. The actual add runs through the same SteamShortcuts path
-    /// as the Updates-window toggle.
-    /// </summary>
-    private static void OfferSteamShortcutOnce()
-    {
-        if (AppConfig.Is("steam_offer_shown"))
-            return;
-        // Handheld-oriented feature: desktops add the shortcut from the
-        // Updates window instead of getting a first-launch dialog.
-        if (!AppConfig.IsHandheldDevice() && !Platform.Linux.ImmutableOs.IsSteamOs)
-            return;
-        Task.Run(() =>
-        {
-            try
-            {
-                if (!Platform.Linux.SteamShortcuts.IsSteamAvailable()
-                    || Platform.Linux.SteamShortcuts.IsAdded())
-                    return;
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    AppConfig.Set("steam_offer_shown", 1);
-                    new UI.Views.SteamOfferWindow().Show();
-                });
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteLine($"Steam offer check failed: {ex.Message}");
-            }
-        });
-    }
-
-    /// <summary>
     /// Tray menu GPU mode switch - runs GPUModeControl on background thread.
     /// Tray menu cannot show dialogs, so DriverBlocking → auto-schedule for reboot.
     /// eBPF switches live instead: apps that hold the dGPU keep it until they close.
@@ -1537,7 +1485,6 @@ public class App : Application
         UI.Views.ExtraWindow.StopClamshellInhibit();
         FnLock?.Stop();
         CommandIpc.Stop();
-        GHelper.Linux.Input.GamepadNav.Stop();
         AnimeMatrix?.Dispose();
         GHelper.Linux.Input.NumberPad.Stop();
         GHelper.Linux.Fan.ManualFanService.Stop();

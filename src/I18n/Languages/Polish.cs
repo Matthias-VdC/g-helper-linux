@@ -903,13 +903,6 @@ public static class Polish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista dozwolonych aplikacji",
         ["sysfiles_libbpf_manual"] = "Zainstaluj pakiet libbpf za pomocą menedżera pakietów.",
-        ["sysfiles_name_steam"] = "Skrót w bibliotece Steam",
-        ["steam_added"] = "Dodano do Steam. Uruchom Steam ponownie, aby go zobaczyć.",
-        ["steam_removed"] = "Usunięto ze Steam. Uruchom Steam ponownie, aby zastosować.",
-        ["steam_failed"] = "Aktualizacja skrótów Steam nie powiodła się",
-        ["steam_offer_text"] = "Steam jest zainstalowany. Dodać G-Helper do biblioteki Steam, aby uruchamiać go z trybu gry?",
-        ["steam_offer_add"] = "Dodaj do Steam",
-        ["steam_offer_no"] = "Nie teraz",
         // PERIPHERALS
         ["peripherals_header"] = "Peryferia",
         ["peripherals_disable_logitech"] = "Wyłącz obsługę myszy/klawiatury Logitech",

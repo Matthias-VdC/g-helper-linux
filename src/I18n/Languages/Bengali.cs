@@ -958,13 +958,6 @@ public static class Bengali
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf লাইব্রেরি",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: অনুমোদিত অ্যাপের তালিকা",
         ["sysfiles_libbpf_manual"] = "আপনার প্যাকেজ ম্যানেজার দিয়ে libbpf প্যাকেজ ইনস্টল করুন।",
-        ["sysfiles_name_steam"] = "Steam লাইব্রেরি শর্টকাট",
-        ["steam_added"] = "Steam-এ যোগ করা হয়েছে। দেখতে Steam পুনরায় চালু করুন।",
-        ["steam_removed"] = "Steam থেকে সরানো হয়েছে। প্রয়োগ করতে Steam পুনরায় চালু করুন।",
-        ["steam_failed"] = "Steam শর্টকাট আপডেট ব্যর্থ হয়েছে",
-        ["steam_offer_text"] = "Steam ইনস্টল করা আছে। গেম মোড থেকে চালু করতে G-Helper আপনার Steam লাইব্রেরিতে যোগ করবেন?",
-        ["steam_offer_add"] = "Steam-এ যোগ করুন",
-        ["steam_offer_no"] = "এখন নয়",
         // PERIPHERALS
         ["peripherals_header"] = "পেরিফেরাল",
         ["peripherals_disable_logitech"] = "Logitech মাউস/কীবোর্ড সমর্থন নিষ্ক্রিয় করুন",

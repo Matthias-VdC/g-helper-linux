@@ -903,13 +903,6 @@ public static class Turkish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf kitaplığı",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: izin verilen uygulamalar listesi",
         ["sysfiles_libbpf_manual"] = "libbpf paketini paket yöneticinizle kurun.",
-        ["sysfiles_name_steam"] = "Steam kitaplığı kısayolu",
-        ["steam_added"] = "Steam'e eklendi. Görmek için Steam'i yeniden başlatın.",
-        ["steam_removed"] = "Steam'den kaldırıldı. Uygulamak için Steam'i yeniden başlatın.",
-        ["steam_failed"] = "Steam kısayolları güncellenemedi",
-        ["steam_offer_text"] = "Steam kurulu. Oyun modundan başlatılabilmesi için G-Helper Steam kitaplığınıza eklensin mi?",
-        ["steam_offer_add"] = "Steam'e ekle",
-        ["steam_offer_no"] = "Şimdi değil",
         // PERIPHERALS
         ["peripherals_header"] = "Çevre Birimleri",
         ["peripherals_disable_logitech"] = "Logitech fare/klavye desteğini devre dışı bırak",

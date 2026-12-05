@@ -903,13 +903,6 @@ public static class Dutch
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotheek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lijst met toegestane apps",
         ["sysfiles_libbpf_manual"] = "Installeer het pakket libbpf met je pakketbeheerder.",
-        ["sysfiles_name_steam"] = "Steam-bibliotheeksnelkoppeling",
-        ["steam_added"] = "Toegevoegd aan Steam. Herstart Steam om deze te zien.",
-        ["steam_removed"] = "Verwijderd uit Steam. Herstart Steam om toe te passen.",
-        ["steam_failed"] = "Bijwerken van Steam-snelkoppelingen mislukt",
-        ["steam_offer_text"] = "Steam is geïnstalleerd. G-Helper aan je Steam-bibliotheek toevoegen zodat het vanuit de gamemodus kan starten?",
-        ["steam_offer_add"] = "Toevoegen aan Steam",
-        ["steam_offer_no"] = "Niet nu",
         // PERIPHERALS
         ["peripherals_header"] = "Randapparatuur",
         ["peripherals_disable_logitech"] = "Logitech muis/toetsenbord-ondersteuning uitschakelen",

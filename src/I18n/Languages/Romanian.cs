@@ -903,13 +903,6 @@ public static class Romanian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteca libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista aplicațiilor permise",
         ["sysfiles_libbpf_manual"] = "Instalează pachetul libbpf cu managerul de pachete.",
-        ["sysfiles_name_steam"] = "Scurtătură în biblioteca Steam",
-        ["steam_added"] = "Adăugat în Steam. Reporniți Steam pentru a o vedea.",
-        ["steam_removed"] = "Eliminat din Steam. Reporniți Steam pentru a aplica.",
-        ["steam_failed"] = "Actualizarea scurtăturilor Steam a eșuat",
-        ["steam_offer_text"] = "Steam este instalat. Adăugați G-Helper în biblioteca Steam pentru a-l porni din modul de joc?",
-        ["steam_offer_add"] = "Adaugă în Steam",
-        ["steam_offer_no"] = "Nu acum",
         // PERIPHERALS
         ["peripherals_header"] = "Periferice",
         ["peripherals_disable_logitech"] = "Dezactivează suportul pentru mouse/tastatură Logitech",

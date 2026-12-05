@@ -958,13 +958,6 @@ public static class Malay
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: pustaka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: senarai aplikasi yang dibenarkan",
         ["sysfiles_libbpf_manual"] = "Pasang pakej libbpf dengan pengurus pakej anda.",
-        ["sysfiles_name_steam"] = "Pintasan pustaka Steam",
-        ["steam_added"] = "Ditambah ke Steam. Mulakan semula Steam untuk melihatnya.",
-        ["steam_removed"] = "Dialih keluar dari Steam. Mulakan semula Steam untuk menggunakan.",
-        ["steam_failed"] = "Kemas kini pintasan Steam gagal",
-        ["steam_offer_text"] = "Steam dipasang. Tambah G-Helper ke pustaka Steam anda supaya boleh dilancarkan dari mod permainan?",
-        ["steam_offer_add"] = "Tambah ke Steam",
-        ["steam_offer_no"] = "Bukan sekarang",
         // PERIPHERALS
         ["peripherals_header"] = "Periferal",
         ["peripherals_disable_logitech"] = "Lumpuhkan sokongan tetikus/papan kekunci Logitech",

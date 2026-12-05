@@ -958,13 +958,6 @@ public static class Nepali
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf लाइब्रेरी",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: अनुमति दिइएका एपहरूको सूची",
         ["sysfiles_libbpf_manual"] = "आफ्नो प्याकेज म्यानेजरबाट libbpf प्याकेज स्थापना गर्नुहोस्।",
-        ["sysfiles_name_steam"] = "Steam लाइब्रेरी सर्टकट",
-        ["steam_added"] = "Steam मा थपियो। हेर्न Steam पुनः सुरु गर्नुहोस्।",
-        ["steam_removed"] = "Steam बाट हटाइयो। लागू गर्न Steam पुनः सुरु गर्नुहोस्।",
-        ["steam_failed"] = "Steam सर्टकट अद्यावधिक असफल भयो",
-        ["steam_offer_text"] = "Steam स्थापित छ। गेम मोडबाट चलाउन G-Helper लाई आफ्नो Steam लाइब्रेरीमा थप्ने?",
-        ["steam_offer_add"] = "Steam मा थप्नुहोस्",
-        ["steam_offer_no"] = "अहिले होइन",
         // PERIPHERALS
         ["peripherals_header"] = "परिधीय उपकरणहरू",
         ["peripherals_disable_logitech"] = "Logitech माउस/किबोर्ड समर्थन निष्क्रिय गर्नुहोस्",

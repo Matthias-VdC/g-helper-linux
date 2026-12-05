@@ -903,13 +903,6 @@ public static class German
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-Bibliothek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: Liste erlaubter Apps",
         ["sysfiles_libbpf_manual"] = "Installieren Sie das Paket libbpf mit Ihrer Paketverwaltung.",
-        ["sysfiles_name_steam"] = "Steam-Bibliotheksverknüpfung",
-        ["steam_added"] = "Zu Steam hinzugefügt. Steam neu starten, um sie zu sehen.",
-        ["steam_removed"] = "Aus Steam entfernt. Steam neu starten, um zu übernehmen.",
-        ["steam_failed"] = "Aktualisieren der Steam-Verknüpfungen fehlgeschlagen",
-        ["steam_offer_text"] = "Steam ist installiert. G-Helper zur Steam-Bibliothek hinzufügen, damit es aus dem Spielmodus gestartet werden kann?",
-        ["steam_offer_add"] = "Zu Steam hinzufügen",
-        ["steam_offer_no"] = "Nicht jetzt",
         // PERIPHERALS
         ["peripherals_header"] = "Peripheriegeräte",
         ["peripherals_disable_logitech"] = "Logitech-Maus-/Tastaturunterstützung deaktivieren",

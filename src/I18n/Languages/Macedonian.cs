@@ -906,13 +906,6 @@ public static class Macedonian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: библиотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: листа дозволени апликации",
         ["sysfiles_libbpf_manual"] = "Инсталирајте го пакетот libbpf со вашиот менаџер на пакети.",
-        ["sysfiles_name_steam"] = "Кратенка во библиотеката на Steam",
-        ["steam_added"] = "Додадено во Steam. Рестартирајте го Steam за да ја видите.",
-        ["steam_removed"] = "Отстрането од Steam. Рестартирајте го Steam за да се примени.",
-        ["steam_failed"] = "Ажурирањето на кратенките на Steam не успеа",
-        ["steam_offer_text"] = "Steam е инсталиран. Да се додаде G-Helper во вашата Steam библиотека за да се стартува од режим за игри?",
-        ["steam_offer_add"] = "Додај во Steam",
-        ["steam_offer_no"] = "Не сега",
         // PERIPHERALS
         ["peripherals_header"] = "Периферни уреди",
         ["peripherals_disable_logitech"] = "Оневозможи поддршка за Logitech глувче/тастатура",

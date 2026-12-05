@@ -906,13 +906,6 @@ public static class Norwegian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: liste over tillatte apper",
         ["sysfiles_libbpf_manual"] = "Installer pakken libbpf med pakkebehandleren din.",
-        ["sysfiles_name_steam"] = "Steam-biblioteksnarvei",
-        ["steam_added"] = "Lagt til i Steam. Start Steam på nytt for å se den.",
-        ["steam_removed"] = "Fjernet fra Steam. Start Steam på nytt for å ta i bruk.",
-        ["steam_failed"] = "Oppdatering av Steam-snarveier mislyktes",
-        ["steam_offer_text"] = "Steam er installert. Legge til G-Helper i Steam-biblioteket så det kan startes fra spillmodus?",
-        ["steam_offer_add"] = "Legg til i Steam",
-        ["steam_offer_no"] = "Ikke nå",
         // PERIPHERALS
         ["peripherals_header"] = "Periferiutstyr",
         ["peripherals_disable_logitech"] = "Deaktiver støtte for Logitech-mus/-tastaturer",

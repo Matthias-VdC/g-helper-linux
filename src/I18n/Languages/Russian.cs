@@ -903,13 +903,6 @@ public static class Russian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: библиотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: список разрешённых приложений",
         ["sysfiles_libbpf_manual"] = "Установите пакет libbpf через менеджер пакетов.",
-        ["sysfiles_name_steam"] = "Ярлык в библиотеке Steam",
-        ["steam_added"] = "Добавлено в Steam. Перезапустите Steam, чтобы увидеть.",
-        ["steam_removed"] = "Удалено из Steam. Перезапустите Steam, чтобы применить.",
-        ["steam_failed"] = "Не удалось обновить ярлыки Steam",
-        ["steam_offer_text"] = "Steam установлен. Добавить G-Helper в библиотеку Steam, чтобы запускать его из игрового режима?",
-        ["steam_offer_add"] = "Добавить в Steam",
-        ["steam_offer_no"] = "Не сейчас",
         // PERIPHERALS
         ["peripherals_header"] = "Периферия",
         ["peripherals_disable_logitech"] = "Отключить поддержку мыши/клавиатуры Logitech",

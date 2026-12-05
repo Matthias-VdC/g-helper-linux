@@ -903,13 +903,6 @@ public static class Spanish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteca libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista de apps permitidas",
         ["sysfiles_libbpf_manual"] = "Instala el paquete libbpf con tu gestor de paquetes.",
-        ["sysfiles_name_steam"] = "Acceso directo en la biblioteca de Steam",
-        ["steam_added"] = "Añadido a Steam. Reinicia Steam para verlo.",
-        ["steam_removed"] = "Eliminado de Steam. Reinicia Steam para aplicar.",
-        ["steam_failed"] = "Error al actualizar los accesos directos de Steam",
-        ["steam_offer_text"] = "Steam está instalado. ¿Añadir G-Helper a tu biblioteca de Steam para poder iniciarlo desde el modo juego?",
-        ["steam_offer_add"] = "Añadir a Steam",
-        ["steam_offer_no"] = "Ahora no",
         // PERIPHERALS
         ["peripherals_header"] = "Periféricos",
         ["peripherals_disable_logitech"] = "Desactivar soporte de ratón/teclado Logitech",

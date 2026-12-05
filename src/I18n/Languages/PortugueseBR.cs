@@ -903,13 +903,6 @@ public static class PortugueseBR
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteca libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista de apps permitidos",
         ["sysfiles_libbpf_manual"] = "Instale o pacote libbpf com o seu gerenciador de pacotes.",
-        ["sysfiles_name_steam"] = "Atalho na biblioteca Steam",
-        ["steam_added"] = "Adicionado ao Steam. Reinicie o Steam para vê-lo.",
-        ["steam_removed"] = "Removido do Steam. Reinicie o Steam para aplicar.",
-        ["steam_failed"] = "Falha ao atualizar os atalhos do Steam",
-        ["steam_offer_text"] = "O Steam está instalado. Adicionar o G-Helper à sua biblioteca Steam para iniciá-lo pelo modo de jogo?",
-        ["steam_offer_add"] = "Adicionar ao Steam",
-        ["steam_offer_no"] = "Agora não",
         // PERIPHERALS
         ["peripherals_header"] = "Periféricos",
         ["peripherals_disable_logitech"] = "Desativar suporte a mouse/teclado Logitech",

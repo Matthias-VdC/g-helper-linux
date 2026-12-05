@@ -903,13 +903,6 @@ public static class Hungarian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf függvénytár",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: engedélyezett alkalmazások listája",
         ["sysfiles_libbpf_manual"] = "Telepítsd a libbpf csomagot a csomagkezelővel.",
-        ["sysfiles_name_steam"] = "Steam könyvtár parancsikon",
-        ["steam_added"] = "Hozzáadva a Steamhez. A megjelenítéshez indítsa újra a Steamet.",
-        ["steam_removed"] = "Eltávolítva a Steamből. Az alkalmazáshoz indítsa újra a Steamet.",
-        ["steam_failed"] = "A Steam parancsikonok frissítése nem sikerült",
-        ["steam_offer_text"] = "A Steam telepítve van. Hozzáadja a G-Helpert a Steam könyvtárához, hogy játék módból indítható legyen?",
-        ["steam_offer_add"] = "Hozzáadás a Steamhez",
-        ["steam_offer_no"] = "Most nem",
         // PERIPHERALS
         ["peripherals_header"] = "Perifériák",
         ["peripherals_disable_logitech"] = "Logitech egér/billentyűzet támogatás letiltása",

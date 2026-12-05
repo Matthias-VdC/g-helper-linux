@@ -958,13 +958,6 @@ public static class Latvian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf bibliotēka",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: atļauto lietotņu saraksts",
         ["sysfiles_libbpf_manual"] = "Instalējiet pakotni libbpf ar savu pakotņu pārvaldnieku.",
-        ["sysfiles_name_steam"] = "Steam bibliotēkas saīsne",
-        ["steam_added"] = "Pievienots Steam. Restartējiet Steam, lai to redzētu.",
-        ["steam_removed"] = "Noņemts no Steam. Restartējiet Steam, lai piemērotu.",
-        ["steam_failed"] = "Steam saīšņu atjaunināšana neizdevās",
-        ["steam_offer_text"] = "Steam ir instalēts. Pievienot G-Helper Steam bibliotēkai, lai to varētu palaist no spēļu režīma?",
-        ["steam_offer_add"] = "Pievienot Steam",
-        ["steam_offer_no"] = "Ne tagad",
         // PERIPHERALS
         ["peripherals_header"] = "Perifērijas ierīces",
         ["peripherals_disable_logitech"] = "Atspējot Logitech peles/tastatūras atbalstu",

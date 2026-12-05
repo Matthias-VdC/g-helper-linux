@@ -906,13 +906,6 @@ public static class Danish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: liste over tilladte apps",
         ["sysfiles_libbpf_manual"] = "Installer pakken libbpf med din pakkehåndtering.",
-        ["sysfiles_name_steam"] = "Steam-biblioteksgenvej",
-        ["steam_added"] = "Tilføjet til Steam. Genstart Steam for at se den.",
-        ["steam_removed"] = "Fjernet fra Steam. Genstart Steam for at anvende.",
-        ["steam_failed"] = "Opdatering af Steam-genveje mislykkedes",
-        ["steam_offer_text"] = "Steam er installeret. Vil du tilføje G-Helper til dit Steam-bibliotek, så det kan startes fra spiltilstand?",
-        ["steam_offer_add"] = "Tilføj til Steam",
-        ["steam_offer_no"] = "Ikke nu",
         // PERIPHERALS
         ["peripherals_header"] = "Eksterne enheder",
         ["peripherals_disable_logitech"] = "Deaktivér support for Logitech-mus/tastaturer",

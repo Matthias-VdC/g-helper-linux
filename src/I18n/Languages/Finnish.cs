@@ -906,13 +906,6 @@ public static class Finnish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-kirjasto",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: sallittujen sovellusten luettelo",
         ["sysfiles_libbpf_manual"] = "Asenna libbpf-paketti paketinhallinnalla.",
-        ["sysfiles_name_steam"] = "Steam-kirjaston pikakuvake",
-        ["steam_added"] = "Lisätty Steamiin. Käynnistä Steam uudelleen nähdäksesi sen.",
-        ["steam_removed"] = "Poistettu Steamista. Käynnistä Steam uudelleen ottaaksesi käyttöön.",
-        ["steam_failed"] = "Steam-pikakuvakkeiden päivitys epäonnistui",
-        ["steam_offer_text"] = "Steam on asennettu. Lisätäänkö G-Helper Steam-kirjastoon, jotta sen voi käynnistää pelitilasta?",
-        ["steam_offer_add"] = "Lisää Steamiin",
-        ["steam_offer_no"] = "Ei nyt",
         // PERIPHERALS
         ["peripherals_header"] = "Oheislaitteet",
         ["peripherals_disable_logitech"] = "Poista Logitech-hiiri/-näppäimistötuki käytöstä",

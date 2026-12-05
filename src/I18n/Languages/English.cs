@@ -961,13 +961,6 @@ public static class English
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf library",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: allowed apps list",
         ["sysfiles_libbpf_manual"] = "Install the libbpf package with your package manager.",
-        ["sysfiles_name_steam"] = "Steam library shortcut",
-        ["steam_added"] = "Added to Steam. Restart Steam to see it.",
-        ["steam_removed"] = "Removed from Steam. Restart Steam to apply.",
-        ["steam_failed"] = "Updating Steam shortcuts failed",
-        ["steam_offer_text"] = "Steam is installed. Add G-Helper to your Steam library so it can be launched from game mode?",
-        ["steam_offer_add"] = "Add to Steam",
-        ["steam_offer_no"] = "Not now",
 
         // PERIPHERALS section in Extra window
         ["peripherals_header"] = "Peripherals",

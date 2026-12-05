@@ -958,13 +958,6 @@ public static class Filipino
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf library",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: listahan ng pinapayagang app",
         ["sysfiles_libbpf_manual"] = "I-install ang libbpf package gamit ang iyong package manager.",
-        ["sysfiles_name_steam"] = "Shortcut sa library ng Steam",
-        ["steam_added"] = "Naidagdag sa Steam. I-restart ang Steam para makita ito.",
-        ["steam_removed"] = "Naalis sa Steam. I-restart ang Steam para mailapat.",
-        ["steam_failed"] = "Nabigo ang pag-update ng mga shortcut sa Steam",
-        ["steam_offer_text"] = "Naka-install ang Steam. Idagdag ang G-Helper sa iyong Steam library para mailunsad ito mula sa game mode?",
-        ["steam_offer_add"] = "Idagdag sa Steam",
-        ["steam_offer_no"] = "Hindi muna",
         // PERIPHERALS
         ["peripherals_header"] = "Mga Peripheral",
         ["peripherals_disable_logitech"] = "I-disable ang suporta sa Logitech mouse/keyboard",

@@ -958,13 +958,6 @@ public static class Lithuanian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf biblioteka",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: leidžiamų programų sąrašas",
         ["sysfiles_libbpf_manual"] = "Įdiekite libbpf paketą savo paketų tvarkykle.",
-        ["sysfiles_name_steam"] = "Steam bibliotekos nuoroda",
-        ["steam_added"] = "Pridėta į Steam. Paleiskite Steam iš naujo, kad pamatytumėte.",
-        ["steam_removed"] = "Pašalinta iš Steam. Paleiskite Steam iš naujo, kad pritaikytumėte.",
-        ["steam_failed"] = "Steam nuorodų atnaujinti nepavyko",
-        ["steam_offer_text"] = "Steam įdiegtas. Pridėti G-Helper į Steam biblioteką, kad būtų galima paleisti iš žaidimų režimo?",
-        ["steam_offer_add"] = "Pridėti į Steam",
-        ["steam_offer_no"] = "Ne dabar",
         // PERIPHERALS
         ["peripherals_header"] = "Periferiniai įrenginiai",
         ["peripherals_disable_logitech"] = "Išjungti Logitech pelės/klaviatūros palaikymą",

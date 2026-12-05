@@ -906,13 +906,6 @@ public static class Greek
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: βιβλιοθήκη libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: λίστα επιτρεπόμενων εφαρμογών",
         ["sysfiles_libbpf_manual"] = "Εγκαταστήστε το πακέτο libbpf με τη διαχείριση πακέτων σας.",
-        ["sysfiles_name_steam"] = "Συντόμευση βιβλιοθήκης Steam",
-        ["steam_added"] = "Προστέθηκε στο Steam. Επανεκκινήστε το Steam για να τη δείτε.",
-        ["steam_removed"] = "Αφαιρέθηκε από το Steam. Επανεκκινήστε το Steam για εφαρμογή.",
-        ["steam_failed"] = "Η ενημέρωση των συντομεύσεων Steam απέτυχε",
-        ["steam_offer_text"] = "Το Steam είναι εγκατεστημένο. Να προστεθεί το G-Helper στη βιβλιοθήκη Steam για εκκίνηση από τη λειτουργία παιχνιδιού;",
-        ["steam_offer_add"] = "Προσθήκη στο Steam",
-        ["steam_offer_no"] = "Όχι τώρα",
         // PERIPHERALS
         ["peripherals_header"] = "Περιφερειακά",
         ["peripherals_disable_logitech"] = "Απενεργοποίηση υποστήριξης ποντικιών/πληκτρολογίων Logitech",

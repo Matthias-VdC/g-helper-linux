@@ -906,13 +906,6 @@ public static class Swedish
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista över tillåtna appar",
         ["sysfiles_libbpf_manual"] = "Installera paketet libbpf med din pakethanterare.",
-        ["sysfiles_name_steam"] = "Steam-biblioteksgenväg",
-        ["steam_added"] = "Tillagd i Steam. Starta om Steam för att se den.",
-        ["steam_removed"] = "Borttagen från Steam. Starta om Steam för att verkställa.",
-        ["steam_failed"] = "Uppdatering av Steam-genvägar misslyckades",
-        ["steam_offer_text"] = "Steam är installerat. Lägga till G-Helper i Steam-biblioteket så att det kan startas från spelläget?",
-        ["steam_offer_add"] = "Lägg till i Steam",
-        ["steam_offer_no"] = "Inte nu",
         // PERIPHERALS
         ["peripherals_header"] = "Kringutrustning",
         ["peripherals_disable_logitech"] = "Inaktivera stöd för Logitech-mus/-tangentbord",

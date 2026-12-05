@@ -903,13 +903,6 @@ public static class Ukrainian
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: бібліотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: список дозволених застосунків",
         ["sysfiles_libbpf_manual"] = "Встановіть пакет libbpf через менеджер пакетів.",
-        ["sysfiles_name_steam"] = "Ярлик у бібліотеці Steam",
-        ["steam_added"] = "Додано до Steam. Перезапустіть Steam, щоб побачити.",
-        ["steam_removed"] = "Видалено зі Steam. Перезапустіть Steam, щоб застосувати.",
-        ["steam_failed"] = "Не вдалося оновити ярлики Steam",
-        ["steam_offer_text"] = "Steam встановлено. Додати G-Helper до бібліотеки Steam, щоб запускати його з ігрового режиму?",
-        ["steam_offer_add"] = "Додати до Steam",
-        ["steam_offer_no"] = "Не зараз",
         // PERIPHERALS
         ["peripherals_header"] = "Периферія",
         ["peripherals_disable_logitech"] = "Вимкнути підтримку миші/клавіатури Logitech",
