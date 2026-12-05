@@ -295,9 +295,9 @@ public class App : Application
 
             SyncUdevMonitor();
 
-            // Ensure autostart .desktop file matches config preference and current binary path
-            bool autostart = AppConfig.IsNotFalse("autostart");
-            System?.SetAutostart(autostart);
+            // Windows: autostart is only ever turned on by the Run on Startup
+            // checkbox; at launch an existing entry is re-pointed if its binary is gone.
+            System?.CheckAutostart();
 
             if (!AppConfig.IsOptimizedGpuModeEnabled() && AppConfig.Is("gpu_auto"))
             {

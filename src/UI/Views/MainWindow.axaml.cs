@@ -1807,7 +1807,7 @@ public partial class MainWindow : Window
 
         // Check autostart status from config (suppress to avoid re-writing .desktop file)
         _suppressEvents = true;
-        checkStartup.IsChecked = Helpers.AppConfig.IsNotFalse("autostart");
+        checkStartup.IsChecked = App.System?.IsAutostartEnabled() ?? false;
         _suppressEvents = false;
 
         // System info (same as ExtraWindow)
@@ -1848,7 +1848,6 @@ public partial class MainWindow : Window
         if (_suppressEvents)
             return;
         bool enabled = checkStartup.IsChecked ?? false;
-        Helpers.AppConfig.Set("autostart", enabled ? 1 : 0);
         App.System?.SetAutostart(enabled);
     }
 

@@ -533,19 +533,11 @@ public class ModeControl
         //
         // This matches asusctl's behavior of writing ALL PPT firmware-attributes.
         int apuPlatCeiling = Math.Max(pl1, pl2);  // never less than either primary limit
+        bool apuWritten = false, platWritten = false;
         if (apuPlatCeiling > 0)
         {
-            if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))
-            {
-                wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptApuSppt, apuPlatCeiling);
-                Helpers.Logger.WriteLine($"AutoPower: APU SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
-            }
-
-            if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptPlatformSppt))
-            {
-                wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPlatformSppt, apuPlatCeiling);
-                Helpers.Logger.WriteLine($"AutoPower: Platform SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
-            }
+            apuWritten = TryMirrorPpt(wmi, Platform.Linux.AsusAttributes.PptApuSppt, apuPlatCeiling, "APU SPPT");
+            platWritten = TryMirrorPpt(wmi, Platform.Linux.AsusAttributes.PptPlatformSppt, apuPlatCeiling, "Platform SPPT");
         }
 
         // fPPT (fast boost)
@@ -559,7 +551,7 @@ public class ModeControl
             Helpers.Logger.WriteLine($"AutoPower: fPPT = {fppt}W ({fpptBounds.Min}-{fpptBounds.Max}W)");
         }
 
-        VerifyPptLimits(wmi, pl1, pl2, fppt, apuPlatCeiling > 0 ? apuPlatCeiling : -1);
+        VerifyPptLimits(wmi, pl1, pl2, fppt, apuWritten ? apuPlatCeiling : -1, platWritten ? apuPlatCeiling : -1);
 
         if (Helpers.AppConfig.IsAlly())
         {
@@ -883,7 +875,28 @@ public class ModeControl
     /// Logs all current values and warns if any expected value doesn't match.
     /// This helps diagnose dual-backend issues and permission problems.
     /// </summary>
-    private static void VerifyPptLimits(Platform.IHardwareControl wmi, int expectedPl1, int expectedPl2, int expectedFppt, int expectedApuPlat)
+    // Secondary AMD limits whose sysfs file exists but rejects writes (ENODEV on
+    // Dragon Range G713PV and other dGPU-only AMD models). Windows never writes
+    // these there, so once a write fails the attribute is skipped for the session.
+    private static readonly HashSet<string> _pptUnwritable = new();
+
+    private static bool TryMirrorPpt(Platform.IHardwareControl wmi, Platform.Linux.AttrDef attr, int watts, string label)
+    {
+        if (_pptUnwritable.Contains(attr) || !wmi.IsFeatureSupported(attr))
+            return false;
+        // SetPptLimit also returns false when the value was already written
+        // (dedupe), so only a read-back mismatch counts as a failed write.
+        if (!wmi.SetPptLimit(attr, watts) && wmi.GetPptLimit(attr) != watts)
+        {
+            _pptUnwritable.Add(attr);
+            Helpers.Logger.WriteLine($"AutoPower: {label} not writable on this model, skipping it from now on");
+            return false;
+        }
+        Helpers.Logger.WriteLine($"AutoPower: {label} = {watts}W (mirrored from max(PL1,PL2))");
+        return true;
+    }
+
+    private static void VerifyPptLimits(Platform.IHardwareControl wmi, int expectedPl1, int expectedPl2, int expectedFppt, int expectedApu, int expectedPlat)
     {
         try
         {
@@ -897,11 +910,10 @@ public class ModeControl
                 checks.Add(("PL2", Platform.Linux.AsusAttributes.PptPl2Sppt, expectedPl2));
             if (expectedFppt > 0)
                 checks.Add(("fPPT", Platform.Linux.AsusAttributes.PptFppt, expectedFppt));
-            if (expectedApuPlat > 0)
-            {
-                checks.Add(("APU_SPPT", Platform.Linux.AsusAttributes.PptApuSppt, expectedApuPlat));
-                checks.Add(("PLAT_SPPT", Platform.Linux.AsusAttributes.PptPlatformSppt, expectedApuPlat));
-            }
+            if (expectedApu > 0)
+                checks.Add(("APU_SPPT", Platform.Linux.AsusAttributes.PptApuSppt, expectedApu));
+            if (expectedPlat > 0)
+                checks.Add(("PLAT_SPPT", Platform.Linux.AsusAttributes.PptPlatformSppt, expectedPlat));
 
             var parts = new List<string>();
             bool anyMismatch = false;

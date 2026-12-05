@@ -22,6 +22,12 @@ public interface ISystemIntegration
     /// <summary>Check if autostart is enabled.</summary>
     bool IsAutostartEnabled();
 
+    /// <summary>
+    /// Windows Startup.StartupCheck: if autostart is on but points at a binary
+    /// that no longer exists, point it at this one. Never turns autostart on.
+    /// </summary>
+    void CheckAutostart();
+
     /// <summary>Show a desktop notification (toast).</summary>
     void ShowNotification(string title, string body, string? iconName = null);
 

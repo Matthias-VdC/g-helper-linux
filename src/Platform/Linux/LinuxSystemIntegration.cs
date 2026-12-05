@@ -140,6 +140,28 @@ public class LinuxSystemIntegration : ISystemIntegration
         return File.Exists(_desktopFilePath);
     }
 
+    public void CheckAutostart()
+    {
+        try
+        {
+            if (!File.Exists(_desktopFilePath))
+                return;
+            var exec = File.ReadLines(_desktopFilePath)
+                .FirstOrDefault(l => l.StartsWith("Exec=", StringComparison.Ordinal))?
+                .Substring(5).Trim().Trim('"');
+            if (string.IsNullOrEmpty(exec) || exec == GetExecutablePath())
+                return;
+            if (!exec.Contains('/') || File.Exists(exec))
+                return;
+            Helpers.Logger.WriteLine($"Autostart binary doesn't exist: {exec}, rescheduling");
+            SetAutostart(true);
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine($"Can't check autostart: {ex.Message}");
+        }
+    }
+
     public void ShowNotification(string title, string body, string? iconName = null)
     {
         // Honor user opt-out: when disable_osd is true, skip the notify-send pop-up
