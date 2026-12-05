@@ -62,7 +62,6 @@ public static class Slovenian
         ["backlight_low"] = "Nizka",
         ["backlight_medium"] = "Srednja",
         ["backlight_high"] = "Visoka",
-        ["backlight_auto"] = "Samodejno",
         ["backlight_level"] = "Raven {0}",
         ["backlight_prefix"] = "Osvetlitev: {0}",
         ["color_primary"] = "Primarna barva",
@@ -612,7 +611,6 @@ public static class Slovenian
 
         // SYSTEM INFO WINDOW
 
-        ["sysinfo_audio_header"] = "Zvok",
         ["sysinfo_battery_header"] = "Baterija",
 
 

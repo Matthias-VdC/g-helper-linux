@@ -62,7 +62,6 @@ public static class Danish
         ["backlight_low"] = "Lav",
         ["backlight_medium"] = "Medium",
         ["backlight_high"] = "Høj",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Niveau {0}",
         ["backlight_prefix"] = "Baggrundsbelysning: {0}",
         ["color_primary"] = "Primær farve",
@@ -549,7 +548,6 @@ public static class Danish
         ["speed_fast"] = "Hurtig",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Lyd",
         ["sysinfo_battery_header"] = "Batteri",
 
         // MISC

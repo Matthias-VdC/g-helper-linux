@@ -55,7 +55,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// <summary>
     /// Fast GPU temp read via gpu-helper nvml-temp (~5ms, no nvidia-smi fork).
     /// Returns the temperature in Celsius or -1 on failure.
-    /// Usable as a static fallback from both ASUS and Lenovo WMI backends.
+    /// Usable as a static fallback from the WMI backend.
     /// </summary>
     public static int GetTempViaNvml()
     {

@@ -64,7 +64,6 @@ public static class English
         ["backlight_low"] = "Low",
         ["backlight_medium"] = "Medium",
         ["backlight_high"] = "High",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Level {0}",
         ["backlight_prefix"] = "Backlight: {0}",
         ["color_primary"] = "Primary color",
@@ -615,7 +614,6 @@ public static class English
 
         // SYSTEM INFO WINDOW
 
-        ["sysinfo_audio_header"] = "Audio",
         ["sysinfo_battery_header"] = "Battery",
 
 

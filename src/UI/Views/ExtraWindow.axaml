@@ -323,26 +323,6 @@
                                            Text="{i18n:Label manual_fan_hint}"
                                            FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
                             </StackPanel>
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkLenovoExtremeTurbo"
-                                          Content="Turbo uses Extreme mode (max-power)"
-                                          Margin="0,4" IsVisible="False"
-                                          IsCheckedChanged="CheckLenovoExtremeTurbo_Changed" />
-                                <TextBlock Classes="label-dim" x:Name="labelLenovoExtremeHint"
-                                           Text="Maps the Turbo button to the firmware's Extreme thermal mode (SmartFan 6+, AC power recommended)."
-                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
-                            </StackPanel>
-
-                            <Grid ColumnDefinitions="*,Auto" Margin="0,4" x:Name="rowLenovoDustClean" IsVisible="False">
-                                <TextBlock Grid.Column="0" x:Name="labelLenovoDustClean"
-                                           Text="Dust cleaning (run all fans at max for 30 s)"
-                                           VerticalAlignment="Center" />
-                                <Button Grid.Column="1" x:Name="buttonLenovoDustClean" Classes="ghelper"
-                                        Height="28" MinWidth="80" Click="ButtonLenovoDustClean_Click">
-                                    <TextBlock x:Name="labelLenovoDustCleanBtn" Text="Start" FontSize="11" />
-                                </Button>
-                            </Grid>
                         </StackPanel>
                     </Border>
 
@@ -366,26 +346,6 @@
                                     <TextBlock x:Name="labelBatteryDetails" Text="{i18n:Label details}" FontSize="11" />
                                 </Button>
                             </Grid>
-
-                            <CheckBox x:Name="checkLenovoConservation"
-                                      Content="Battery conservation mode (cap charge at ~60%)"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckLenovoConservation_Changed" />
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkLenovoRapidCharge"
-                                          Content="Rapid charge"
-                                          Margin="0,4" IsVisible="False"
-                                          IsCheckedChanged="CheckLenovoRapidCharge_Changed" />
-                                <TextBlock Classes="label-dim" x:Name="labelLenovoRapidChargeHint"
-                                           Text="Mutually exclusive with conservation mode - enabling one turns the other off (enforced by the firmware)."
-                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
-                            </StackPanel>
-
-                            <CheckBox x:Name="checkLenovoUsbCharging"
-                                      Content="Always-on USB charging (charge devices while asleep/off)"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckLenovoUsbCharging_Changed" />
 
                             <!-- nvidia-powerd draws power sampling the dGPU even when it
                                  is idle. Visible only when the unit is installed. -->
@@ -416,11 +376,6 @@
                             <CheckBox x:Name="checkClamshell" Content="{i18n:Label clamshell_mode}"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckClamshell_Changed" />
-
-                            <CheckBox x:Name="checkLenovoFlipToStart"
-                                      Content="Flip to Start (power on when the lid opens)"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckLenovoFlipToStart_Changed" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -902,11 +857,6 @@
                                           SelectionChanged="ComboKeyBinding_Changed" />
                             </Grid>
 
-                            <CheckBox x:Name="checkLenovoFnLock"
-                                      Content="Fn lock (F1-F12 act as function keys)"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckLenovoFnLock_Changed" />
-
                             <CheckBox x:Name="checkTabletMode" Content="{i18n:Label tablet_mode_switch}"
                                       Margin="0,4" IsVisible="False"
                                       IsCheckedChanged="CheckTabletMode_Changed" />
@@ -998,24 +948,6 @@
                             <CheckBox x:Name="checkBootSound" Content="{i18n:Label boot_sound}"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckBootSound_Changed" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerAudio" Classes="header" Text="{i18n:Label sysinfo_audio_header}" />
-                            </Border>
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkLenovoMicFix"
-                                          Content="Fix internal microphone distortion (limit mic boost)"
-                                          Margin="0,4" IsVisible="False"
-                                          IsCheckedChanged="CheckLenovoMicFix_Changed" />
-                                <TextBlock Classes="label-dim" x:Name="labelLenovoMicFixHint"
-                                           Text="Realtek ALC287 Legion generations ship with excessive internal mic boost that clips and distorts recordings. Clamps the ALSA 'Internal Mic Boost' control to 0 dB on startup and resume."
-                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
-                            </StackPanel>
                         </StackPanel>
                     </Border>
 

@@ -404,11 +404,6 @@ public class App : Application
 
             OptimalBrightness.Init();
 
-            // Lenovo internal-mic boost clamp (ALC287 distortion fix): applied
-            // at startup and after every resume while the option is on.
-            if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))
-                Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
-
             // Register Unix signal handlers for clean shutdown on SIGTERM/SIGINT
             // This prevents KDE/GNOME from hanging on logout/reboot
             RegisterSignalHandlers(desktop);
@@ -419,20 +414,12 @@ public class App : Application
 
     private void InitializePlatform()
     {
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            Logger.WriteLine($"Vendor: Lenovo ({Helpers.AppConfig.GetDmiVendor()})");
-            Wmi = new Platform.Linux.Lenovo.LinuxLenovoWmi();
-        }
-        else
-        {
-            // ASUS and Generic both use the ASUS backend: on Generic every
-            // ASUS attribute resolves to nothing and universal paths
-            // (platform_profile, charge threshold, backlight) still work.
-            if (Helpers.AppConfig.IsGenericDevice())
-                Logger.WriteLine($"Vendor: generic ({Helpers.AppConfig.GetDmiVendor()}) - universal features only");
-            Wmi = new LinuxAsusWmi();
-        }
+        // ASUS and Generic both use the ASUS backend: on Generic every
+        // ASUS attribute resolves to nothing and universal paths
+        // (platform_profile, charge threshold, backlight) still work.
+        if (Helpers.AppConfig.IsGenericDevice())
+            Logger.WriteLine($"Vendor: generic ({Helpers.AppConfig.GetDmiVendor()}) - universal features only");
+        Wmi = new LinuxAsusWmi();
         Power = new LinuxPowerManager();
         System = new LinuxSystemIntegration();
         Input = new LinuxInputHandler();
@@ -611,34 +598,6 @@ public class App : Application
         Input.HotkeyPressed += GHelper.Linux.Input.InputDispatcher.DispatchHotkey;
         Input.KeyBindingPressed += GHelper.Linux.Input.InputDispatcher.DispatchKeyBinding;
         Input.StartListening();
-
-        // Firmware-driven profile changes (Lenovo Fn+Q): adopt the new mode in
-        // the app instead of fighting the firmware.
-        if (Wmi != null)
-            Wmi.PlatformProfileChanged += OnPlatformProfileChanged;
-    }
-
-    private static void OnPlatformProfileChanged(string profile)
-    {
-        int mode = profile switch
-        {
-            "performance" or "balanced-performance" or "max-power" => 1,
-            "low-power" or "quiet" => 2,
-            _ => 0
-        };
-
-        if (GHelper.Linux.Mode.Modes.GetBase(GHelper.Linux.Mode.Modes.GetCurrent()) == mode)
-            return;
-
-        GHelper.Linux.Mode.Modes.SetCurrent(mode);
-        Logger.WriteLine($"Adopted external platform_profile '{profile}' as mode {mode}");
-
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-        {
-            MainWindowInstance?.RefreshPerformanceMode();
-            System?.ShowNotification(Labels.Get("performance"),
-                GHelper.Linux.Mode.Modes.GetName(mode), "preferences-system-performance");
-        });
     }
 
     /// <summary>
@@ -1218,15 +1177,6 @@ public class App : Application
             try
             { Task.Run(GHelper.Linux.Input.MKeyControl.ApplyAll); }
             catch { }
-
-            if (AppConfig.IsLenovoDevice())
-            {
-                if (AppConfig.Is("lenovo_mic_boost_fix"))
-                    Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
-
-                if (USB.LenovoRgb.IsAvailable())
-                    Task.Run(() => USB.LenovoRgb.Apply());
-            }
         }
         catch (Exception ex)
         {

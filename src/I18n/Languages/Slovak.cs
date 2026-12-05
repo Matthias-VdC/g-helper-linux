@@ -62,7 +62,6 @@ public static class Slovak
         ["backlight_low"] = "Nízke",
         ["backlight_medium"] = "Stredné",
         ["backlight_high"] = "Vysoké",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Úroveň {0}",
         ["backlight_prefix"] = "Podsvietenie: {0}",
         ["color_primary"] = "Primárna farba",
@@ -612,7 +611,6 @@ public static class Slovak
 
         // SYSTEM INFO WINDOW
 
-        ["sysinfo_audio_header"] = "Zvuk",
         ["sysinfo_battery_header"] = "Batéria",
 
 

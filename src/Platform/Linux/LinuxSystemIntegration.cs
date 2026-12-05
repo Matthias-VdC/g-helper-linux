@@ -21,16 +21,6 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     public string GetModelName()
     {
-        // Lenovo encodes the machine type in product_name (e.g. "83DX"); the
-        // human-readable name lives in product_family (e.g. "LOQ 15AHP9").
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            string? family = SysfsHelper.ReadAttribute(Path.Combine(SysfsHelper.DmiId, "product_family"));
-            string? name = SysfsHelper.ReadAttribute(Path.Combine(SysfsHelper.DmiId, "product_name"));
-            if (!string.IsNullOrWhiteSpace(family))
-                return string.IsNullOrWhiteSpace(name) ? family : $"{family} ({name})";
-        }
-
         return SysfsHelper.ReadAttribute(Path.Combine(SysfsHelper.DmiId, "product_name"))
             ?? Labels.Get("unknown_asus");
     }
@@ -219,9 +209,6 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     public bool IsPlatformDriverLoaded()
     {
-        if (Helpers.AppConfig.IsLenovoDevice())
-            return Lenovo.LenovoDetection.PlatformDriver().loaded;
-
         // Check if asus-nb-wmi module is loaded
         var modules = SysfsHelper.RunCommand("lsmod", "");
         if (modules != null && modules.Contains("asus_nb_wmi"))
@@ -236,16 +223,10 @@ public class LinuxSystemIntegration : ISystemIntegration
     // Ports that "gpu-helper camera off" turned off, one sysfs port path per line.
     private const string CameraOffState = "/run/ghelper/camera-off";
 
-    // Lenovo: the EC-level ideapad camera_power attr (true hardware power gate) wins over the USB port.
-    private static bool LenovoCameraGate =>
-        Helpers.AppConfig.IsLenovoDevice() && Lenovo.LenovoDetection.HasCameraPower();
-
-    /// <summary>False while the Lenovo camera gate is off, or while a camera USB port
+    /// <summary>False while a camera USB port
     /// that G-Helper turned off has no device on it.</summary>
     public static bool IsCameraEnabled()
     {
-        if (LenovoCameraGate)
-            return Lenovo.LenovoFeatures.GetCameraPower();
         try
         {
             foreach (var port in File.ReadAllLines(CameraOffState))
@@ -256,12 +237,10 @@ public class LinuxSystemIntegration : ISystemIntegration
         return true;
     }
 
-    /// <summary>Turn the Lenovo camera gate, else the camera USB port through the root helper, off or on.
+    /// <summary>Turn the camera USB port through the root helper, off or on.
     /// Works while an app uses the camera. False when the camera did not change.</summary>
     public static bool SetCameraEnabled(bool enabled)
     {
-        if (LenovoCameraGate)
-            return Lenovo.LenovoFeatures.SetCameraPower(enabled);
         var result = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "camera", enabled ? "on" : "off" });
         bool ok = result != null && IsCameraEnabled() == enabled;
         Helpers.Logger.WriteLine($"Camera {(enabled ? "on" : "off")}: {(ok ? "OK" : "failed")}");

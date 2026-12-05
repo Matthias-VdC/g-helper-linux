@@ -58,9 +58,6 @@ public static class InputDispatcher
         // Ally hardware buttons (ExtraWindow remaps fnf4↔paddle, fnf5↔cc on Ally).
         { "paddle", "ghelper" },          // Ally X back paddles → toggle window
         { "cc",     "ally_toggle_mode" }, // Ally Cmd Center → cycle controller mode
-        // Lenovo hardware buttons (ExtraWindow remaps m4↔novo, fnf4↔refresh_rate).
-        { "novo",         "ghelper" },        // Novo button (KEY_PROG1/2) → toggle window
-        { "refresh_rate", "screen_refresh" }, // KEY_REFRESH_RATE_TOGGLE → cycle refresh
     };
 
     /// <summary>Human-readable names for configurable keys (for UI labels).</summary>
@@ -71,8 +68,6 @@ public static class InputDispatcher
         { "fnf5",   "Fn+F5 / M4 (Performance)" },
         { "paddle", "Ally Back Paddles" },
         { "cc",     "Ally Cmd Center" },
-        { "novo",         "Novo Button" },
-        { "refresh_rate", "Refresh Rate Key" },
     };
 
     public static string GetKeyActionDisplayName(string actionId)
@@ -205,22 +200,7 @@ public static class InputDispatcher
                 break;
 
             case "aura":
-                string modeName;
-                if (USB.LenovoRgb.IsAvailable())
-                {
-                    // Cycle the Lenovo RGB modes in declared order.
-                    var modes = new List<int>(USB.LenovoRgb.GetModes().Keys);
-                    int cur = modes.IndexOf((int)USB.LenovoRgb.Mode);
-                    int next = modes[(cur + 1 + modes.Count) % modes.Count];
-                    USB.LenovoRgb.Mode = (USB.LenovoRgbMode)next;
-                    AppConfig.Set("lenovo_rgb_mode", next);
-                    USB.LenovoRgb.Apply();
-                    modeName = USB.LenovoRgb.GetModes()[next];
-                }
-                else
-                {
-                    modeName = USB.Aura.CycleAuraMode();
-                }
+                string modeName = USB.Aura.CycleAuraMode();
                 App.System?.ShowNotification(Labels.Get("aura"), modeName, "preferences-desktop-color");
                 // Refresh main window keyboard section if visible
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
@@ -398,7 +378,6 @@ public static class InputDispatcher
         AppConfig.Set(USB.Aura.GetBrightnessConfigKey(), next);
         string level = next switch
         {
-            _ when next == App.Wmi?.KbdAutoLevel => Labels.Get("backlight_auto"),
             0 => Labels.Get("kbd_off"),
             1 => Labels.Get("kbd_low"),
             2 => Labels.Get("kbd_medium"),

@@ -47,10 +47,6 @@ public class LinuxAsusWmi : IHardwareControl
 
     public event Action<int>? WmiEvent;
 
-    /// <summary>ASUS firmware never changes platform_profile behind the app's
-    /// back (Fn+F5 arrives as a WMI hotkey instead), so this never fires.</summary>
-    public event Action<string>? PlatformProfileChanged { add { } remove { } }
-
     public LinuxAsusWmi()
     {
         // Discover hwmon devices - names vary by kernel version:

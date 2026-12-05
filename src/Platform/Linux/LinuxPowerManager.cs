@@ -145,11 +145,6 @@ public class LinuxPowerManager : IPowerManager
 
     public void SetPlatformProfile(string profile)
     {
-        // Mode switch: reset the PPT custom-profile circuit-breaker so the
-        // next SetPptLimit call retries switching to "custom".
-        if (Helpers.AppConfig.IsLenovoDevice())
-            Lenovo.LinuxLenovoWmi.ResetCustomSwitchBreaker();
-
         // /sys/firmware/acpi/platform_profile accepts a subset of: "low-power", "balanced", "performance", "quiet"
         // Available profiles vary by firmware - read platform_profile_choices first
         if (SysfsHelper.Exists(SysfsHelper.PlatformProfile))
@@ -166,37 +161,6 @@ public class LinuxPowerManager : IPowerManager
                 }
                 Helpers.Logger.WriteLine($"Platform profile '{profile}' not available, using '{fallback}' (choices: {string.Join(' ', available)})");
                 profile = fallback;
-            }
-
-            // Legion 5 Pro 16IAH7H (J2CN BIOS): switching low-power directly to
-            // performance is unreliable in firmware - bounce through balanced.
-            if (profile == "performance"
-                && Helpers.AppConfig.IsLenovoDevice()
-                && Lenovo.LenovoDetection.HasQuietToPerformanceBug())
-            {
-                string? current = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
-                if (current is "low-power" or "quiet")
-                {
-                    SysfsHelper.WriteAttribute(SysfsHelper.PlatformProfile, "balanced");
-                    Thread.Sleep(500);
-                }
-            }
-
-            // Legion 2023 (K1CN BIOS): leaving the custom (God-mode) profile by
-            // jumping straight to another mode hits a firmware bug (LLT quirk:
-            // "leave custom by stepping modes one at a time") - bounce through
-            // balanced first.
-            if (profile != "custom" && profile != "balanced"
-                && Helpers.AppConfig.IsLenovoDevice()
-                && Lenovo.LenovoDetection.HasCustomModeSwitchBug())
-            {
-                string? current = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
-                if (current == "custom")
-                {
-                    Helpers.Logger.WriteLine("K1CN quirk: stepping custom -> balanced before target profile");
-                    SysfsHelper.WriteAttribute(SysfsHelper.PlatformProfile, "balanced");
-                    Thread.Sleep(500);
-                }
             }
 
             SysfsHelper.WriteAttribute(SysfsHelper.PlatformProfile, profile);

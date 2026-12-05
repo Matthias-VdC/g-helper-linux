@@ -115,11 +115,6 @@
  *       line per command. Quit, EOF, a signal or 5 s without a command
  *       hands the fans back to the BIOS.
  *
- *   lenovo-flip-to-start <0|1>
- *       Write the Lenovo "Flip to Start" FBSWIF UEFI variable (power on when
- *       the lid opens). Hardcoded variable path; clears the efivarfs
- *       immutable flag first. Payload: 4-byte attrs (0x7) + enabled byte.
- *
  *   bpf-caps
  *       Report what the eBPF GPU block needs, one key=value line each:
  *       lsm_active (bpf in the active LSM list), kernel_config (CONFIG_BPF_LSM),
@@ -275,8 +270,6 @@ int main(int argc, char **argv)
             return do_ec_fanctl();
         if (strcmp(argv[1], "msr-uv") == 0)
             return do_msr_uv(argc, argv);
-        if (strcmp(argv[1], "lenovo-flip-to-start") == 0)
-            return do_lenovo_flip_to_start(argc, argv);
         if (strcmp(argv[1], "bpf-caps") == 0)
             return do_bpf_caps();
         if (strcmp(argv[1], "bpf-block") == 0)

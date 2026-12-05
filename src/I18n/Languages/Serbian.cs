@@ -62,7 +62,6 @@ public static class Serbian
         ["backlight_low"] = "Ниско",
         ["backlight_medium"] = "Средње",
         ["backlight_high"] = "Високо",
-        ["backlight_auto"] = "Ауто",
         ["backlight_level"] = "Ниво {0}",
         ["backlight_prefix"] = "Позадинско осветљење: {0}",
         ["color_primary"] = "Примарна боја",
@@ -549,7 +548,6 @@ public static class Serbian
         ["speed_fast"] = "Брзо",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Звук",
         ["sysinfo_battery_header"] = "Батерија",
 
         // MISC

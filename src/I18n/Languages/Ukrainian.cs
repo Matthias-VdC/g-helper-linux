@@ -59,7 +59,6 @@ public static class Ukrainian
         ["backlight_low"] = "Низьке",
         ["backlight_medium"] = "Середнє",
         ["backlight_high"] = "Високе",
-        ["backlight_auto"] = "Авто",
         ["backlight_level"] = "Рівень {0}",
         ["backlight_prefix"] = "Підсвічування: {0}",
         ["color_primary"] = "Основний колір",
@@ -546,7 +545,6 @@ public static class Ukrainian
         ["speed_fast"] = "Швидко",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Аудіо",
         ["sysinfo_battery_header"] = "Батарея",
 
         // MISC

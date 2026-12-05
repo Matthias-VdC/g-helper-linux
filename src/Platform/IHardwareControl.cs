@@ -3,7 +3,6 @@ namespace GHelper.Linux.Platform;
 /// <summary>
 /// Abstraction over the vendor platform hardware interface (EC/WMI).
 /// ASUS: asus-wmi kernel module via sysfs + evdev (ATKACPI DSTS/DEVS on Windows).
-/// Lenovo: ideapad-laptop + lenovo-wmi-* kernel modules via sysfs + evdev.
 /// </summary>
 public interface IHardwareControl : IDisposable
 {
@@ -140,12 +139,8 @@ public interface IHardwareControl : IDisposable
     /// <summary>Set keyboard backlight brightness (0..<see cref="KbdMaxBrightness"/>).</summary>
     void SetKeyboardBrightness(int level);
 
-    /// <summary>Highest valid step for the backlight (inclusive). ASUS=3,
-    /// Lenovo IdeaPad LEDs report 1 (on/off) or 2 (tristate), 3 with Auto.</summary>
+    /// <summary>Highest valid step for the backlight (inclusive). ASUS=3.</summary>
     int KbdMaxBrightness { get; }
-
-    /// <summary>Backlight level that means Auto (light sensor), or -1 when there is none.</summary>
-    int KbdAutoLevel => -1;
 
     /// <summary>Set TUF keyboard RGB color.</summary>
     void SetKeyboardRgb(byte r, byte g, byte b);
@@ -157,11 +152,6 @@ public interface IHardwareControl : IDisposable
 
     /// <summary>Fired for configurable key bindings (m4, fnf4, fnf5).</summary>
     event Action<string>? KeyBindingEvent;
-
-    /// <summary>Fired when platform_profile changes outside the app (e.g. the
-    /// firmware thermal-mode hotkey Fn+Q on Lenovo). Payload is the new
-    /// kernel profile token ("balanced", "performance", ...).</summary>
-    event Action<string>? PlatformProfileChanged;
 
     /// <summary>Start listening for WMI/evdev events.</summary>
     void SubscribeEvents();

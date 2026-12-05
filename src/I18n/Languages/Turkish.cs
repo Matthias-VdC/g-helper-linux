@@ -59,7 +59,6 @@ public static class Turkish
         ["backlight_low"] = "Düşük",
         ["backlight_medium"] = "Orta",
         ["backlight_high"] = "Yüksek",
-        ["backlight_auto"] = "Otomatik",
         ["backlight_level"] = "Seviye {0}",
         ["backlight_prefix"] = "Arka Işık: {0}",
         ["color_primary"] = "Ana renk",
@@ -546,7 +545,6 @@ public static class Turkish
         ["speed_fast"] = "Hızlı",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Ses",
         ["sysinfo_battery_header"] = "Pil",
 
         // MISC

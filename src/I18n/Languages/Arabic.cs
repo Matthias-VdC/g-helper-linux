@@ -62,7 +62,6 @@ public static class Arabic
         ["backlight_low"] = "منخفض",
         ["backlight_medium"] = "متوسط",
         ["backlight_high"] = "مرتفع",
-        ["backlight_auto"] = "تلقائي",
         ["backlight_level"] = "المستوى {0}",
         ["backlight_prefix"] = "الإضاءة الخلفية: {0}",
         ["color_primary"] = "اللون الأساسي",
@@ -549,7 +548,6 @@ public static class Arabic
         ["speed_fast"] = "سريع",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "الصوت",
         ["sysinfo_battery_header"] = "البطارية",
 
         // MISC

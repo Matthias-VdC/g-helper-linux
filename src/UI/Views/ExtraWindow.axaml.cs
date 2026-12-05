@@ -50,7 +50,6 @@ public partial class ExtraWindow : Window
             RefreshDisplay();
             RefreshGpuBackend();
             RefreshOther();
-            RefreshLenovo();
             RefreshPower();
             RefreshSystemInfo();
             RefreshAdvanced();
@@ -113,7 +112,7 @@ public partial class ExtraWindow : Window
 
         // Other
         // Ally has no lid - clamshell-mode toggle is meaningless on a handheld.
-        // No lid on any handheld (Ally or Legion Go), so no clamshell mode.
+        // No lid on the Ally, so no clamshell mode.
         checkClamshell.IsVisible = !Helpers.AppConfig.IsHandheldDevice();
 
         ToolTip.SetTip(panelDeepSleep, Labels.Get("deep_sleep_tooltip"));
@@ -511,7 +510,7 @@ public partial class ExtraWindow : Window
     }
 
     private static string KbdLevelText(int level)
-        => level == App.Wmi?.KbdAutoLevel ? Labels.Get("backlight_auto") : level.ToString();
+        => level.ToString();
 
     private void SliderKbdBrightness_ValueChanged(object? sender,
         Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
@@ -601,31 +600,16 @@ public partial class ExtraWindow : Window
     private void InitKeyBindings()
     {
         bool isAlly = Helpers.AppConfig.IsAlly();
-        bool isLenovo = Helpers.AppConfig.IsLenovoDevice();
 
-        if (isLenovo)
-        {
-            // Lenovo bindable keys: Novo button (KEY_PROG1/2) and the
-            // refresh-rate toggle key; there is no third configurable key.
-            _keyBindingCombos[comboKeyM4] = "novo";
-            _keyBindingCombos[comboKeyFnF4] = "refresh_rate";
-            labelKeyM4.Text = Input.InputDispatcher.ConfigurableKeyNames["novo"];
-            labelKeyFnF4.Text = Input.InputDispatcher.ConfigurableKeyNames["refresh_rate"];
-            comboKeyFnF5.IsVisible = false;
-            labelKeyFnF5.IsVisible = false;
-        }
-        else
-        {
-            _keyBindingCombos[comboKeyM4] = "m4";
-            _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
-            _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
+        _keyBindingCombos[comboKeyM4] = "m4";
+        _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
+        _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
 
-            if (isAlly)
-            {
-                labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
-                labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
-                labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
-            }
+        if (isAlly)
+        {
+            labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
+            labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
+            labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
         }
 
         foreach (var (combo, bindingName) in _keyBindingCombos)
@@ -1072,27 +1056,19 @@ public partial class ExtraWindow : Window
         // Keep keyboard/lightbar lit (override system/idle dimming)
         checkKeepBacklight.IsChecked = Helpers.AppConfig.Is("kb_keep_on");
 
-        // Camera (Lenovo EC power gate when present, else the camera USB port)
+        // Camera (the camera USB port)
         checkCamera.IsChecked = LinuxSystemIntegration.IsCameraEnabled();
 
-        // Touchpad (hide if not found; Lenovo EC gate preferred when registered)
-        if (Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasTouchpadCtl())
+        // Touchpad (hide if not found)
+        var touchpadState = LinuxSystemIntegration.IsTouchpadEnabled();
+        if (touchpadState == null)
         {
-            checkTouchpad.IsVisible = true;
-            checkTouchpad.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.GetTouchpad();
+            checkTouchpad.IsVisible = false;
         }
         else
         {
-            var touchpadState = LinuxSystemIntegration.IsTouchpadEnabled();
-            if (touchpadState == null)
-            {
-                checkTouchpad.IsVisible = false;
-            }
-            else
-            {
-                checkTouchpad.IsVisible = true;
-                checkTouchpad.IsChecked = touchpadState.Value;
-            }
+            checkTouchpad.IsVisible = true;
+            checkTouchpad.IsChecked = touchpadState.Value;
         }
 
         // Touchscreen (hide if not found)
@@ -1124,184 +1100,6 @@ public partial class ExtraWindow : Window
         {
             Helpers.Logger.WriteLine($"NumberPad probe failed: {ex.Message}");
         }
-    }
-
-    //  LENOVO (Vantage-parity hardware toggles) 
-
-    private void RefreshLenovo()
-    {
-        if (!Helpers.AppConfig.IsLenovoDevice())
-            return;
-
-        // Conservation: proper on/off toggle (the slider mapping stays too)
-        bool hasConservation = Platform.Linux.Lenovo.LenovoDetection.HasChargeTypes()
-            || Platform.Linux.Lenovo.LenovoDetection.HasConservationMode();
-        checkLenovoConservation.IsVisible = hasConservation;
-        if (hasConservation)
-        {
-            checkLenovoConservation.Content =
-                $"Battery conservation mode (cap charge at ~{Platform.Linux.Lenovo.LinuxLenovoWmi.ConservationCap}%)";
-            checkLenovoConservation.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.IsConservationActive();
-        }
-
-        bool hasRapid = Platform.Linux.Lenovo.LenovoDetection.HasRapidCharge();
-        checkLenovoRapidCharge.IsVisible = hasRapid;
-        labelLenovoRapidChargeHint.IsVisible = hasRapid;
-        if (hasRapid)
-        {
-            checkLenovoRapidCharge.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.GetRapidCharge();
-        }
-
-        bool hasUsb = Platform.Linux.Lenovo.LenovoDetection.HasUsbCharging();
-        checkLenovoUsbCharging.IsVisible = hasUsb;
-        if (hasUsb)
-        {
-            checkLenovoUsbCharging.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.GetUsbCharging();
-        }
-
-        bool hasFnLock = Platform.Linux.Lenovo.LenovoDetection.HasFnLock();
-        checkLenovoFnLock.IsVisible = hasFnLock;
-        if (hasFnLock)
-        {
-            checkLenovoFnLock.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.GetFnLock();
-        }
-
-        var flip = Platform.Linux.Lenovo.LenovoFeatures.GetFlipToStart();
-        checkLenovoFlipToStart.IsVisible = flip != null;
-        if (flip != null)
-        {
-            checkLenovoFlipToStart.IsChecked = flip.Value;
-        }
-
-        bool hasExtreme = Platform.Linux.Lenovo.LenovoDetection.HasExtremeProfile();
-        checkLenovoExtremeTurbo.IsVisible = hasExtreme;
-        labelLenovoExtremeHint.IsVisible = hasExtreme;
-        if (hasExtreme)
-        {
-            checkLenovoExtremeTurbo.IsChecked =
-                Helpers.AppConfig.GetString("platform_profile_1") == "max-power";
-        }
-
-        bool hasMicFix = Platform.Linux.Lenovo.LenovoFeatures.IsMicBoostFixAvailable();
-        checkLenovoMicFix.IsVisible = hasMicFix;
-        labelLenovoMicFixHint.IsVisible = hasMicFix;
-        if (hasMicFix)
-        {
-            checkLenovoMicFix.IsChecked = Helpers.AppConfig.Is("lenovo_mic_boost_fix");
-        }
-
-        bool hasDust = Platform.Linux.Lenovo.LenovoFeatures.IsDustCleanSupported();
-        rowLenovoDustClean.IsVisible = hasDust;
-        if (hasDust)
-        {
-            labelLenovoDustCleanBtn.Text = Platform.Linux.Lenovo.LenovoFeatures.IsDustCleanRunning ? "Stop" : "Start";
-        }
-
-    }
-
-    private void CheckLenovoConservation_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkLenovoConservation.IsChecked ?? false;
-        // Route through BatteryControl so the charge_limit config + main
-        // window slider stay coherent (cap = conservation, 100 = standard).
-        Battery.BatteryControl.SetBatteryChargeLimit(on ? Platform.Linux.Lenovo.LinuxLenovoWmi.ConservationCap : 100);
-        _suppressEvents = true;
-        RefreshLenovo();
-        _suppressEvents = false;
-    }
-
-    private void CheckLenovoRapidCharge_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkLenovoRapidCharge.IsChecked ?? false;
-        Platform.Linux.Lenovo.LenovoFeatures.SetRapidCharge(on);
-        // Firmware turns conservation off when rapid charge goes on.
-        _suppressEvents = true;
-        RefreshLenovo();
-        _suppressEvents = false;
-    }
-
-    private void CheckLenovoUsbCharging_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Platform.Linux.Lenovo.LenovoFeatures.SetUsbCharging(checkLenovoUsbCharging.IsChecked ?? false);
-    }
-
-    private void CheckLenovoFnLock_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Platform.Linux.Lenovo.LenovoFeatures.SetFnLock(checkLenovoFnLock.IsChecked ?? false);
-    }
-
-    private void CheckLenovoFlipToStart_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkLenovoFlipToStart.IsChecked ?? false;
-        Task.Run(() =>
-        {
-            bool ok = Platform.Linux.Lenovo.LenovoFeatures.SetFlipToStart(on);
-            if (!ok)
-            {
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    _suppressEvents = true;
-                    RefreshLenovo();
-                    _suppressEvents = false;
-                });
-            }
-        });
-    }
-
-    private void CheckLenovoExtremeTurbo_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkLenovoExtremeTurbo.IsChecked ?? false;
-        // Rides the existing per-mode platform_profile override: Turbo (base
-        // mode 1) maps to max-power instead of performance.
-        if (on)
-            Helpers.AppConfig.Set("platform_profile_1", "max-power");
-        else
-            Helpers.AppConfig.Remove("platform_profile_1");
-        // Re-apply if currently in Turbo so the change takes effect now.
-        if (Mode.Modes.GetCurrentBase() == 1)
-            App.Mode?.SetPerformanceMode(persist: false);
-        RefreshPower();
-    }
-
-    private void CheckLenovoMicFix_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkLenovoMicFix.IsChecked ?? false;
-        Helpers.AppConfig.Set("lenovo_mic_boost_fix", on ? 1 : 0);
-        if (on)
-            Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
-    }
-
-    private void ButtonLenovoDustClean_Click(object? sender, RoutedEventArgs e)
-    {
-        if (Platform.Linux.Lenovo.LenovoFeatures.IsDustCleanRunning)
-        {
-            Platform.Linux.Lenovo.LenovoFeatures.StopDustClean();
-            labelLenovoDustCleanBtn.Text = "Start";
-            return;
-        }
-
-        Platform.Linux.Lenovo.LenovoFeatures.StartDustClean(30, () =>
-            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-            {
-                if (rowLenovoDustClean.IsVisible)
-                    labelLenovoDustCleanBtn.Text = "Start";
-            }));
-        labelLenovoDustCleanBtn.Text = "Stop";
-        App.System?.ShowNotification("Lenovo", "Dust cleaning: fans at maximum for 30 s", "preferences-system");
     }
 
     // Status LED indicators (raw WMI only). Probe runs on a background
@@ -1650,11 +1448,7 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         bool enabled = checkTouchpad.IsChecked ?? true;
-        // Lenovo: ideapad EC touchpad gate when registered (touchpad_ctrl_via_ec=1).
-        if (Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasTouchpadCtl())
-            Platform.Linux.Lenovo.LenovoFeatures.SetTouchpad(enabled);
-        else
-            LinuxSystemIntegration.SetTouchpadEnabled(enabled);
+        LinuxSystemIntegration.SetTouchpadEnabled(enabled);
         App.System?.ShowNotification(Labels.Get("touchpad"),
             enabled ? Labels.Get("enabled") : Labels.Get("disabled"),
             enabled ? "input-touchpad-on" : "input-touchpad-off");
@@ -1930,15 +1724,7 @@ public partial class ExtraWindow : Window
         labelKernel.Text = Labels.Format("kernel_prefix", sys.GetKernelVersion());
 
         bool wmiLoaded = sys.IsPlatformDriverLoaded();
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            var (driver, loaded) = Platform.Linux.Lenovo.LenovoDetection.PlatformDriver();
-            labelAsusWmi.Text = $"{driver}: {(loaded ? "loaded" : "not loaded")}";
-        }
-        else
-        {
-            labelAsusWmi.Text = wmiLoaded ? Labels.Get("asus_wmi_loaded") : Labels.Get("asus_wmi_not_loaded");
-        }
+        labelAsusWmi.Text = wmiLoaded ? Labels.Get("asus_wmi_loaded") : Labels.Get("asus_wmi_not_loaded");
 
         // Feature detection
         var features = new List<string>();

@@ -544,7 +544,7 @@ public static class GpuSwitchTests
         });
 
         Console.WriteLine();
-        Console.WriteLine("--- No MUX hardware (raw WMI, Lenovo, non-ASUS) ---");
+        Console.WriteLine("--- No MUX hardware (raw WMI, non-ASUS) ---");
 
         Harness.Scenario("NoMux_EcoThenStandard_LiveWithoutMuxWrites", sb =>
         {

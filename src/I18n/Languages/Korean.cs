@@ -62,7 +62,6 @@ public static class Korean
         ["backlight_low"] = "낮음",
         ["backlight_medium"] = "중간",
         ["backlight_high"] = "높음",
-        ["backlight_auto"] = "자동",
         ["backlight_level"] = "레벨 {0}",
         ["backlight_prefix"] = "백라이트: {0}",
         ["color_primary"] = "기본 색상",
@@ -549,7 +548,6 @@ public static class Korean
         ["speed_fast"] = "빠름",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "오디오",
         ["sysinfo_battery_header"] = "배터리",
 
         // MISC

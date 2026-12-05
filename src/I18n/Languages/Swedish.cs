@@ -62,7 +62,6 @@ public static class Swedish
         ["backlight_low"] = "Låg",
         ["backlight_medium"] = "Medel",
         ["backlight_high"] = "Hög",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Nivå {0}",
         ["backlight_prefix"] = "Bakgrundsbelysning: {0}",
         ["color_primary"] = "Primärfärg",
@@ -549,7 +548,6 @@ public static class Swedish
         ["speed_fast"] = "Snabb",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Ljud",
         ["sysinfo_battery_header"] = "Batteri",
 
         // MISC

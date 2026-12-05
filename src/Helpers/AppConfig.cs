@@ -395,7 +395,7 @@ public static class AppConfig
 
     private static string? _vendor;
 
-    /// <summary>DMI system vendor string (e.g. "ASUSTeK COMPUTER INC.", "LENOVO").</summary>
+    /// <summary>DMI system vendor string (e.g. "ASUSTeK COMPUTER INC.").</summary>
     public static string GetDmiVendor()
     {
         if (_vendor != null)
@@ -407,15 +407,15 @@ public static class AppConfig
     }
 
     /// <summary>Hardware vendor class this build is running on. Generic
-    /// covers everything that is neither ASUS nor Lenovo (Dell, HP,
+    /// covers everything that is not ASUS (Lenovo, Dell, HP,
     /// Framework, desktops): universal features only, no vendor-specific
     /// provisioning or probes.</summary>
-    public enum DeviceVendor { Asus, Lenovo, Generic }
+    public enum DeviceVendor { Asus, Generic }
 
     private static DeviceVendor? _vendorKind;
 
     /// <summary>Detected vendor class. Overridable with the "vendor" config
-    /// key set to "asus", "lenovo" or "generic" (cached; restart to apply).</summary>
+    /// key set to "asus" or "generic" (cached; restart to apply).</summary>
     public static DeviceVendor Vendor => _vendorKind ??= DetectVendor();
 
     private static DeviceVendor DetectVendor()
@@ -423,8 +423,6 @@ public static class AppConfig
         string? force = GetString("vendor");
         if (force != null)
         {
-            if (force.Equals("lenovo", StringComparison.OrdinalIgnoreCase))
-                return DeviceVendor.Lenovo;
             if (force.Equals("asus", StringComparison.OrdinalIgnoreCase))
                 return DeviceVendor.Asus;
             if (force.Equals("generic", StringComparison.OrdinalIgnoreCase))
@@ -432,24 +430,17 @@ public static class AppConfig
         }
 
         string vendor = GetDmiVendor();
-        if (vendor.Contains("LENOVO", StringComparison.OrdinalIgnoreCase)
-            || vendor.Contains("MOTOROLA", StringComparison.OrdinalIgnoreCase))
-            return DeviceVendor.Lenovo;
         if (vendor.Contains("ASUS", StringComparison.OrdinalIgnoreCase))
             return DeviceVendor.Asus;
         return DeviceVendor.Generic;
     }
 
-    /// <summary>True on Lenovo hardware (DMI sys_vendor contains LENOVO, or
-    /// Motorola which Lenovo uses on some devices).</summary>
-    public static bool IsLenovoDevice() => Vendor == DeviceVendor.Lenovo;
-
     /// <summary>True on ASUS hardware only (DMI sys_vendor contains ASUS).
-    /// Non-ASUS, non-Lenovo machines are Generic, NOT ASUS: ASUS-only
+    /// Non-ASUS machines are Generic, NOT ASUS: ASUS-only
     /// features (fan curve editor, NumberPad, AURA hysteresis) stay off.</summary>
     public static bool IsAsusDevice() => Vendor == DeviceVendor.Asus;
 
-    /// <summary>Neither ASUS nor Lenovo: universal feature set only.</summary>
+    /// <summary>Not ASUS: universal feature set only.</summary>
     public static bool IsGenericDevice() => Vendor == DeviceVendor.Generic;
 
     // Model detection (Linux: DMI sysfs)
@@ -520,15 +511,8 @@ public static class AppConfig
     public static bool IsAlly() =>
         ContainsModel("RC71") || ContainsModel("RC72") || ContainsModel("RC73") || ContainsModel("RC74");
 
-    /// <summary>Lenovo Legion Go family, by DMI product_name numbers (same
-    /// list hhd matches): Go 83E1, Go 2 83N0/83N1, Go S 83L3/83N6/83Q2/83Q3.</summary>
-    public static bool IsLegionGo() =>
-        ContainsModel("83E1") || ContainsModel("83N0") || ContainsModel("83N1")
-        || ContainsModel("83L3") || ContainsModel("83N6") || ContainsModel("83Q2")
-        || ContainsModel("83Q3");
-
-    /// <summary>Any supported gaming handheld (ROG Ally or Legion Go).</summary>
-    public static bool IsHandheldDevice() => IsAlly() || IsLegionGo();
+    /// <summary>Any supported gaming handheld (ROG Ally).</summary>
+    public static bool IsHandheldDevice() => IsAlly();
     public static bool IsASUS() => ContainsModel("ROG") || ContainsModel("TUF") || ContainsModel("Vivobook") || ContainsModel("Zenbook");
     public static bool IsVivoZenPro() => ContainsModel("Vivobook") || ContainsModel("Zenbook") || ContainsModel("ProArt") || ContainsModel("EXPERTBOOK") || ContainsModel(" V16") || ContainsModel("ASUSLaptop") || ContainsModel("Adolbook");
 

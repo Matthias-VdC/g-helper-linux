@@ -59,7 +59,6 @@ public static class Italian
         ["backlight_low"] = "Bassa",
         ["backlight_medium"] = "Media",
         ["backlight_high"] = "Alta",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Livello {0}",
         ["backlight_prefix"] = "Retroilluminazione: {0}",
         ["color_primary"] = "Colore principale",
@@ -546,7 +545,6 @@ public static class Italian
         ["speed_fast"] = "Veloce",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Audio",
         ["sysinfo_battery_header"] = "Batteria",
 
         // MISC

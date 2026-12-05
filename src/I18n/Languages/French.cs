@@ -59,7 +59,6 @@ public static class French
         ["backlight_low"] = "Faible",
         ["backlight_medium"] = "Moyen",
         ["backlight_high"] = "Élevé",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Niveau {0}",
         ["backlight_prefix"] = "Rétroéclairage : {0}",
         ["color_primary"] = "Couleur principale",
@@ -546,7 +545,6 @@ public static class French
         ["speed_fast"] = "Rapide",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Audio",
         ["sysinfo_battery_header"] = "Batterie",
 
         // MISC

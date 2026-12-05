@@ -255,18 +255,6 @@ public partial class MainWindow : Window
         SetButtonText(buttonBalanced, Labels.Get("mode_balanced"));
         SetButtonText(buttonTurbo, Labels.Get("mode_turbo"));
 
-
-        // Lenovo: the power button LED mirrors the firmware thermal mode -
-        // surface the color mapping as tooltips for discoverability.
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            ToolTip.SetTip(buttonSilent, "Quiet - power button LED: blue");
-            ToolTip.SetTip(buttonBalanced, "Balanced - power button LED: white");
-            ToolTip.SetTip(buttonTurbo,
-                Helpers.AppConfig.GetString("platform_profile_1") == "max-power"
-                    ? "Extreme (max-power) - power button LED: purple"
-                    : "Performance - power button LED: red");
-        }
         SetButtonText(buttonFans, Labels.Get("fans_power"));
         SetButtonText(buttonEco, Labels.Get("gpu_eco"));
         SetButtonText(buttonStandard, Labels.Get("gpu_standard"));
@@ -501,16 +489,6 @@ public partial class MainWindow : Window
 
         labelGPU.Text = Labels.Format("gpu_mode_prefix", modeName);
         labelGPUMode.Text = modeName;
-
-        // Lenovo: append the dGPU's runtime PM status (active/suspended) -
-        // there is no firmware Eco state to show, but runtime_status tells
-        // the user whether the dGPU is actually powered right now.
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            string? runtime = ReadDgpuRuntimeStatus();
-            if (runtime != null)
-                labelGPU.Text += $" (dGPU {runtime})";
-        }
 
         _gpuHeaderBase = labelGPU.Text;
         ApplyGpuBlockIndicator();
@@ -1365,7 +1343,6 @@ public partial class MainWindow : Window
         {
             string level = brightness switch
             {
-                _ when brightness == wmi.KbdAutoLevel => Labels.Get("backlight_auto"),
                 0 => Labels.Get("backlight_off"),
                 1 => Labels.Get("backlight_low"),
                 2 => Labels.Get("backlight_medium"),
@@ -1382,33 +1359,12 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Initialize AURA hardware - HID handshake, load config, apply RGB.
-    /// On Lenovo the ITE 4-zone / Spectrum backend takes this role instead.
     /// </summary>
     public static bool InitAuraHardware()
     {
         if (_auraHardwareInitialized)
-            return Helpers.AppConfig.IsLenovoDevice() ? USB.LenovoRgb.IsAvailable() : Aura.IsAvailable();
+            return Aura.IsAvailable();
         _auraHardwareInitialized = true;
-
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            if (!USB.LenovoRgb.IsAvailable())
-            {
-                Helpers.Logger.WriteLine("No Lenovo RGB HID device found - RGB controls hidden");
-                return false;
-            }
-            Helpers.Logger.WriteLine($"Lenovo RGB keyboard found ({USB.LenovoRgb.Kind}) - initializing RGB controls");
-            USB.LenovoRgb.Init();
-            // Init() runs Apply(); IsAvailable() now reflects whether the
-            // firmware accepted the write. False on SKUs that detect but
-            // reject SetFeature.
-            if (!USB.LenovoRgb.IsAvailable())
-            {
-                Helpers.Logger.WriteLine("Lenovo RGB apply failed - RGB controls hidden");
-                return false;
-            }
-            return true;
-        }
 
         if (!Aura.IsAvailable())
         {
@@ -1446,10 +1402,6 @@ public partial class MainWindow : Window
         return true;
     }
 
-    /// <summary>True when the RGB panel drives the Lenovo ITE backend
-    /// (LenovoRgb) instead of ASUS Aura.</summary>
-    private bool IsLenovoRgb => Helpers.AppConfig.IsLenovoDevice() && USB.LenovoRgb.IsAvailable();
-
     private void InitAura()
     {
         if (_auraInitialized)
@@ -1469,14 +1421,6 @@ public partial class MainWindow : Window
         panelAura.IsVisible = hasAura || Helpers.AppConfig.Is("show_aura_dev");
         if (!hasAura)
             return;
-
-        if (IsLenovoRgb)
-        {
-            InitLenovoRgbCombos();
-            _auraInitialized = true;
-            UpdateColorButtons();
-            return;
-        }
 
         _auraInitialized = true;
 
@@ -1523,18 +1467,6 @@ public partial class MainWindow : Window
 
     private void UpdateColorButtons()
     {
-        if (IsLenovoRgb)
-        {
-            buttonColor1.Background = new SolidColorBrush(
-                Color.FromRgb(USB.LenovoRgb.ColorR, USB.LenovoRgb.ColorG, USB.LenovoRgb.ColorB));
-            buttonColor2.Background = new SolidColorBrush(
-                Color.FromRgb(USB.LenovoRgb.Color2R, USB.LenovoRgb.Color2G, USB.LenovoRgb.Color2B));
-            buttonColor1.IsVisible = USB.LenovoRgb.UsesColor();
-            buttonColor2.IsVisible = USB.LenovoRgb.HasSecondColor();
-            comboAuraSpeed.IsVisible = USB.LenovoRgb.UsesSpeed();
-            return;
-        }
-
         buttonColor1.Background = new SolidColorBrush(
             Color.FromRgb(Aura.ColorR, Aura.ColorG, Aura.ColorB));
         buttonColor2.Background = new SolidColorBrush(
@@ -1553,48 +1485,11 @@ public partial class MainWindow : Window
         comboAuraSpeed.IsVisible = Aura.UsesSpeed();
     }
 
-    /// <summary>Populate the mode/speed combos from the Lenovo RGB backend.</summary>
-    private void InitLenovoRgbCombos()
-    {
-        _suppressAuraEvents = true;
-
-        comboAuraMode.Items.Clear();
-        int selectedIdx = 0, idx = 0;
-        foreach (var kv in USB.LenovoRgb.GetModes())
-        {
-            comboAuraMode.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
-            if (kv.Key == (int)USB.LenovoRgb.Mode)
-                selectedIdx = idx;
-            idx++;
-        }
-        comboAuraMode.SelectedIndex = selectedIdx;
-
-        comboAuraSpeed.Items.Clear();
-        selectedIdx = 0;
-        idx = 0;
-        foreach (var kv in USB.LenovoRgb.GetSpeeds())
-        {
-            comboAuraSpeed.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
-            if (kv.Key == USB.LenovoRgb.Speed)
-                selectedIdx = idx;
-            idx++;
-        }
-        comboAuraSpeed.SelectedIndex = selectedIdx;
-
-        _suppressAuraEvents = false;
-    }
-
     /// <summary>Rebuild Aura mode/speed combo items with current language strings.</summary>
     private void RefreshAuraCombos()
     {
         if (!_auraInitialized)
             return;
-
-        if (IsLenovoRgb)
-        {
-            InitLenovoRgbCombos();
-            return;
-        }
 
         _suppressAuraEvents = true;
 
@@ -1634,15 +1529,6 @@ public partial class MainWindow : Window
             return;
         if (comboAuraMode.SelectedItem is ComboBoxItem item && item.Tag is int modeVal)
         {
-            if (IsLenovoRgb)
-            {
-                Helpers.Logger.WriteLine($"Lenovo RGB mode changed → {(USB.LenovoRgbMode)modeVal}");
-                Helpers.AppConfig.Set("lenovo_rgb_mode", modeVal);
-                USB.LenovoRgb.Mode = (USB.LenovoRgbMode)modeVal;
-                UpdateColorButtons();
-                ApplyAuraAsync();
-                return;
-            }
             Helpers.Logger.WriteLine($"AURA mode changed → {(AuraMode)modeVal}");
             Helpers.AppConfig.Set("aura_mode", modeVal);
             Aura.Mode = (AuraMode)modeVal;
@@ -1657,13 +1543,6 @@ public partial class MainWindow : Window
             return;
         if (comboAuraSpeed.SelectedItem is ComboBoxItem item && item.Tag is int speedVal)
         {
-            if (IsLenovoRgb)
-            {
-                Helpers.AppConfig.Set("lenovo_rgb_speed", speedVal);
-                USB.LenovoRgb.Speed = speedVal;
-                ApplyAuraAsync();
-                return;
-            }
             Helpers.AppConfig.Set("aura_speed", speedVal);
             Aura.Speed = (AuraSpeed)speedVal;
             ApplyAuraAsync();
@@ -1672,20 +1551,6 @@ public partial class MainWindow : Window
 
     private void ButtonColor1_Click(object? sender, RoutedEventArgs e)
     {
-        if (IsLenovoRgb)
-        {
-            ShowColorPicker("lenovo_rgb_color", USB.LenovoRgb.ColorR, USB.LenovoRgb.ColorG, USB.LenovoRgb.ColorB, (r, g, b) =>
-            {
-                USB.LenovoRgb.ColorR = r;
-                USB.LenovoRgb.ColorG = g;
-                USB.LenovoRgb.ColorB = b;
-                Helpers.AppConfig.Set("lenovo_rgb_color", USB.LenovoRgb.GetColorArgb());
-                UpdateColorButtons();
-                ApplyAuraAsync();
-            });
-            return;
-        }
-
         ShowColorPicker("aura_color", Aura.ColorR, Aura.ColorG, Aura.ColorB, (r, g, b) =>
         {
             Aura.ColorR = r;
@@ -1699,20 +1564,6 @@ public partial class MainWindow : Window
 
     private void ButtonColor2_Click(object? sender, RoutedEventArgs e)
     {
-        if (IsLenovoRgb)
-        {
-            ShowColorPicker("lenovo_rgb_color2", USB.LenovoRgb.Color2R, USB.LenovoRgb.Color2G, USB.LenovoRgb.Color2B, (r, g, b) =>
-            {
-                USB.LenovoRgb.Color2R = r;
-                USB.LenovoRgb.Color2G = g;
-                USB.LenovoRgb.Color2B = b;
-                Helpers.AppConfig.Set("lenovo_rgb_color2", USB.LenovoRgb.GetColor2Argb());
-                UpdateColorButtons();
-                ApplyAuraAsync();
-            });
-            return;
-        }
-
         ShowColorPicker("aura_color2", Aura.Color2R, Aura.Color2G, Aura.Color2B, (r, g, b) =>
         {
             Aura.Color2R = r;
@@ -1739,15 +1590,11 @@ public partial class MainWindow : Window
 
     private void ApplyAuraAsync()
     {
-        bool lenovo = IsLenovoRgb;
         Task.Run(() =>
         {
             try
             {
-                if (lenovo)
-                    USB.LenovoRgb.Apply();
-                else
-                    Aura.ApplyAura();
+                Aura.ApplyAura();
             }
             catch (Exception ex)
             {
@@ -1762,15 +1609,14 @@ public partial class MainWindow : Window
         if (wmi == null)
             return;
 
-        // Cycle 0..max then wrap. Driver-reported max prevents overshoot on
-        // Lenovo on/off (1) and tristate (2) backlights.
+        // Cycle 0..max then wrap at the driver-reported max.
         int max = Math.Max(1, wmi.KbdMaxBrightness);
         int current = wmi.GetKeyboardBrightness();
         if (current < 0)
             current = 0;
         int next = (current + 1) % (max + 1);
 
-        // HID command + sysfs write (no-op HID on Lenovo, sysfs still works).
+        // HID command + sysfs write.
         USB.Aura.ApplyBrightness(next, "Toggle");
 
         // Persist so keep-on timer and AC/DC transitions use the new value.
@@ -2015,15 +1861,7 @@ public partial class MainWindow : Window
         labelSysKernel.Text = Labels.Format("kernel_prefix", sys.GetKernelVersion());
 
         bool wmiLoaded = sys.IsPlatformDriverLoaded();
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            var (driver, loaded) = Platform.Linux.Lenovo.LenovoDetection.PlatformDriver();
-            labelSysWmi.Text = $"{driver}: {(loaded ? "loaded" : "not loaded")}";
-        }
-        else
-        {
-            labelSysWmi.Text = wmiLoaded ? Labels.Get("asus_wmi_loaded") : Labels.Get("asus_wmi_not_loaded");
-        }
+        labelSysWmi.Text = wmiLoaded ? Labels.Get("asus_wmi_loaded") : Labels.Get("asus_wmi_not_loaded");
 
         var features = new List<string>();
         var wmi = App.Wmi;

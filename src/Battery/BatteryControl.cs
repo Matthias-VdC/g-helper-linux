@@ -103,14 +103,6 @@ public static class BatteryControl
             else
                 limit = 100;
         }
-        // Lenovo conservation fallback has exactly two outcomes: snap the
-        // request so the slider never claims an in-between percentage.
-        else if (App.Wmi is Platform.Linux.Lenovo.LinuxLenovoWmi lw
-            && lw.UsesConservationFallback)
-        {
-            int cap = Platform.Linux.Lenovo.LinuxLenovoWmi.ConservationCap;
-            limit = limit <= cap ? cap : 100;
-        }
 
         bool ok = App.Wmi?.SetBatteryChargeLimit(limit) ?? false;
 

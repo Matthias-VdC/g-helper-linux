@@ -62,7 +62,6 @@ public static class Norwegian
         ["backlight_low"] = "Lav",
         ["backlight_medium"] = "Middels",
         ["backlight_high"] = "Høy",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Nivå {0}",
         ["backlight_prefix"] = "Bakbelysning: {0}",
         ["color_primary"] = "Primærfarge",
@@ -549,7 +548,6 @@ public static class Norwegian
         ["speed_fast"] = "Rask",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Lyd",
         ["sysinfo_battery_header"] = "Batteri",
 
         // MISC

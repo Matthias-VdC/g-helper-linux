@@ -145,7 +145,7 @@ if command -v cc &>/dev/null; then
         fi
 
         HELPER_SRCS="process_ops.c nvidia_ops.c pci_ops.c \
-                     wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c"
+                     wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c"
         cc -O2 -Wall -Wno-unused-result -DNDEBUG $BPF_DEFINE \
            -o gpu-helper gpu-helper.c $HELPER_SRCS \
            -ldl

@@ -120,7 +120,6 @@
     <Compile Include="../../src/AnimeMatrix/Communication/Packet.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/UsbProvider.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/LinuxUsbProvider.cs" />
-    <Compile Include="../../src/Helpers/LenovoCatalog.cs" />
     <Compile Include="../../src/Helpers/Logger.cs" />
     <Compile Include="../../src/Helpers/MemoryHelper.cs" />
     <!-- Labels.Get() in LinuxNvidiaGpuControl; pulls all language tables -->

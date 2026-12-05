@@ -62,7 +62,6 @@ public static class Thai
         ["backlight_low"] = "ต่ำ",
         ["backlight_medium"] = "ปานกลาง",
         ["backlight_high"] = "สูง",
-        ["backlight_auto"] = "อัตโนมัติ",
         ["backlight_level"] = "ระดับ {0}",
         ["backlight_prefix"] = "ไฟส่องสว่าง: {0}",
         ["color_primary"] = "สีหลัก",
@@ -549,7 +548,6 @@ public static class Thai
         ["speed_fast"] = "เร็ว",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "เสียง",
         ["sysinfo_battery_header"] = "แบตเตอรี่",
 
         // MISC

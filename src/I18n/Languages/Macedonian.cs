@@ -62,7 +62,6 @@ public static class Macedonian
         ["backlight_low"] = "Ниско",
         ["backlight_medium"] = "Средно",
         ["backlight_high"] = "Високо",
-        ["backlight_auto"] = "Авто",
         ["backlight_level"] = "Ниво {0}",
         ["backlight_prefix"] = "Позадинско осветлување: {0}",
         ["color_primary"] = "Примарна боја",
@@ -549,7 +548,6 @@ public static class Macedonian
         ["speed_fast"] = "Брзо",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Звук",
         ["sysinfo_battery_header"] = "Батерија",
 
         // MISC

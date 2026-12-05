@@ -29,7 +29,7 @@ BIN="$WORK/gpu-helper"
 (
     cd "$SRC_DIR" || exit 1
     cc -O2 -Wall -Wno-unused-result -DNDEBUG -o "$BIN" gpu-helper.c \
-        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper build failed" >&2; exit 2; }
 
 # lsm-enable/lsm-disable test build: paths in $LSM_DIR, no bootloader tool runs.
@@ -39,7 +39,7 @@ mkdir -p "$LSM_DIR"
 (
     cd "$SRC_DIR" || exit 1
     cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_LSM_TEST="\"$LSM_DIR\"" -o "$LSM_BIN" gpu-helper.c \
-        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper lsm test build failed" >&2; exit 2; }
 
 # ec-fanctl test build: simulated EC (ec-sim.h, EC_SIM env), files in $EC_DIR.
@@ -49,7 +49,7 @@ mkdir -p "$EC_DIR"
 (
     cd "$SRC_DIR" || exit 1
     cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_EC_SIM="\"$EC_DIR\"" -I"$SCRIPT_DIR" -o "$EC_BIN" gpu-helper.c \
-        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper ec test build failed" >&2; exit 2; }
 
 # amd-pmc test build: /sys under $PMC_DIR.
@@ -59,7 +59,7 @@ mkdir -p "$PMC_DIR"
 (
     cd "$SRC_DIR" || exit 1
     cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_PMC_TEST="\"$PMC_DIR\"" -o "$PMC_BIN" gpu-helper.c \
-        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper amd-pmc test build failed" >&2; exit 2; }
 
 # camera test build: /sys and /run in $CAM_DIR (no symlinks in the path, the helper stores real paths).
@@ -68,7 +68,7 @@ CAM_BIN="$WORK/gpu-helper-cam"
 (
     cd "$SRC_DIR" || exit 1
     cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_CAM_TEST="\"$CAM_DIR\"" -o "$CAM_BIN" gpu-helper.c \
-        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper camera test build failed" >&2; exit 2; }
 
 # A BDF and a slot that exist on no machine, so accepted writes fail with ENOENT.

@@ -1455,11 +1455,6 @@ public static class Aura
     /// </summary>
     public static bool IsAvailable()
     {
-        // ASUS AURA is only relevant on ASUS hardware. Lenovo devices
-        // use the LenovoRgb backend instead.
-        if (Helpers.AppConfig.IsLenovoDevice())
-            return false;
-
         if (AsusHid.IsAvailable())
             return true;
 

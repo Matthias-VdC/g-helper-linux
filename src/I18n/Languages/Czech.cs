@@ -59,7 +59,6 @@ public static class Czech
         ["backlight_low"] = "Nízké",
         ["backlight_medium"] = "Střední",
         ["backlight_high"] = "Vysoké",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Úroveň {0}",
         ["backlight_prefix"] = "Podsvícení: {0}",
         ["color_primary"] = "Hlavní barva",
@@ -546,7 +545,6 @@ public static class Czech
         ["speed_fast"] = "Rychlý",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Zvuk",
         ["sysinfo_battery_header"] = "Baterie",
 
         // MISC

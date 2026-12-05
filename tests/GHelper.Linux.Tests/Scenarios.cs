@@ -251,7 +251,7 @@ public static class Scenarios
         NewInstall_AsusIntelNvidia_PicksBpf();
         NewInstall_AsusAmdNvidia_PicksBpf();
         NewInstall_GenericIntelNvidia_PicksBpf();
-        NewInstall_LenovoNoMuxAttr_PicksBpf();
+        NewInstall_NoMuxAttr_PicksBpf();
         NewInstall_TwoDgpus_PicksBpf();
         NewInstall_SystemFilesDeclined_StaysOnFallback();
         NewInstall_MarkerSaveFails_RetriesNextStart();
@@ -291,10 +291,6 @@ public static class Scenarios
         MiniLed_Reapply_OtherModel_NoWrite();
         MiniLed_Reapply_NoMiniLed_NoWrite();
 
-        Console.WriteLine("\n LED trigger (Lenovo keyboard Auto) ");
-        LedTrigger_ListedActive();
-        LedTrigger_ListedInactive();
-        LedTrigger_NotListed();
         Pkexec_FallsBackToRun0();
         Pkexec_Run0RefusalIsExit127();
     }
@@ -1264,7 +1260,7 @@ public static class Scenarios
         => Scenario(nameof(IsBpfBackendUsable_BpfEnabled_DGpuOnBus_ReturnsTrue), sb =>
         {
             // Non-ASUS machine (no dgpu_disable attribute) on the eBPF
-            // backend: the panel must show. This is the Lenovo/desktop
+            // backend: the panel must show. This is the desktop
             // case where the old probe hid every GPU button.
             AppConfig.Set("gpu_backend", "ebpf");
             sb.WriteFakeNvidiaPciDevice();
@@ -1578,7 +1574,7 @@ public static class Scenarios
     static void Topo_IgpuOnly_NouveauOnDisk_NoSecondGpu_PciUnusable()
         => Scenario(nameof(Topo_IgpuOnly_NouveauOnDisk_NoSecondGpu_PciUnusable), sb =>
         {
-            // Legion Go S class machine: AMD iGPU only, gpu_backend
+            // AMD iGPU-only machine, gpu_backend
             // auto-defaulted to pci, nouveau shipped by the distro kernel.
             // The old module-on-disk fallback used to unhide the whole
             // switching UI here.
@@ -2061,10 +2057,10 @@ public static class Scenarios
             AssertBpf(sb);
         });
 
-    static void NewInstall_LenovoNoMuxAttr_PicksBpf()
-        => Scenario(nameof(NewInstall_LenovoNoMuxAttr_PicksBpf), sb =>
+    static void NewInstall_NoMuxAttr_PicksBpf()
+        => Scenario(nameof(NewInstall_NoMuxAttr_PicksBpf), sb =>
         {
-            // Lenovo has no MUX attribute (reads -1) and no firmware Eco; only MUX 0 means Ultimate.
+            // A machine with no MUX attribute (reads -1) and no firmware Eco; only MUX 0 means Ultimate.
             sb.WriteFakeIntelIgpuDevice();
             sb.WriteFakeNvidiaPciDevice();
             sb.Wmi.MuxModeSupported = false;
@@ -2439,33 +2435,6 @@ public static class Scenarios
             GHelper.Linux.Display.MiniLed.Reapply(sb.Wmi);
 
             AssertEqual(0, sb.Wmi.MiniLedWrites.Count, "no write");
-        });
-
-    // Lenovo keyboard Auto (kernel 7.5+): the "ideapad-auto" LED trigger.
-
-    static void LedTrigger_ListedActive()
-        => Scenario(nameof(LedTrigger_ListedActive), _ =>
-        {
-            var t = SysfsHelper.ParseLedTrigger("none kbd-backlight [ideapad-auto]\n", "ideapad-auto");
-            Assert(t.Listed, "listed");
-            Assert(t.Active, "active");
-        });
-
-    static void LedTrigger_ListedInactive()
-        => Scenario(nameof(LedTrigger_ListedInactive), _ =>
-        {
-            var t = SysfsHelper.ParseLedTrigger("[none] kbd-backlight ideapad-auto", "ideapad-auto");
-            Assert(t.Listed, "listed");
-            Assert(!t.Active, "not active");
-        });
-
-    static void LedTrigger_NotListed()
-        => Scenario(nameof(LedTrigger_NotListed), _ =>
-        {
-            var t = SysfsHelper.ParseLedTrigger("[none] kbd-backlight", "ideapad-auto");
-            Assert(!t.Listed, "not listed");
-            Assert(!t.Active, "not active");
-            Assert(!SysfsHelper.ParseLedTrigger(null, "ideapad-auto").Listed, "no file");
         });
 
     // openSUSE Tumbleweed: pkexec is an optional package, run0 is installed.

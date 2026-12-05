@@ -60,7 +60,7 @@ internal sealed class PciGpuBackend : IGpuBackend
         if (wantEco && !ecoBlocksPresent)
         {
             // MUX=0 (live or latched) → removing the dGPU blanks the display.
-            // Lenovo has no MUX (reads -1) so this never blocks there.
+            // Machines without a MUX read -1, so this never blocks there.
             if (_mux.WouldCreateImpossibleState(GpuMode.Eco))
                 return GpuSwitchResult.EcoBlocked;
 

@@ -30,7 +30,6 @@ public static class Program
             ManualFanTests.RunAll();
             XrandrPanelTests.RunAll();
             NumberPadLayoutTests.RunAll();
-            LenovoCatalogTests.RunAll();
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();

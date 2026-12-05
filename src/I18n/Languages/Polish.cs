@@ -59,7 +59,6 @@ public static class Polish
         ["backlight_low"] = "Niskie",
         ["backlight_medium"] = "Średnie",
         ["backlight_high"] = "Wysokie",
-        ["backlight_auto"] = "Auto",
         ["backlight_level"] = "Poziom {0}",
         ["backlight_prefix"] = "Podświetlenie: {0}",
         ["color_primary"] = "Kolor główny",
@@ -546,7 +545,6 @@ public static class Polish
         ["speed_fast"] = "Szybko",
 
         // SYSTEM INFO WINDOW
-        ["sysinfo_audio_header"] = "Audio",
         ["sysinfo_battery_header"] = "Bateria",
 
         // MISC

@@ -98,7 +98,7 @@ public partial class FansWindow : Window
     }
 
     /// <summary>Hide the fan-curve editor on hardware without a writable fan
-    /// curve interface (Lenovo mainline kernels expose fan RPM but no curve
+    /// curve interface (non-ASUS machines expose fan RPM but no curve
     /// control). Sensors, PPT sliders and the rest of the window stay.</summary>
     private void ApplyFanCurveCapability()
     {
@@ -117,93 +117,6 @@ public partial class FansWindow : Window
         headerFanCurves.Text = Labels.Get("fans_power");
         MinHeight = 0;
         Height = 480;
-
-        InitLenovoFanTargets();
-    }
-
-    //  Lenovo manual fan target RPM (lenovo_wmi_other hwmon, kernel 7.0+) 
-
-    private readonly List<(int Fan, Slider Slider, TextBlock Value)> _lenovoFanSliders = new();
-
-    private void InitLenovoFanTargets()
-    {
-        if (!Platform.Linux.Lenovo.LenovoDetection.HasFanTarget())
-            return;
-
-        string[] names = { "CPU Fan", "GPU Fan", "Fan 3", "Fan 4" };
-        bool anyFan = false;
-
-        for (int fan = 1; fan <= 4; fan++)
-        {
-            if (Platform.Linux.Lenovo.LenovoSysfs.FanTargetPath(fan) == null)
-                continue;
-            var range = Platform.Linux.Lenovo.LenovoSysfs.FanTargetRange(fan);
-            if (range == null)
-                continue;
-
-            var (min, max, div) = range.Value;
-            // One slider step below min = "Auto" (writes 0).
-            double sliderMin = Math.Max(0, min - div);
-
-            var grid = new Grid
-            {
-                ColumnDefinitions = new ColumnDefinitions("110,*,90"),
-                Margin = new Avalonia.Thickness(0, 2),
-            };
-            var label = new TextBlock
-            {
-                Text = names[fan - 1],
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            };
-            label.Classes.Add("label-dim");
-            Grid.SetColumn(label, 0);
-
-            var slider = new Slider
-            {
-                Name = "sliderLenovoFanTarget",
-                Minimum = sliderMin,
-                Maximum = max,
-                TickFrequency = div,
-                IsSnapToTickEnabled = true,
-            };
-            Grid.SetColumn(slider, 1);
-
-            var value = new TextBlock
-            {
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            };
-            value.Classes.Add("value");
-            Grid.SetColumn(value, 2);
-
-            int target = Platform.Linux.Lenovo.LenovoFeatures.GetFanTarget(fan);
-            slider.Value = target <= 0 ? sliderMin : Math.Clamp(target, min, max);
-            value.Text = target <= 0 ? "Auto" : $"{target} RPM";
-
-            int fanNum = fan; // capture
-            double lastApplied = slider.Value;
-            slider.ValueChanged += (_, args) =>
-            {
-                if (Math.Abs(args.NewValue - lastApplied) < div / 2.0)
-                    return;
-                lastApplied = args.NewValue;
-                bool auto = args.NewValue < min;
-                int rpm = auto ? 0 : (int)args.NewValue;
-                value.Text = auto ? "Auto" : $"{rpm} RPM";
-                Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.SetFanTarget(fanNum, rpm));
-            };
-
-            grid.Children.Add(label);
-            grid.Children.Add(slider);
-            grid.Children.Add(value);
-            stackLenovoFanTarget.Children.Add(grid);
-            _lenovoFanSliders.Add((fan, slider, value));
-            anyFan = true;
-        }
-
-        panelLenovoFanTarget.IsVisible = anyFan;
-        if (anyFan)
-            Helpers.Logger.WriteLine("FansWindow: Lenovo manual fan-target sliders enabled");
     }
 
     private void RefreshGpuTabVisibility()
@@ -479,7 +392,6 @@ public partial class FansWindow : Window
             LoadNvTgpRow(wmi);
             LoadGpuBoostRow(wmi);
             LoadGpuTempRow(wmi);
-            BuildTunableRows(panelGpuAdvanced, _gpuExtraDefs, wmi);
 
             if (!nvAvail)
             {
@@ -498,12 +410,10 @@ public partial class FansWindow : Window
 
             // Only show tuning rows the card actually supports.
             var caps = pre?.caps ?? new Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities(false, false, false, false);
-            // Firmware TGP (ASUS dynamic boost or Lenovo cTGP/PPAB) arbitrates GPU
-            // power, so nvidia-smi -pl is overridden - hide the (ineffective) row.
-            bool dynamicBoost = wmi != null && (
-                wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvPpab)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvCtgp));
+            // Firmware TGP (ASUS dynamic boost) arbitrates GPU power, so
+            // nvidia-smi -pl is overridden - hide the (ineffective) row.
+            bool dynamicBoost = wmi != null
+                && wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost);
 
             var maxClocks = pre?.maxClocks;
             if (maxClocks != null)
@@ -572,7 +482,7 @@ public partial class FansWindow : Window
         finally { _updatingGpu = false; }
     }
 
-    // Resolved GPU TGP attributes (ASUS nv_* or Lenovo gpu_nv_*), picked per hardware.
+    // Resolved GPU TGP attributes (ASUS nv_*), picked per hardware.
     private Platform.Linux.AttrDef? _attrNvTgp;
     private Platform.Linux.AttrDef? _attrGpuBoost;
     private Platform.Linux.AttrDef? _attrGpuTemp;
@@ -587,135 +497,6 @@ public partial class FansWindow : Window
             if (wmi.IsFeatureSupported(a))
                 return a;
         return null;
-    }
-
-    // Generic firmware-attribute tunable rows (Lenovo CPU/GPU extras), built in
-    // code and gated by IsFeatureSupported + range. Technical labels (not i18n).
-    private readonly List<(Platform.Linux.AttrDef Attr, Slider Slider, TextBlock Value, string Unit, string ConfigKey)> _advTunables = new();
-    private System.Timers.Timer? _advDebounce;
-    private bool _buildingTunables;
-
-    private static readonly (Platform.Linux.AttrDef Attr, string Label, string Unit, string Name)[] _cpuExtraDefs =
-    {
-        (Platform.Linux.LenovoAttributes.PptApuSpl, "APU SPL", "W", "sliderPptApuSpl"),
-        (Platform.Linux.LenovoAttributes.PptPl4Ipl, "Peak (PL4)", "W", "sliderPptPl4"),
-        (Platform.Linux.LenovoAttributes.PptTau, "Tau", "s", "sliderPptTau"),
-        (Platform.Linux.LenovoAttributes.PptCpuCl, "CPU Cross-Load", "W", "sliderPptCpuCl"),
-        (Platform.Linux.LenovoAttributes.CpuTemp, "CPU Temp", "C", "sliderLenovoCpuTemp"),
-        (Platform.Linux.LenovoAttributes.PptPl1SplCl, "PL1 (CL)", "W", "sliderPptPl1Cl"),
-        (Platform.Linux.LenovoAttributes.PptPl2SpptCl, "PL2 (CL)", "W", "sliderPptPl2Cl"),
-        (Platform.Linux.LenovoAttributes.PptPl3FpptCl, "FPPT (CL)", "W", "sliderPptFpptCl"),
-        (Platform.Linux.LenovoAttributes.PptPl4IplCl, "PL4 (CL)", "W", "sliderPptPl4Cl"),
-    };
-
-    private static readonly (Platform.Linux.AttrDef Attr, string Label, string Unit, string Name)[] _gpuExtraDefs =
-    {
-        (Platform.Linux.LenovoAttributes.DgpuBoostClk, "Boost Clock", " MHz", "sliderDgpuBoostClock"),
-        (Platform.Linux.LenovoAttributes.GpuNvCpuBoost, "CPU Boost", "W", "sliderNvCpuBoost"),
-        (Platform.Linux.LenovoAttributes.GpuNvAcOffset, "AC Offset", "W", "sliderNvAcOffset"),
-        (Platform.Linux.LenovoAttributes.GpuNvBpl, "Battery Limit", "W", "sliderNvBatteryLimit"),
-    };
-
-    /// <summary>Build gated slider rows for a set of firmware-attribute tunables.</summary>
-    private void BuildTunableRows(StackPanel panel,
-        (Platform.Linux.AttrDef Attr, string Label, string Unit, string Name)[] defs,
-        Platform.IHardwareControl? wmi)
-    {
-        // Drop previously built rows (keep the header at index 0) and their state.
-        for (int i = panel.Children.Count - 1; i >= 1; i--)
-            panel.Children.RemoveAt(i);
-        _advTunables.RemoveAll(t =>
-        {
-            foreach (var d in defs)
-                if (d.Attr.LegacyName == t.Attr.LegacyName)
-                    return true;
-            return false;
-        });
-
-        if (wmi == null)
-        { panel.IsVisible = false; return; }
-
-        _buildingTunables = true;
-        bool any = false;
-        foreach (var (attr, label, unit, name) in defs)
-        {
-            if (!wmi.IsFeatureSupported(attr))
-                continue;
-            var range = wmi.GetAttributeRange(attr);
-            if (range == null)
-                continue;
-            int cur = wmi.GetPptLimit(attr);
-            if (cur < 0)
-                cur = range.Default >= 0 ? range.Default : range.Min;
-            cur = Math.Clamp(cur, range.Min, range.Max);
-
-            var grid = new Grid
-            {
-                ColumnDefinitions = new ColumnDefinitions("100,*,55"),
-                Margin = new Avalonia.Thickness(0, 4, 0, 0),
-            };
-            var lbl = new TextBlock { Text = label, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
-            lbl.Classes.Add("label-dim");
-            var slider = new Slider
-            {
-                Name = name,
-                Minimum = range.Min,
-                Maximum = range.Max,
-                TickFrequency = Math.Max(1, range.Step),
-                Value = cur,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            };
-            var val = new TextBlock { Text = $"{cur}{unit}", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
-            val.Classes.Add("value");
-            Grid.SetColumn(lbl, 0);
-            Grid.SetColumn(slider, 1);
-            Grid.SetColumn(val, 2);
-            grid.Children.Add(lbl);
-            grid.Children.Add(slider);
-            grid.Children.Add(val);
-
-            string u = unit;
-            var vLabel = val;
-            slider.ValueChanged += (_, e) =>
-            {
-                if (_buildingTunables)
-                    return;
-                vLabel.Text = $"{(int)e.NewValue}{u}";
-                ScheduleAdvWrite();
-            };
-            panel.Children.Add(grid);
-            _advTunables.Add((attr, slider, val, unit, "limit_" + attr.LegacyName));
-            any = true;
-        }
-        _buildingTunables = false;
-        panel.IsVisible = any;
-    }
-
-    /// <summary>Debounce advanced-tunable writes (300ms after last drag).</summary>
-    private void ScheduleAdvWrite()
-    {
-        _advDebounce?.Stop();
-        _advDebounce ??= new System.Timers.Timer(300) { AutoReset = false };
-        _advDebounce.Elapsed -= AdvDebounce_Elapsed;
-        _advDebounce.Elapsed += AdvDebounce_Elapsed;
-        _advDebounce.Start();
-    }
-
-    private void AdvDebounce_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
-    {
-        Dispatcher.UIThread.Post(() =>
-        {
-            var wmi = App.Wmi;
-            if (wmi == null)
-                return;
-            wmi.EnsureManualFanMode();
-            foreach (var t in _advTunables)
-            {
-                int v = (int)t.Slider.Value;
-                wmi.SetPptLimit(t.Attr, v);
-                Helpers.AppConfig.SetMode(t.ConfigKey, v);
-            }
-        });
     }
 
     private void LoadNvBaseTgpRow(Platform.IHardwareControl? wmi)
@@ -742,9 +523,8 @@ public partial class FansWindow : Window
 
     private void LoadNvTgpRow(Platform.IHardwareControl? wmi)
     {
-        // ASUS nv_tgp or Lenovo gpu_nv_ctgp (configurable TGP).
-        _attrNvTgp = PickAttr(wmi, Platform.Linux.AsusAttributes.NvTgp,
-            Platform.Linux.LenovoAttributes.GpuNvCtgp);
+        // ASUS nv_tgp (configurable TGP).
+        _attrNvTgp = PickAttr(wmi, Platform.Linux.AsusAttributes.NvTgp);
         if (_attrNvTgp == null)
         {
             rowNvTgp.IsVisible = false;
@@ -766,9 +546,8 @@ public partial class FansWindow : Window
 
     private void LoadGpuBoostRow(Platform.IHardwareControl? wmi)
     {
-        // ASUS nv_dynamic_boost or Lenovo gpu_nv_ppab (PPAB / dynamic boost).
-        _attrGpuBoost = PickAttr(wmi, Platform.Linux.AsusAttributes.NvDynamicBoost,
-            Platform.Linux.LenovoAttributes.GpuNvPpab);
+        // ASUS nv_dynamic_boost (dynamic boost).
+        _attrGpuBoost = PickAttr(wmi, Platform.Linux.AsusAttributes.NvDynamicBoost);
         if (_attrGpuBoost == null)
         {
             rowGpuBoost.IsVisible = false;
@@ -790,9 +569,8 @@ public partial class FansWindow : Window
 
     private void LoadGpuTempRow(Platform.IHardwareControl? wmi)
     {
-        // ASUS nv_temp_target or Lenovo gpu_temp (GPU temperature target).
-        _attrGpuTemp = PickAttr(wmi, Platform.Linux.AsusAttributes.NvTempTarget,
-            Platform.Linux.LenovoAttributes.GpuTemp);
+        // ASUS nv_temp_target (GPU temperature target).
+        _attrGpuTemp = PickAttr(wmi, Platform.Linux.AsusAttributes.NvTempTarget);
         if (_attrGpuTemp == null)
         {
             rowGpuTemp.IsVisible = false;
@@ -1259,9 +1037,6 @@ public partial class FansWindow : Window
 
         checkApplyPower.IsChecked = Helpers.AppConfig.IsMode("auto_apply_power");
 
-        // Lenovo extra CPU power tunables (APU/IPL/Tau/cross-loading).
-        BuildTunableRows(panelLenovoCpuPpt, _cpuExtraDefs, wmi);
-
         BuildTdpPresets();
 
         // Guard stays up through the helper builds above: any slider change
@@ -1306,7 +1081,7 @@ public partial class FansWindow : Window
     }
 
     /// <summary>
-    /// hhd-style one-tap TDP presets for handhelds (Ally, Legion Go): each
+    /// hhd-style one-tap TDP presets for the ROG Ally: each
     /// button sets PL1 = PL2 = W and fPPT = W * 4/3 through the sliders, so
     /// the existing coupling, debounce, write and persistence all apply.
     /// Watts outside the slider range are skipped (e.g. 30W on a device
@@ -1321,10 +1096,7 @@ public partial class FansWindow : Window
             return;
         }
 
-        // Per-family sweet spots: Ally Z1E steps vs Legion Go Z1/Z2 steps.
-        int[] watts = Helpers.AppConfig.IsAlly()
-            ? [10, 15, 25, 30]
-            : [8, 15, 22, 30];
+        int[] watts = [10, 15, 25, 30];
         foreach (int w in watts)
         {
             if (w < (int)sliderPL1.Minimum || w > (int)sliderPL1.Maximum)

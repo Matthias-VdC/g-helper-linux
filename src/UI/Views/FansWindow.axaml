@@ -105,11 +105,6 @@
                                           Margin="0,8,0,0"
                                            IsCheckedChanged="CheckApplyPower_Changed" />
 
-                                <!-- Lenovo extra CPU power tunables (built in code) -->
-                                <StackPanel x:Name="panelLenovoCpuPpt" Margin="0,16,0,0" IsVisible="False">
-                                    <TextBlock x:Name="headerLenovoCpuPpt" Classes="header" Text="Extra Power Limits" Margin="0,0,0,4" />
-                                </StackPanel>
-
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                                     <Button x:Name="buttonCpuReset" Classes="ghelper"
                                             Content="Reset" Click="ButtonCpuReset_Click" />
@@ -465,11 +460,6 @@
                                            TextWrapping="Wrap" Margin="0,8,0,0"
                                            Text="{i18n:Label gpu_tuning_hint}" />
 
-                                <!-- Lenovo advanced GPU OC tunables (built in code) -->
-                                <StackPanel x:Name="panelGpuAdvanced" Margin="0,8,0,0" IsVisible="False">
-                                    <TextBlock x:Name="headerGpuAdvanced" Classes="header" Text="Advanced GPU" Margin="0,4,0,4" />
-                                </StackPanel>
-
                                 <TextBlock x:Name="headerGpuLive" Classes="header" Text="{i18n:Label gpu_status_header}"
                                            Margin="0,12,0,4" IsVisible="False" />
                                 <Grid x:Name="gridGpuLive" ColumnDefinitions="Auto,*,Auto,*"
@@ -600,18 +590,6 @@
                                          LineColor="#FFA500"
                                          IsVisible="False" />
             </Grid>
-
-            <!-- MANUAL FAN SPEED (Lenovo lenovo_wmi_other hwmon, kernel 7.0+) -->
-            <Border Grid.Row="1" x:Name="panelLenovoFanTarget" Classes="panel"
-                    Margin="10,5,10,10" IsVisible="False" VerticalAlignment="Top">
-                <StackPanel x:Name="stackLenovoFanTarget">
-                    <TextBlock x:Name="headerLenovoFanTarget" Classes="header"
-                               Text="Manual fan speed" Margin="0,0,0,4" />
-                    <TextBlock x:Name="labelLenovoFanTargetHint" Classes="label-dim"
-                               Text="Fixed fan RPM via the firmware's fan-target interface. Leftmost position returns the fan to automatic EC control. Targets reset to automatic on reboot."
-                               FontSize="10" Margin="0,0,0,6" TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
 
             <!-- FAN HYSTERESIS (raw WMI only) -->
             <Border Grid.Row="2" x:Name="panelHysteresis" Classes="panel"
