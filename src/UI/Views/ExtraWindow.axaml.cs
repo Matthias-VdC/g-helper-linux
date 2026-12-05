@@ -1092,8 +1092,7 @@ public partial class ExtraWindow : Window
         try
         {
             buttonNumberPad.IsVisible =
-                GHelper.Linux.Input.NumberPad.Probe().Status != GHelper.Linux.Input.NumberPad.ProbeStatus.NoHardware
-                || Helpers.AppConfig.Is("show_numberpad_dev");
+                GHelper.Linux.Input.NumberPad.Probe().Status != GHelper.Linux.Input.NumberPad.ProbeStatus.NoHardware;
         }
         catch (Exception ex)
         {
@@ -1152,8 +1151,7 @@ public partial class ExtraWindow : Window
     // offers both s2idle and deep - nothing to toggle otherwise.
     private void RefreshDeepSleep()
     {
-        if (!Platform.Linux.MemSleep.IsToggleSupported()
-            && !Helpers.AppConfig.Is("show_deep_sleep_dev"))
+        if (!Platform.Linux.MemSleep.IsToggleSupported())
         {
             panelDeepSleep.IsVisible = false;
             return;
@@ -1614,16 +1612,15 @@ public partial class ExtraWindow : Window
 
     private void RefreshEpp()
     {
-        bool eppDev = Helpers.AppConfig.Is("show_epp_dev");
 
-        if (!Platform.Linux.CpuEpp.IsSupported() && !eppDev)
+        if (!Platform.Linux.CpuEpp.IsSupported())
         {
             panelEpp.IsVisible = false;
             return;
         }
 
         var choices = Platform.Linux.CpuEpp.GetChoices();
-        if (choices.Length == 0 && !eppDev)
+        if (choices.Length == 0)
         {
             panelEpp.IsVisible = false;
             return;
@@ -2158,7 +2155,7 @@ public partial class ExtraWindow : Window
     private void InitXgmPanel()
     {
         bool present = USB.XGM.IsLightAvailable();
-        panelXGM.IsVisible = present || Helpers.AppConfig.Is("show_xgm_dev");
+        panelXGM.IsVisible = present;
         if (!present)
             return;
 

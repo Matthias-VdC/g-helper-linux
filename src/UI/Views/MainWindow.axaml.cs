@@ -139,13 +139,6 @@ public partial class MainWindow : Window
         RefreshAllyPanel();
 
         VisualizePeripherals();
-
-        // Dev-only launchers for UI checks on machines without the
-        // matching hardware: every app window, and force-show toggles
-        // for hardware-gated panels.
-        bool devMode = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GHELPER_DEV"));
-        buttonDevWindows.IsVisible = devMode;
-        buttonDevPanels.IsVisible = devMode;
     }
 
     // Peripherals (ASUS mice)
@@ -219,35 +212,6 @@ public partial class MainWindow : Window
             _mouseWindow.Topmost = true;
         WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_mouseWindow);
         _mouseWindow.Show();
-    }
-
-    private DevWindowsWindow? _devWindowsWindow;
-    private DevPanelsWindow? _devPanelsWindow;
-
-    private void ButtonDevWindows_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_devWindowsWindow == null || !_devWindowsWindow.IsVisible)
-        {
-            _devWindowsWindow = new DevWindowsWindow();
-            _devWindowsWindow.Show(this);
-        }
-        else
-        {
-            _devWindowsWindow.Activate();
-        }
-    }
-
-    private void ButtonDevPanels_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_devPanelsWindow == null || !_devPanelsWindow.IsVisible)
-        {
-            _devPanelsWindow = new DevPanelsWindow();
-            _devPanelsWindow.Show(this);
-        }
-        else
-        {
-            _devPanelsWindow.Activate();
-        }
     }
 
     private void ApplyLabels()
@@ -449,7 +413,7 @@ public partial class MainWindow : Window
             return;
 
         // No GPU Eco support → hide entire GPU panel
-        if (!wmi.IsGpuEcoAvailable() && !Helpers.AppConfig.Is("show_gpu_dev"))
+        if (!wmi.IsGpuEcoAvailable())
         {
             panelGPU.IsVisible = false;
             return;
@@ -517,10 +481,9 @@ public partial class MainWindow : Window
 
         bool pciBackend = Helpers.AppConfig.IsPciGpuBackend();
         bool bpfBackend = Helpers.AppConfig.IsBpfGpuBackend();
-        bool gpuDev = Helpers.AppConfig.Is("show_gpu_dev");
         // Ultimate is a MUX write; the ebpf backend never touches the MUX.
-        buttonUltimate.IsVisible = (!pciBackend && !bpfBackend && wmi.IsFeatureSupported(AsusAttributes.GpuMuxMode)) || gpuDev;
-        buttonOptimized.IsVisible = (!pciBackend && Helpers.AppConfig.IsOptimizedGpuModeEnabled()) || gpuDev;
+        buttonUltimate.IsVisible = (!pciBackend && !bpfBackend && wmi.IsFeatureSupported(AsusAttributes.GpuMuxMode));
+        buttonOptimized.IsVisible = (!pciBackend && Helpers.AppConfig.IsOptimizedGpuModeEnabled());
 
         int visibleGpuButtons = 2
             + (buttonUltimate.IsVisible ? 1 : 0)
@@ -1286,7 +1249,7 @@ public partial class MainWindow : Window
 
         // Check for MiniLED support
         bool hasMiniLed = App.Wmi?.IsFeatureSupported(AsusAttributes.MiniLedMode) ?? false;
-        buttonMiniled.IsVisible = hasMiniLed || Helpers.AppConfig.Is("show_miniled_dev");
+        buttonMiniled.IsVisible = hasMiniLed;
     }
 
     private void ButtonScreenAuto_Click(object? sender, RoutedEventArgs e)
@@ -1419,14 +1382,14 @@ public partial class MainWindow : Window
         // thread - it used to stall the first window paint on ASUS.
         if (!_auraHardwareInitialized)
         {
-            panelAura.IsVisible = Helpers.AppConfig.Is("show_aura_dev");
+            panelAura.IsVisible = false;
             buttonKeyboard.IsVisible = !panelAura.IsVisible;
             return;
         }
 
         // Hardware init already ran; this is a cache-hit availability check.
         bool hasAura = InitAuraHardware();
-        panelAura.IsVisible = hasAura || Helpers.AppConfig.Is("show_aura_dev");
+        panelAura.IsVisible = hasAura;
         buttonKeyboard.IsVisible = !panelAura.IsVisible;
         if (!hasAura)
             return;
@@ -1637,14 +1600,12 @@ public partial class MainWindow : Window
     // AnimeMatrix / Slash LED
 
     /// <summary>
-    /// Show the AnimeMatrix panel if a device is detected or the dev
-    /// checkbox (<c>show_anime_matrix_dev</c>) is enabled.
+    /// Show the AnimeMatrix panel if a device is detected.
     /// </summary>
     public void RefreshAnimeMatrix()
     {
-        bool devMode = Helpers.AppConfig.Is("show_anime_matrix_dev");
         bool hasDevice = App.AnimeMatrix?.IsValid == true;
-        bool show = devMode || hasDevice || Helpers.AppConfig.IsAnimeMatrix() || Helpers.AppConfig.IsSlash();
+        bool show = hasDevice || Helpers.AppConfig.IsAnimeMatrix() || Helpers.AppConfig.IsSlash();
 
         panelAnimeMatrix.IsVisible = show;
 
@@ -1915,7 +1876,7 @@ public partial class MainWindow : Window
     public void RefreshAllyPanel()
     {
         bool isAlly = Helpers.AppConfig.IsAlly();
-        panelAlly.IsVisible = isAlly || Helpers.AppConfig.Is("show_ally_dev");
+        panelAlly.IsVisible = isAlly;
 
         // Hide the laptop GPU mode buttons (Eco / Standard / Optimized /
         // Ultimate) on Ally - there's no MUX and no dGPU. Match Windows
@@ -2035,7 +1996,7 @@ public partial class MainWindow : Window
         _xgmConnectedSnapshot = connectedRaw;
 
         bool connected = connectedRaw == "1";
-        buttonXGM.IsVisible = connected || Helpers.AppConfig.Is("show_xgm_dev");
+        buttonXGM.IsVisible = connected;
         if (!connected)
         {
             _xgmEnabledSnapshot = null;

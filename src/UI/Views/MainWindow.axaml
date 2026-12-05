@@ -449,14 +449,6 @@
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
 
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Button x:Name="buttonDevPanels" Classes="ghelper"
-                                Content="Dev Panels" FontSize="11" Height="26"
-                                IsVisible="False" Click="ButtonDevPanels_Click" />
-                        <Button x:Name="buttonDevWindows" Classes="ghelper"
-                                Content="Dev Windows" FontSize="11" Height="26"
-                                IsVisible="False" Click="ButtonDevWindows_Click" />
-                    </StackPanel>
 
                     <!-- System info: shown in Extra, kept here for code-behind -->
                     <StackPanel IsVisible="False">
