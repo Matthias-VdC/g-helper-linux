@@ -29,7 +29,6 @@ public static class Program
             GpuModuleTests.RunAll();
             ManualFanTests.RunAll();
             XrandrPanelTests.RunAll();
-            HidPPDecodeTests.RunAll();
             NumberPadLayoutTests.RunAll();
             LenovoCatalogTests.RunAll();
             MouseModelTests.RunAll();

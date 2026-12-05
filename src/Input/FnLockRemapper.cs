@@ -522,7 +522,7 @@ public sealed class FnLockRemapper : IDisposable
     /// <summary>
     /// Heuristic for the default-tick state in the device picker. Considers
     /// internal-bus devices (i8042, i2c, hil, host) AND laptop-vendor devices
-    /// (ASUS 0x0B05, Lenovo 0x17EF) integrated. Everything else (USB Logitech,
+    /// (ASUS 0x0B05, Lenovo 0x17EF) integrated. Everything else (USB,
     /// Bluetooth) defaults off until the user explicitly opts in.
     /// </summary>
     private static bool LooksIntegrated(EvdevInterop.InputId info, string name)

@@ -1110,8 +1110,6 @@ public partial class ExtraWindow : Window
         RefreshDeepSleep();
         RefreshStatusLed();
 
-        checkDisableLogitech.IsChecked = Peripherals.PeripheralsProvider.LogitechDisabled;
-        buttonLogitechReceivers.IsVisible = !Peripherals.PeripheralsProvider.LogitechDisabled;
         checkDisableAsusPeripherals.IsChecked = Peripherals.PeripheralsProvider.AsusPeripheralsDisabled;
 
         // NumberPad button: visible when the touchpad hardware exists, even
@@ -1919,9 +1917,6 @@ public partial class ExtraWindow : Window
         }
     }
 
-    private void ButtonLogitechReceivers_Click(object? sender, RoutedEventArgs e)
-        => ReceiverWindow.ShowOrActivate();
-
     // SYSTEM INFO
 
     private void RefreshSystemInfo()
@@ -2024,18 +2019,6 @@ public partial class ExtraWindow : Window
         if (enabled)
             (App.Current as App)?.AutoScreen();
         App.MainWindowInstance?.RefreshScreenPublic();
-    }
-
-    private void CheckDisableLogitech_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool enabled = checkDisableLogitech.IsChecked ?? false;
-        buttonLogitechReceivers.IsVisible = !enabled;
-        if (enabled)
-            ReceiverWindow.CloseIfOpen();
-        RunPeripheralsConfigChange(checkDisableLogitech, "Logitech", enabled,
-            () => Peripherals.PeripheralsProvider.LogitechDisabled = enabled);
     }
 
     private void CheckDisableAsusPeripherals_Changed(object? sender, RoutedEventArgs e)

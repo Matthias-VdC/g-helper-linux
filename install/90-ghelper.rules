@@ -330,16 +330,6 @@ SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Lenovo WMI Camera Button", M
 SUBSYSTEM=="leds", KERNEL=="platform::fnlock|platform::micmute|platform::mute", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/brightness 2>/dev/null || true'"
 
-#@section peripherals
-
-# ── Logitech HID++ peripherals (mice, receivers) ──
-# USB-connected Logitech receivers and devices (VID 046d)
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", MODE="0666"
-# Bluetooth-connected Logitech devices (bus type 0005 = BT, VID 046D).
-# BT HID devices have no USB parent, so ATTRS{idVendor} won't match.
-# Match via KERNELS which includes the HID_ID "bus:vid:pid" path component.
-SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", MODE="0666"
-
 #@section compat0666
 
 # Compatibility: historical world-writable device nodes.

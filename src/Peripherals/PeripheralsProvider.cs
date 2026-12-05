@@ -1,15 +1,12 @@
 using Avalonia.Media;
 using GHelper.Linux.AnimeMatrix.Communication.Platform;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.Peripherals.Logitech;
-using GHelper.Linux.Peripherals.Logitech.HidPP;
-using GHelper.Linux.Peripherals.Logitech.Models;
 using HidSharp;
 
 namespace GHelper.Linux.Peripherals;
 
 /// <summary>
-/// Central registry for connected peripheral devices (ASUS + Logitech).
+/// Central registry for connected peripheral devices (ASUS).
 /// Detects, connects, and manages mice (keyboards planned).
 /// </summary>
 public static class PeripheralsProvider
@@ -32,13 +29,6 @@ public static class PeripheralsProvider
     {
         get => AppConfig.Is("aura_sync_mouse");
         set => AppConfig.Set("aura_sync_mouse", value ? 1 : 0);
-    }
-
-    /// <summary>When true, all Logitech scans, USB enumeration, and HID++ traffic are skipped.</summary>
-    public static bool LogitechDisabled
-    {
-        get => AppConfig.Is("peripherals_logitech_disabled");
-        set => AppConfig.Set("peripherals_logitech_disabled", value ? 1 : 0);
     }
 
     /// <summary>When true, all ASUS mouse/keyboard scans and USB enumeration are skipped.</summary>
@@ -301,44 +291,9 @@ public static class PeripheralsProvider
         Input.MouseCombos.RegisterKeys();
     }
 
-    private static void DetectMouse(IMousePeripheral mouse)
-    {
-        if (mouse.IsDeviceConnected())
-        {
-            lock (_lock)
-            {
-                // Checked again here: the box can be ticked while a scan runs.
-                if (mouse is LogitechMouse && LogitechDisabled)
-                    return;
-                if (ConnectedMice.Any(m => m.GetDisplayName() == mouse.GetDisplayName()))
-                    return;
-
-                try
-                {
-                    mouse.Connect();
-                    mouse.SynchronizeDevice();
-                    if (mouse is Logitech.LogitechMouse logi)
-                        logi.ApplySavedSettings();
-                    ConnectedMice.Add(mouse);
-                    DeviceChanged?.Invoke();
-                    Logger.WriteLine($"Peripherals: connected {mouse.GetDisplayName()}");
-                }
-                catch (Exception ex)
-                {
-                    Logger.WriteLine($"Peripherals: failed to connect {mouse.GetDisplayName()}: {ex.Message}");
-                    try
-                    { mouse.Disconnect(); }
-                    catch { }
-                }
-            }
-        }
-    }
-
-    /// <summary>Re-reads battery for all mice. Prunes devices with dead
-    /// HID handles and triggers re-detection for reconnect.</summary>
+    /// <summary>Re-reads battery for all mice.</summary>
     public static void RefreshBatteryForAllDevices(bool force = false)
     {
-        bool pruned = false;
         lock (_lock)
         {
             foreach (var m in ConnectedMice)
@@ -352,33 +307,6 @@ public static class PeripheralsProvider
                     Logger.WriteLine($"Peripherals: battery read failed: {ex.Message}");
                 }
             }
-
-            // Prune devices with dead HID handles.
-            for (int i = ConnectedMice.Count - 1; i >= 0; i--)
-            {
-                if (ConnectedMice[i] is LogitechMouse logi && logi.IsDeviceStale)
-                {
-                    Logger.WriteLine($"Peripherals: {logi.GetDisplayName()} stale, removing for re-detect");
-                    try
-                    { logi.Disconnect(); }
-                    catch { }
-                    ConnectedMice.RemoveAt(i);
-                    pruned = true;
-                }
-            }
-        }
-
-        if (pruned)
-        {
-            DeviceChanged?.Invoke();
-            // Device may reappear at a different hidraw path.
-            Task.Run(() =>
-            {
-                try
-                { DetectAllMice(); }
-                catch (Exception ex)
-                { Logger.WriteLine($"Peripherals: re-detect after stale prune failed: {ex.Message}"); }
-            });
         }
     }
 
@@ -401,181 +329,11 @@ public static class PeripheralsProvider
         }
     }
 
-    /// <summary>Detects Logitech mice connected directly via USB or Bluetooth.</summary>
-    public static void DetectLogitechMice()
-    {
-        if (LogitechDisabled)
-            return;
-        // G PRO family
-        DetectMouse(new GProWired());
-        DetectMouse(new GProWireless());
-        DetectMouse(new GProXSuperlight());
-        DetectMouse(new GProXSuperlight2());
+    /// <summary>Detects all supported mice.</summary>
+    public static void DetectAllMice() => DetectAllAsusMice();
 
-        // G series gaming (current)
-        DetectMouse(new G402());
-        DetectMouse(new G403());
-        DetectMouse(new G502());
-        DetectMouse(new G502ProteusSpectrum());
-        DetectMouse(new G502Hero());
-        DetectMouse(new G502Lightspeed());
-        DetectMouse(new G502X());
-        DetectMouse(new G502XPlus());
-        DetectMouse(new G502XLightspeed());
-        DetectMouse(new G604());
-        DetectMouse(new G703Lightspeed());
-        DetectMouse(new G703());
-        DetectMouse(new G900());
-        DetectMouse(new G903Lightspeed());
-        DetectMouse(new G903Hero());
-
-        // G series legacy (HID++ 1.0, wired USB only)
-        DetectMouse(new G9());
-        DetectMouse(new G9x());
-        DetectMouse(new G500());
-        DetectMouse(new G500s());
-        DetectMouse(new G700());
-        DetectMouse(new G700s());
-
-        // MX series productivity
-        DetectMouse(new MXMasterBT());
-        DetectMouse(new MXMasterBTv2());
-        DetectMouse(new MXMaster2SBT());
-        DetectMouse(new MXMaster3BT());
-        DetectMouse(new MXMaster3S());
-        DetectMouse(new MXMaster3SBT());
-        DetectMouse(new MXMaster3SBTv2());
-        DetectMouse(new MXMaster3SBusinessBT(0xB035));
-        DetectMouse(new MXMaster3SBusinessBT(0xB044));
-        DetectMouse(new MXMaster4BT());
-        DetectMouse(new MXAnywhere3BT());
-        DetectMouse(new MXAnywhere3S());
-        DetectMouse(new MXAnywhere3SBT());
-        DetectMouse(new MXAnywhere2SBT());
-        DetectMouse(new MXVertical());
-        DetectMouse(new MXVerticalBT());
-        DetectMouse(new MXErgoBT());
-        DetectMouse(new LiftBT(0xB031, "LIFT (BT)"));
-        DetectMouse(new LiftBT(0xB033, "LIFT for Business (BT)"));
-        DetectMouse(new MXRevolution());
-        DetectMouse(new MX518());
-        DetectMouse(new M500S());
-
-        // Keyboards (HID++ devices, mouse-specific UI auto-hides)
-        DetectMouse(new CraftKeyboard());
-        DetectMouse(new MXKeysKeyboard());
-        DetectMouse(new G915TKL());
-        DetectMouse(new G213());
-        DetectMouse(new G512());
-        DetectMouse(new G815());
-        DetectMouse(new K845());
-        DetectMouse(new ProGamingKeyboard());
-        DetectMouse(new IlluminatedKeyboard());
-
-        // Headsets (battery + connection features)
-        DetectMouse(new G533Headset());
-        DetectMouse(new G535Headset());
-        DetectMouse(new G733Headset());
-        DetectMouse(new G733HeadsetNew());
-        DetectMouse(new G935Headset());
-        DetectMouse(new ProXHeadset());
-    }
-
-    /// <summary>True when the last receiver scan found a plugged-in Logitech receiver.</summary>
-    public static bool ReceiverPlugged { get; private set; }
-
-    /// <summary>
-    /// Scans for known Logitech wireless receivers and enumerates paired devices.
-    /// Devices discovered through receivers are added to ConnectedMice.
-    /// </summary>
-    public static void DetectLogitechReceivers()
-    {
-        if (LogitechDisabled || LogitechReceiver.PairingActive)
-            return;
-        bool plugged = false;
-        foreach (var entry in ReceiverInfo.KnownReceivers)
-        {
-            try
-            {
-                using var receiver = new LogitechReceiver(entry);
-                if (!receiver.IsConnected())
-                    continue;
-                plugged = true;
-
-                Logger.WriteLine($"Peripherals: found {entry.Name} (0x{entry.ProductId:X4})");
-
-                var mice = receiver.DiscoverDevices();
-                foreach (var mouse in mice)
-                {
-                    lock (_lock)
-                    {
-                        if (LogitechDisabled)
-                            return;
-                        var connected = ConnectedMice.Select(m => (m.GetDisplayName(), (m as LogitechReceiverMouse)?.Slot));
-                        if (HidPPDecode.IsPairedDeviceConnected(connected, mouse.GetDisplayName(), mouse.Slot))
-                            continue;
-
-                        try
-                        {
-                            mouse.Connect();
-                            mouse.SynchronizeDevice();
-                            if (mouse is Logitech.LogitechMouse logi)
-                                logi.ApplySavedSettings();
-                            ConnectedMice.Add(mouse);
-                            DeviceChanged?.Invoke();
-                            Logger.WriteLine($"Peripherals: connected {mouse.GetDisplayName()} via receiver");
-                        }
-                        catch (Exception ex)
-                        {
-                            Logger.WriteLine($"Peripherals: failed to connect {mouse.GetDisplayName()} via receiver: {ex.Message}");
-                            try
-                            { mouse.Disconnect(); }
-                            catch { }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteLine($"Peripherals: receiver scan failed for 0x{entry.ProductId:X4}: {ex.Message}");
-            }
-        }
-        if (plugged != ReceiverPlugged)
-        {
-            ReceiverPlugged = plugged;
-            DeviceChanged?.Invoke();
-        }
-    }
-
-    /// <summary>Drops the devices connected through receivers and scans the receivers again (after a pair or unpair).</summary>
-    public static void RescanReceivers()
-    {
-        lock (_lock)
-        {
-            for (int i = ConnectedMice.Count - 1; i >= 0; i--)
-            {
-                if (ConnectedMice[i] is not LogitechReceiverMouse m)
-                    continue;
-                try
-                { m.Disconnect(); }
-                catch { }
-                ConnectedMice.RemoveAt(i);
-            }
-        }
-        DeviceChanged?.Invoke();
-        DetectLogitechReceivers();
-    }
-
-    /// <summary>Detects all supported mice (ASUS + Logitech).</summary>
-    public static void DetectAllMice()
-    {
-        DetectAllAsusMice();
-        DetectLogitechMice();
-        DetectLogitechReceivers();
-    }
-
-    /// <summary>Drops disabled-vendor devices and re-detects enabled ones.
-    /// Called when the user toggles the disable checkboxes.</summary>
+    /// <summary>Drops ASUS devices when peripherals are disabled, or re-detects them.
+    /// Called when the user toggles the disable checkbox.</summary>
     public static void NotifyConfigChanged()
     {
         lock (_lock)
@@ -583,8 +341,7 @@ public static class PeripheralsProvider
             for (int i = ConnectedMice.Count - 1; i >= 0; i--)
             {
                 var m = ConnectedMice[i];
-                bool drop = (LogitechDisabled && m is LogitechMouse)
-                         || (AsusPeripheralsDisabled && m is Mouse.AsusMouse);
+                bool drop = AsusPeripheralsDisabled && m is Mouse.AsusMouse;
                 if (!drop)
                     continue;
 
@@ -595,13 +352,13 @@ public static class PeripheralsProvider
             }
         }
 
-        // Fire the UI update first so a vendor switching from on -> off
+        // Fire the UI update first so switching peripherals off
         // empties the panel without waiting for any rediscovery work.
         DeviceChanged?.Invoke();
         Input.MouseCombos.RegisterKeys();
 
-        // Re-detect enabled vendors on a background thread.
-        if (!LogitechDisabled || !AsusPeripheralsDisabled)
+        // Re-detect on a background thread.
+        if (!AsusPeripheralsDisabled)
         {
             Task.Run(() =>
             {
@@ -618,7 +375,7 @@ public static class PeripheralsProvider
     /// <summary>Subscribes to HidSharp device-change events to re-scan on plug/unplug.</summary>
     public static void RegisterForDeviceEvents()
     {
-        // Always subscribe once. Handler short-circuits when both vendors off.
+        // Always subscribe once. Handler short-circuits when peripherals are off.
         if (_hidEventsRegistered)
             return;
 
@@ -626,7 +383,7 @@ public static class PeripheralsProvider
         {
             DeviceList.Local.Changed += (_, _) =>
             {
-                if (LogitechDisabled && AsusPeripheralsDisabled)
+                if (AsusPeripheralsDisabled)
                     return;
                 Task.Delay(TimeSpan.FromSeconds(1)).ContinueWith(_ => DetectAllMice());
             };

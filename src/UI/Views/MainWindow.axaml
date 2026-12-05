@@ -412,7 +412,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- PERIPHERALS (ASUS + Logitech mice, shown when connected).
+            <!-- PERIPHERALS (ASUS mice, shown when connected).
                  Header sits inline with the device buttons; buttons wrap to
                  a new line when they no longer fit beside the header. -->
             <Border x:Name="panelPeripherals" Classes="panel" IsVisible="False">
@@ -440,13 +440,6 @@
                                 HorizontalAlignment="Left" Margin="4,2,0,2" Padding="10,0" Height="26"
                                 Click="ButtonPeripheral_Click">
                             <TextBlock x:Name="labelPeripheral3" Text=""
-                                       FontSize="11" TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center" />
-                        </Button>
-                        <Button x:Name="buttonReceivers" Classes="ghelper" IsVisible="False"
-                                HorizontalAlignment="Left" Margin="4,2,0,2" Padding="10,0" Height="26"
-                                Click="ButtonReceivers_Click">
-                            <TextBlock x:Name="labelReceivers" Text="{i18n:Label receivers_open}"
                                        FontSize="11" TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" />
                         </Button>

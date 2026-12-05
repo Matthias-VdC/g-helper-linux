@@ -146,7 +146,7 @@ public partial class MainWindow : Window
         buttonDevPanels.IsVisible = devMode;
     }
 
-    // Peripherals (ASUS + Logitech mice)
+    // Peripherals (ASUS mice)
 
     /// <summary>One button per connected mouse (up to 3). Text only:
     /// display name plus battery state. The whole panel is hidden when
@@ -157,13 +157,7 @@ public partial class MainWindow : Window
         var buttons = new[] { buttonPeripheral1, buttonPeripheral2, buttonPeripheral3 };
         var labels = new[] { labelPeripheral1, labelPeripheral2, labelPeripheral3 };
 
-        // A plugged receiver with no device shown here: offer pairing.
-        bool showReceivers = !Peripherals.PeripheralsProvider.LogitechDisabled
-            && Peripherals.PeripheralsProvider.ReceiverPlugged
-            && !mice.Any(m => m is Peripherals.Logitech.LogitechReceiverMouse);
-        buttonReceivers.IsVisible = showReceivers;
-
-        bool shouldShow = mice.Count > 0 || showReceivers;
+        bool shouldShow = mice.Count > 0;
         bool changed = panelPeripherals.IsVisible != shouldShow;
         panelPeripherals.IsVisible = shouldShow;
 
@@ -199,8 +193,6 @@ public partial class MainWindow : Window
     }
 
     private MouseWindow? _mouseWindow;
-
-    private void ButtonReceivers_Click(object? sender, RoutedEventArgs e) => ReceiverWindow.ShowOrActivate();
 
     private void ButtonPeripheral_Click(object? sender, RoutedEventArgs e)
     {

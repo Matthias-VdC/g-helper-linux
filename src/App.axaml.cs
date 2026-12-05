@@ -1227,8 +1227,6 @@ public class App : Application
                 if (USB.LenovoRgb.IsAvailable())
                     Task.Run(() => USB.LenovoRgb.Apply());
             }
-
-            ReapplyMousePeripheralState();
         }
         catch (Exception ex)
         {
@@ -1275,7 +1273,6 @@ public class App : Application
     }
 
     /// <summary>
-    /// <summary>
     /// When the monitor turns off (DPMS Off), the DE typically kills the
     /// keyboard backlight. If "keep backlight on" is enabled, re-light it.
     /// </summary>
@@ -1297,17 +1294,12 @@ public class App : Application
         catch (Exception ex) { Logger.WriteLine("KeepOn: re-light on DPMS Off failed", ex); }
     }
 
-    /// Re-apply mouse Hi-Res Scroll state when the display returns from DPMS Off.
-    /// The HID++ flags survive normal idle, but firmware on some Logitech
-    /// receivers drops the bits when the host stops polling for several minutes.
-    /// Also send the XG Mobile dock its handshake again.
+    /// <summary>
+    /// When the display returns from DPMS Off, send the XG Mobile dock its
+    /// handshake again and re-light the keyboard if "keep backlight on" is set.
     /// </summary>
     private void OnMonitorWoke()
     {
-        try
-        { ReapplyMousePeripheralState(); }
-        catch (Exception ex) { Logger.WriteLine("Mouse re-apply on monitor wake failed", ex); }
-
         if (AppConfig.IsAsusDevice())
             Task.Run(() => USB.XGM.Init());
 
@@ -1329,35 +1321,11 @@ public class App : Application
         }
     }
 
-    /// <summary>
-    /// Re-apply saved settings to every connected mouse. For Logitech devices
-    /// this restores all persisted settings (DPI, scroll, lighting, etc.)
     private System.Threading.Timer? _peripheralPollTimer;
     private int _peripheralPollRunning;
     private System.Threading.Timer? _gpuReconcileTimer;
     private int _gpuReconcileRunning;
     private static Platform.Linux.UdevMonitor? _udevMonitor;
-
-    /// from config. For other mice, re-applies Hi-Res Scroll flags only.
-    /// Idempotent - safe to call on resume, monitor wake, or reconnect.
-    /// </summary>
-    private static void ReapplyMousePeripheralState()
-    {
-        foreach (var mouse in Peripherals.PeripheralsProvider.ConnectedMice.ToArray())
-        {
-            try
-            {
-                if (mouse is Peripherals.Logitech.LogitechMouse logi)
-                    logi.ApplySavedSettings();
-                else if (mouse.HasHiResScroll())
-                    mouse.WriteHiResScroll();
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteLine($"Mouse re-apply failed for {mouse.GetDisplayName()}: {ex.Message}");
-            }
-        }
-    }
 
     // Unix signal handlers for clean shutdown on SIGTERM/SIGINT (logout/reboot)
     private static List<PosixSignalRegistration>? _signalRegistrations;
