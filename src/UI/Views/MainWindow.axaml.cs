@@ -2381,13 +2381,13 @@ public partial class MainWindow : Window
     }
 
 
-    internal const string DonateUrl = "https://buymeacoffee.com/utajum";
-
-    private void ButtonDonate_Click(object? sender, RoutedEventArgs e)
+    private void DonateLink_Click(object? sender, RoutedEventArgs e)
     {
+        if (sender is not MenuItem { Tag: string url })
+            return;
         try
         {
-            Process.Start(new ProcessStartInfo(DonateUrl) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
         }
         catch (Exception ex)
         {

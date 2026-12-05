@@ -464,11 +464,23 @@
                                Text="Version: 1.0.0" FontSize="12" />
 
                     <UniformGrid Rows="1" Columns="3" ColumnSpacing="6">
+                        <!-- Windows: heart + Donate. This fork credits both
+                             upstreams: the click offers G-Helper (Windows)
+                             and G-Helper Linux. -->
                         <Button x:Name="buttonDonate" Classes="ghelper"
-                                Height="32"
-                                Click="ButtonDonate_Click">
-                            <TextBlock Text="{i18n:Label donate}" FontSize="11"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                Height="32">
+                            <Button.Flyout>
+                                <MenuFlyout Placement="TopEdgeAlignedLeft">
+                                    <MenuItem Header="G-Helper (seerge)" Tag="https://g-helper.com/support"
+                                              Click="DonateLink_Click" />
+                                    <MenuItem Header="G-Helper Linux (utajum)" Tag="https://buymeacoffee.com/utajum"
+                                              Click="DonateLink_Click" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                            <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
+                                <TextBlock Text="&#x2661;" FontSize="13" VerticalAlignment="Center" />
+                                <TextBlock Text="{i18n:Label donate}" FontSize="11" VerticalAlignment="Center" />
+                            </StackPanel>
                         </Button>
                         <Button x:Name="buttonUpdates" Classes="ghelper"
                                 Height="32"
