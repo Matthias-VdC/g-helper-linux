@@ -733,23 +733,6 @@ public static class Lithuanian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  judėti",
-        ["arcade_shoot"] = "TARPAS  šauti",
-        ["arcade_start"] = "ENTER  pradėti",
-        ["arcade_quit"] = "ESC  išeiti",
-        ["arcade_highscore"] = "Geriausias rezultatas: {0}",
-        ["arcade_score"] = "Rezultatas: {0}",
-        ["arcade_high"] = "Geriausias: {0}",
-        ["arcade_wave"] = "Banga {0}",
-        ["arcade_spread"] = "SPREAD {0} s",
-        ["arcade_rapid"] = "RAPID {0} s",
-        ["arcade_magnet"] = "MAGNET {0} s",
-        ["arcade_shield"] = "SKYDAS",
-        ["arcade_game_over"] = "ŽAIDIMAS BAIGTAS",
-        ["arcade_score_wave"] = "Rezultatas: {0}  Banga: {1}",
-        ["arcade_new_highscore"] = "NAUJAS GERIAUSIAS REZULTATAS!",
-        ["arcade_retry"] = "ENTER, kad bandytumėte iš naujo",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Stebėjimas",

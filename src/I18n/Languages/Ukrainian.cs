@@ -588,23 +588,6 @@ public static class Ukrainian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  рух",
-        ["arcade_shoot"] = "SPACE  стріляти",
-        ["arcade_start"] = "ENTER  старт",
-        ["arcade_quit"] = "ESC  вихід",
-        ["arcade_highscore"] = "Найвищий рахунок: {0}",
-        ["arcade_score"] = "Рахунок: {0}",
-        ["arcade_high"] = "Найвищий: {0}",
-        ["arcade_wave"] = "Хвиля {0}",
-        ["arcade_spread"] = "РОЗКИД {0}с",
-        ["arcade_rapid"] = "ШВИДКИЙ {0}с",
-        ["arcade_magnet"] = "МАГНІТ {0}с",
-        ["arcade_shield"] = "ЩИТ",
-        ["arcade_game_over"] = "ГРА ЗАКІНЧЕНА",
-        ["arcade_score_wave"] = "Рахунок: {0}  Хвиля: {1}",
-        ["arcade_new_highscore"] = "НОВИЙ НАЙВИЩИЙ РАХУНОК!",
-        ["arcade_retry"] = "ENTER щоб спробувати знову",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Монітор",

@@ -65,7 +65,7 @@ public static class MouseModelTests
     private static Dictionary<string, string> Golden()
     {
         var sections = new Dictionary<string, string>();
-        var lines = File.ReadAllLines(Path.Combine(HoverHelpTests.RepoRoot(), "tests", "GHelper.Linux.Tests", "mouse-golden.txt"));
+        var lines = File.ReadAllLines(Path.Combine(TestPaths.RepoRoot(), "tests", "GHelper.Linux.Tests", "mouse-golden.txt"));
         string? name = null;
         var text = new System.Text.StringBuilder();
         foreach (var line in lines.Skip(1).Append("[]"))

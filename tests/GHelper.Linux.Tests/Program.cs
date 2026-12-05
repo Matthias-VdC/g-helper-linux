@@ -35,7 +35,6 @@ public static class Program
             BugReportTests.RunAll();
             AppUpdateTests.RunAll();
             LenovoCatalogTests.RunAll();
-            HoverHelpTests.RunAll();
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();

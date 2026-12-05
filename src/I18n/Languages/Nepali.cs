@@ -733,23 +733,6 @@ public static class Nepali
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  सार्नुहोस्",
-        ["arcade_shoot"] = "SPACE  गोली",
-        ["arcade_start"] = "ENTER  सुरु",
-        ["arcade_quit"] = "ESC  बाहिर",
-        ["arcade_highscore"] = "उच्च स्कोर: {0}",
-        ["arcade_score"] = "स्कोर: {0}",
-        ["arcade_high"] = "उच्च: {0}",
-        ["arcade_wave"] = "लहर {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "शिल्ड",
-        ["arcade_game_over"] = "खेल समाप्त",
-        ["arcade_score_wave"] = "स्कोर: {0}  लहर: {1}",
-        ["arcade_new_highscore"] = "नयाँ उच्च स्कोर!",
-        ["arcade_retry"] = "पुनः प्रयास गर्न ENTER",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "मनिटर",

@@ -212,9 +212,6 @@
                             <CheckBox x:Name="checkDisableOsd" Content="{i18n:Label disable_osd_label}"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckDisableOsd_Changed" />
-                            <CheckBox x:Name="checkHoverHelp" Content="Show help on hover"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckHoverHelp_Changed" />
                         </StackPanel>
                     </Border>
 

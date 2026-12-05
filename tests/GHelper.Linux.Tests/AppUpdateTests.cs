@@ -168,7 +168,7 @@ public static class AppUpdateTests
         // releases/latest is never a pre-release, so the workflow must publish nothing else.
         Harness.Scenario("AppUpdate_Workflow_PublishesOnlyPrereleases", _ =>
         {
-            string yml = File.ReadAllText(Path.Combine(HoverHelpTests.RepoRoot(), ".github", "workflows", "beta.yml"));
+            string yml = File.ReadAllText(Path.Combine(TestPaths.RepoRoot(), ".github", "workflows", "beta.yml"));
             var creates = yml.Split('\n').Select((line, i) => (line, i)).Where(l => l.line.Contains("gh release create")).ToList();
             Harness.AssertEqual(1, creates.Count, "gh release create calls");
             string create = creates[0].line + yml.Split('\n')[creates[0].i + 1];

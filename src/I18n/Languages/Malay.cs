@@ -733,23 +733,6 @@ public static class Malay
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  gerak",
-        ["arcade_shoot"] = "SPACE  tembak",
-        ["arcade_start"] = "ENTER  mula",
-        ["arcade_quit"] = "ESC  keluar",
-        ["arcade_highscore"] = "Skor tertinggi: {0}",
-        ["arcade_score"] = "Skor: {0}",
-        ["arcade_high"] = "Tertinggi: {0}",
-        ["arcade_wave"] = "Gelombang {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "PERISAI",
-        ["arcade_game_over"] = "PERMAINAN TAMAT",
-        ["arcade_score_wave"] = "Skor: {0}  Gelombang: {1}",
-        ["arcade_new_highscore"] = "SKOR TERTINGGI BAHARU!",
-        ["arcade_retry"] = "ENTER untuk cuba lagi",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Pemantau",

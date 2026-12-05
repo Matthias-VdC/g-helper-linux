@@ -733,23 +733,6 @@ public static class Hindi
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  चलें",
-        ["arcade_shoot"] = "SPACE  फ़ायर",
-        ["arcade_start"] = "ENTER  शुरू",
-        ["arcade_quit"] = "ESC  बाहर निकलें",
-        ["arcade_highscore"] = "उच्च स्कोर: {0}",
-        ["arcade_score"] = "स्कोर: {0}",
-        ["arcade_high"] = "उच्च: {0}",
-        ["arcade_wave"] = "वेव {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "शील्ड",
-        ["arcade_game_over"] = "खेल समाप्त",
-        ["arcade_score_wave"] = "स्कोर: {0}  वेव: {1}",
-        ["arcade_new_highscore"] = "नया उच्च स्कोर!",
-        ["arcade_retry"] = "पुनः प्रयास के लिए ENTER",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "मॉनिटर",

@@ -7,9 +7,9 @@
 #   C) no language file contains keys that don't exist in English
 #   E) no word mixes alphabets (looks right, breaks search and screen readers)
 #
-# A, C and E also run on the hover help text in src/I18n/HelpText (English.cs is
-# its schema), and every language must be in its HelpText/Help.cs map. Help text
-# that no control uses is caught by the C# test HoverHelp_NoDeadText.
+# (Fork: hover help text was removed, so no help text is checked.)
+# Help text
+# (removed in the fork)
 #
 # Why this exists:
 #   The Labels.Get() method silently falls back to English when a key is missing
@@ -37,9 +37,6 @@ LANG_DIR="$REPO_ROOT/src/I18n/Languages"
 SRC_DIR="$REPO_ROOT/src"
 ENGLISH_FILE="$LANG_DIR/English.cs"
 LABELS_FILE="$REPO_ROOT/src/I18n/Labels.cs"
-HELP_DIR="$REPO_ROOT/src/I18n/HelpText"
-HELP_ENGLISH="$HELP_DIR/English.cs"
-HELP_MAP="$HELP_DIR/Help.cs"
 
 # Colors (only when stdout is a TTY)
 if [[ -t 1 ]]; then
@@ -101,10 +98,6 @@ if [[ ! -f "$ENGLISH_FILE" ]]; then
 fi
 if [[ ! -f "$LABELS_FILE" ]]; then
     echo "ERROR: Labels.cs not found: $LABELS_FILE" >&2
-    exit 2
-fi
-if [[ ! -f "$HELP_ENGLISH" || ! -f "$HELP_MAP" ]]; then
-    echo "ERROR: help text not found: $HELP_DIR" >&2
     exit 2
 fi
 
@@ -203,15 +196,12 @@ WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 EN_KEYS_FILE="$WORK_DIR/en.keys"
-HELP_EN_KEYS_FILE="$WORK_DIR/help-en.keys"
 USED_KEYS_FILE="$WORK_DIR/used.keys"
 
 extract_keys "$ENGLISH_FILE" > "$EN_KEYS_FILE"
-extract_keys "$HELP_ENGLISH" > "$HELP_EN_KEYS_FILE"
 collect_used_keys > "$USED_KEYS_FILE"
 
 en_count=$(wc -l < "$EN_KEYS_FILE" | tr -d ' ')
-help_count=$(wc -l < "$HELP_EN_KEYS_FILE" | tr -d ' ')
 used_count=$(wc -l < "$USED_KEYS_FILE" | tr -d ' ')
 other_lang_count=$(( $(ls "$LANG_DIR"/*.cs 2>/dev/null | wc -l) - 1 ))
 
@@ -226,20 +216,12 @@ mkdir -p "$MISSING_DIR"
 total_missing=0
 missing_files=()
 
-# Help text is checked like a language file, as "HelpText-<Lang>.cs"; a missing
-# help file counts as all keys missing.
-HELP_FILES=()
 for file in "$LANG_DIR"/*.cs; do
-    HELP_FILES+=("$HELP_DIR/$(basename "$file")")
-done
-
-for file in "$LANG_DIR"/*.cs "${HELP_FILES[@]}"; do
     name=$(basename "$file")
     if [[ "$name" == "English.cs" ]]; then
         continue
     fi
     en_keys="$EN_KEYS_FILE"
-    [[ "$file" == "$HELP_DIR"/* ]] && name="HelpText-$name" en_keys="$HELP_EN_KEYS_FILE"
 
     lang_keys_file="$WORK_DIR/${name}.keys"
     extract_keys "$file" > "$lang_keys_file"
@@ -273,13 +255,12 @@ mkdir -p "$DRIFT_DIR"
 total_drift=0
 drift_files=()
 
-for file in "$LANG_DIR"/*.cs "${HELP_FILES[@]}"; do
+for file in "$LANG_DIR"/*.cs; do
     name=$(basename "$file")
     if [[ "$name" == "English.cs" ]]; then
         continue
     fi
     en_keys="$EN_KEYS_FILE"
-    [[ "$file" == "$HELP_DIR"/* ]] && name="HelpText-$name" en_keys="$HELP_EN_KEYS_FILE"
 
     lang_keys_file="$WORK_DIR/${name}.keys"
     out="$DRIFT_DIR/$name"
@@ -292,15 +273,6 @@ for file in "$LANG_DIR"/*.cs "${HELP_FILES[@]}"; do
     else
         rm -f "$out"
     fi
-done
-
-# Help files for no label language are drift too.
-for file in "$HELP_DIR"/*.cs; do
-    base=$(basename "$file")
-    [[ "$base" == "Help.cs" || -f "$LANG_DIR/$base" ]] && continue
-    total_drift=$((total_drift + 1))
-    drift_files+=("HelpText-$base:1")
-    echo "(no matching src/I18n/Languages/$base)" > "$DRIFT_DIR/HelpText-$base"
 done
 
 load_loader_codes
@@ -347,22 +319,7 @@ if ((${#unreg_list[@]})); then
     mapfile -t unreg_list < <(printf '%s\n' "${unreg_list[@]}" | sort)
 fi
 
-# Every registered language must have help text in HelpText/Help.cs, and only those.
-declare -A HELP_SET=()
-while IFS= read -r code; do
-    [[ -n "$code" ]] && HELP_SET["$code"]=1
-done < <(grep -oE '\{[[:space:]]*"[^"]+",[[:space:]]*\(' "$HELP_MAP" | sed -E 's/\{[[:space:]]*"([^"]+)".*/\1/')
-help_map_list=()
-for code in "${!LOADER_SET[@]}"; do
-    [[ -n "${HELP_SET[$code]:-}" ]] || help_map_list+=("$code: missing in HelpText/Help.cs")
-done
-for code in "${!HELP_SET[@]}"; do
-    is_loader_code "$code" || help_map_list+=("$code: in HelpText/Help.cs but not in LanguageLoaders")
-done
-if ((${#help_map_list[@]})); then
-    mapfile -t help_map_list < <(printf '%s\n' "${help_map_list[@]}" | sort)
-fi
-help_map_fail=${#help_map_list[@]}
+help_map_fail=0
 
 loader_count=${#LOADER_SET[@]}
 detect_fail=$((detect_mismatch + detect_unregistered + detect_uncovered + help_map_fail))
@@ -375,10 +332,9 @@ WORD='[\p{L}\p{M}]*'
 MIX_PAT="$WORD(?:[A-Za-z]$WORD[\p{Cyrillic}\p{Greek}]|[\p{Cyrillic}\p{Greek}]$WORD[A-Za-z]|\p{Cyrillic}$WORD\p{Greek}|\p{Greek}$WORD\p{Cyrillic})$WORD"
 MIXED_FILE="$WORK_DIR/mixed"
 : > "$MIXED_FILE"
-for file in "$LANG_DIR"/*.cs "$HELP_DIR"/*.cs; do
+for file in "$LANG_DIR"/*.cs; do
     name=$(basename "$file")
     tag="$name"
-    [[ "$file" == "$HELP_DIR"/* ]] && tag="HelpText/$name"
     pat="$MIX_PAT"
     [[ "$CYRILLIC_LANGS" == *" $name "* ]] || pat="$MIX_PAT|$WORD\p{Cyrillic}$WORD"
     sed -E 's/\\[nrt"\\]/ /g' "$file" | LC_ALL=C.UTF-8 grep -noP "$pat" \
@@ -396,7 +352,7 @@ fi
 if [[ "$mode" == "json" ]]; then
     printf '{'
     printf '"english_keys":%d,' "$en_count"
-    printf '"help_keys":%d,' "$help_count"
+
     printf '"help_map_issues":%d,' "$help_map_fail"
     printf '"used_keys":%d,' "$used_count"
     printf '"total_missing":%d,' "$total_missing"
@@ -416,7 +372,7 @@ fi
 
 if [[ "$mode" == "summary" ]]; then
     if [[ $exit_code -eq 0 ]]; then
-        echo "${GREEN}i18n OK${NC} - $en_count keys, $used_count used, $help_count help keys, 0 missing, 0 dead, 0 drift, $loader_count langs auto-detectable"
+        echo "${GREEN}i18n OK${NC} - $en_count keys, $used_count used, 0 missing, 0 dead, 0 drift, $loader_count langs auto-detectable"
     else
         echo "${RED}i18n FAIL${NC} - $en_count keys | $total_missing missing across ${#missing_files[@]} langs | $dead_count dead | $total_drift drift across ${#drift_files[@]} langs | detect: $detect_mismatch mismatch / $detect_unregistered unregistered / $detect_uncovered uncovered / $help_map_fail help-map | $mixed_count mixed-script"
     fi
@@ -432,7 +388,6 @@ print_full() {
 
 print_full "${BOLD}=== i18n consistency check ===${NC}"
 print_full "${DIM}English.cs:${NC} $en_count keys (canonical schema)"
-print_full "${DIM}HelpText/English.cs:${NC} $help_count help keys (canonical schema)"
 print_full "${DIM}Code references:${NC} $used_count unique keys used"
 print_full ""
 

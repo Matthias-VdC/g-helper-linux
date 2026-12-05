@@ -733,23 +733,6 @@ public static class Filipino
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  galaw",
-        ["arcade_shoot"] = "SPACE  bumaril",
-        ["arcade_start"] = "ENTER  simula",
-        ["arcade_quit"] = "ESC  lumabas",
-        ["arcade_highscore"] = "High Score: {0}",
-        ["arcade_score"] = "Score: {0}",
-        ["arcade_high"] = "High: {0}",
-        ["arcade_wave"] = "Wave {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "GAME OVER",
-        ["arcade_score_wave"] = "Score: {0}  Wave: {1}",
-        ["arcade_new_highscore"] = "BAGONG HIGH SCORE!",
-        ["arcade_retry"] = "ENTER para subukan muli",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitor",

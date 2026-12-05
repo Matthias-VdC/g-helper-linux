@@ -591,23 +591,6 @@ public static class ChineseSimplified
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  移动",
-        ["arcade_shoot"] = "SPACE  射击",
-        ["arcade_start"] = "ENTER  开始",
-        ["arcade_quit"] = "ESC  退出",
-        ["arcade_highscore"] = "最高分：{0}",
-        ["arcade_score"] = "得分：{0}",
-        ["arcade_high"] = "最高：{0}",
-        ["arcade_wave"] = "第 {0} 波",
-        ["arcade_spread"] = "SPREAD {0}秒",
-        ["arcade_rapid"] = "RAPID {0}秒",
-        ["arcade_magnet"] = "MAGNET {0}秒",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "游戏结束",
-        ["arcade_score_wave"] = "得分：{0}  波次：{1}",
-        ["arcade_new_highscore"] = "新最高分！",
-        ["arcade_retry"] = "按 ENTER 重试",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "监控",

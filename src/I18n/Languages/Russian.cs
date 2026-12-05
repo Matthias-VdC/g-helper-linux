@@ -588,23 +588,6 @@ public static class Russian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  движение",
-        ["arcade_shoot"] = "ПРОБЕЛ  стрелять",
-        ["arcade_start"] = "ENTER  начать",
-        ["arcade_quit"] = "ESC  выход",
-        ["arcade_highscore"] = "Рекорд: {0}",
-        ["arcade_score"] = "Счёт: {0}",
-        ["arcade_high"] = "Рекорд: {0}",
-        ["arcade_wave"] = "Волна {0}",
-        ["arcade_spread"] = "ВЕЕР {0}с",
-        ["arcade_rapid"] = "СКОРОСТРЕЛ {0}с",
-        ["arcade_magnet"] = "МАГНИТ {0}с",
-        ["arcade_shield"] = "ЩИТ",
-        ["arcade_game_over"] = "ИГРА ОКОНЧЕНА",
-        ["arcade_score_wave"] = "Счёт: {0}  Волна: {1}",
-        ["arcade_new_highscore"] = "НОВЫЙ РЕКОРД!",
-        ["arcade_retry"] = "ENTER для повтора",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Монитор",

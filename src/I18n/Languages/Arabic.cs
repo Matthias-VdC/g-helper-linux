@@ -591,23 +591,6 @@ public static class Arabic
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  تحرّك",
-        ["arcade_shoot"] = "SPACE  إطلاق",
-        ["arcade_start"] = "ENTER  بدء",
-        ["arcade_quit"] = "ESC  خروج",
-        ["arcade_highscore"] = "أعلى نتيجة: {0}",
-        ["arcade_score"] = "النتيجة: {0}",
-        ["arcade_high"] = "الأعلى: {0}",
-        ["arcade_wave"] = "الموجة {0}",
-        ["arcade_spread"] = "SPREAD {0}ث",
-        ["arcade_rapid"] = "RAPID {0}ث",
-        ["arcade_magnet"] = "MAGNET {0}ث",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "انتهت اللعبة",
-        ["arcade_score_wave"] = "النتيجة: {0}  الموجة: {1}",
-        ["arcade_new_highscore"] = "أعلى نتيجة جديدة!",
-        ["arcade_retry"] = "ENTER لإعادة المحاولة",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "مراقب",

@@ -588,23 +588,6 @@ public static class Romanian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  mișcare",
-        ["arcade_shoot"] = "SPACE  trage",
-        ["arcade_start"] = "ENTER  start",
-        ["arcade_quit"] = "ESC  ieșire",
-        ["arcade_highscore"] = "Scor maxim: {0}",
-        ["arcade_score"] = "Scor: {0}",
-        ["arcade_high"] = "Maxim: {0}",
-        ["arcade_wave"] = "Val {0}",
-        ["arcade_spread"] = "RĂSPÂNDIRE {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "SCUT",
-        ["arcade_game_over"] = "JOC TERMINAT",
-        ["arcade_score_wave"] = "Scor: {0}  Val: {1}",
-        ["arcade_new_highscore"] = "NOU SCOR MAXIM!",
-        ["arcade_retry"] = "ENTER pentru a reîncerca",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitor",

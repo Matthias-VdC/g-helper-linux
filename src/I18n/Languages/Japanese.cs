@@ -591,23 +591,6 @@ public static class Japanese
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  移動",
-        ["arcade_shoot"] = "SPACE  射撃",
-        ["arcade_start"] = "ENTER  開始",
-        ["arcade_quit"] = "ESC  終了",
-        ["arcade_highscore"] = "ハイスコア: {0}",
-        ["arcade_score"] = "スコア: {0}",
-        ["arcade_high"] = "最高: {0}",
-        ["arcade_wave"] = "ウェーブ {0}",
-        ["arcade_spread"] = "SPREAD {0}秒",
-        ["arcade_rapid"] = "RAPID {0}秒",
-        ["arcade_magnet"] = "MAGNET {0}秒",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "ゲームオーバー",
-        ["arcade_score_wave"] = "スコア: {0}  ウェーブ: {1}",
-        ["arcade_new_highscore"] = "新ハイスコア！",
-        ["arcade_retry"] = "ENTER でリトライ",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "モニター",

@@ -733,23 +733,6 @@ public static class Slovenian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  premik",
-        ["arcade_shoot"] = "PRESLEDEK  streljaj",
-        ["arcade_start"] = "ENTER  začni",
-        ["arcade_quit"] = "ESC  izhod",
-        ["arcade_highscore"] = "Najboljši rezultat: {0}",
-        ["arcade_score"] = "Rezultat: {0}",
-        ["arcade_high"] = "Najboljši: {0}",
-        ["arcade_wave"] = "Val {0}",
-        ["arcade_spread"] = "SPREAD {0} s",
-        ["arcade_rapid"] = "RAPID {0} s",
-        ["arcade_magnet"] = "MAGNET {0} s",
-        ["arcade_shield"] = "ŠČIT",
-        ["arcade_game_over"] = "KONEC IGRE",
-        ["arcade_score_wave"] = "Rezultat: {0}  Val: {1}",
-        ["arcade_new_highscore"] = "NOV NAJBOLJŠI REZULTAT!",
-        ["arcade_retry"] = "ENTER za vnovični poskus",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Nadzornik",

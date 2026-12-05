@@ -591,23 +591,6 @@ public static class Greek
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  μετακίνηση",
-        ["arcade_shoot"] = "SPACE  πυροβολισμός",
-        ["arcade_start"] = "ENTER  έναρξη",
-        ["arcade_quit"] = "ESC  έξοδος",
-        ["arcade_highscore"] = "Ρεκόρ: {0}",
-        ["arcade_score"] = "Σκορ: {0}",
-        ["arcade_high"] = "Ρεκόρ: {0}",
-        ["arcade_wave"] = "Κύμα {0}",
-        ["arcade_spread"] = "ΔΙΑΣΠΟΡΑ {0}s",
-        ["arcade_rapid"] = "ΤΑΧΕΙΑ {0}s",
-        ["arcade_magnet"] = "ΜΑΓΝΗΤΗΣ {0}s",
-        ["arcade_shield"] = "ΑΣΠΙΔΑ",
-        ["arcade_game_over"] = "ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ",
-        ["arcade_score_wave"] = "Σκορ: {0}  Κύμα: {1}",
-        ["arcade_new_highscore"] = "ΝΕΟ ΡΕΚΟΡ!",
-        ["arcade_retry"] = "ENTER για επανάληψη",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Παρακολούθηση",

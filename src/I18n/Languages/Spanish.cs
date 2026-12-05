@@ -588,23 +588,6 @@ public static class Spanish
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  mover",
-        ["arcade_shoot"] = "ESPACIO  disparar",
-        ["arcade_start"] = "ENTER  iniciar",
-        ["arcade_quit"] = "ESC  salir",
-        ["arcade_highscore"] = "Récord: {0}",
-        ["arcade_score"] = "Puntos: {0}",
-        ["arcade_high"] = "Récord: {0}",
-        ["arcade_wave"] = "Oleada {0}",
-        ["arcade_spread"] = "DISPERSIÓN {0}s",
-        ["arcade_rapid"] = "FUEGO RÁPIDO {0}s",
-        ["arcade_magnet"] = "IMÁN {0}s",
-        ["arcade_shield"] = "ESCUDO",
-        ["arcade_game_over"] = "FIN DEL JUEGO",
-        ["arcade_score_wave"] = "Puntos: {0}  Oleada: {1}",
-        ["arcade_new_highscore"] = "¡NUEVO RÉCORD!",
-        ["arcade_retry"] = "ENTER para reintentar",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitor",

@@ -591,23 +591,6 @@ public static class Macedonian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  движење",
-        ["arcade_shoot"] = "SPACE  пукај",
-        ["arcade_start"] = "ENTER  почни",
-        ["arcade_quit"] = "ESC  излези",
-        ["arcade_highscore"] = "Најдобар резултат: {0}",
-        ["arcade_score"] = "Резултат: {0}",
-        ["arcade_high"] = "Најдобар: {0}",
-        ["arcade_wave"] = "Бран {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "КРАЈ НА ИГРАТА",
-        ["arcade_score_wave"] = "Резултат: {0}  Бран: {1}",
-        ["arcade_new_highscore"] = "НОВ НАЈДОБАР РЕЗУЛТАТ!",
-        ["arcade_retry"] = "ENTER за повторување",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Монитор",

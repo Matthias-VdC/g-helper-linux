@@ -588,23 +588,6 @@ public static class Turkish
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  hareket",
-        ["arcade_shoot"] = "SPACE  ateş",
-        ["arcade_start"] = "ENTER  başla",
-        ["arcade_quit"] = "ESC  çıkış",
-        ["arcade_highscore"] = "En Yüksek Skor: {0}",
-        ["arcade_score"] = "Skor: {0}",
-        ["arcade_high"] = "En Yüksek: {0}",
-        ["arcade_wave"] = "Dalga {0}",
-        ["arcade_spread"] = "YAYILIM {0}s",
-        ["arcade_rapid"] = "HIZLI {0}s",
-        ["arcade_magnet"] = "MIKNATIK {0}s",
-        ["arcade_shield"] = "KALKAN",
-        ["arcade_game_over"] = "OYUN BİTTİ",
-        ["arcade_score_wave"] = "Skor: {0}  Dalga: {1}",
-        ["arcade_new_highscore"] = "YENİ EN YÜKSEK SKOR!",
-        ["arcade_retry"] = "Tekrar denemek için ENTER",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitör",

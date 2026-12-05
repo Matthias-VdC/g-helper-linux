@@ -591,23 +591,6 @@ public static class Finnish
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  liiku",
-        ["arcade_shoot"] = "SPACE  ammu",
-        ["arcade_start"] = "ENTER  aloita",
-        ["arcade_quit"] = "ESC  lopeta",
-        ["arcade_highscore"] = "Ennätys: {0}",
-        ["arcade_score"] = "Pisteet: {0}",
-        ["arcade_high"] = "Ennätys: {0}",
-        ["arcade_wave"] = "Aalto {0}",
-        ["arcade_spread"] = "HAJONTA {0}s",
-        ["arcade_rapid"] = "NOPEA {0}s",
-        ["arcade_magnet"] = "MAGNEETTI {0}s",
-        ["arcade_shield"] = "KILPI",
-        ["arcade_game_over"] = "PELI OHI",
-        ["arcade_score_wave"] = "Pisteet: {0}  Aalto: {1}",
-        ["arcade_new_highscore"] = "UUSI ENNÄTYS!",
-        ["arcade_retry"] = "ENTER yrittääksesi uudelleen",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Seuranta",

@@ -591,23 +591,6 @@ public static class Danish
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  flyt",
-        ["arcade_shoot"] = "SPACE  skyd",
-        ["arcade_start"] = "ENTER  start",
-        ["arcade_quit"] = "ESC  afslut",
-        ["arcade_highscore"] = "Rekord: {0}",
-        ["arcade_score"] = "Point: {0}",
-        ["arcade_high"] = "Rekord: {0}",
-        ["arcade_wave"] = "Bølge {0}",
-        ["arcade_spread"] = "SPREDNING {0}s",
-        ["arcade_rapid"] = "HURTIG {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "SKJOLD",
-        ["arcade_game_over"] = "SPILLET ER SLUT",
-        ["arcade_score_wave"] = "Point: {0}  Bølge: {1}",
-        ["arcade_new_highscore"] = "NY REKORD!",
-        ["arcade_retry"] = "ENTER for at prøve igen",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Overvågning",

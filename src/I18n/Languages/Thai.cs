@@ -591,23 +591,6 @@ public static class Thai
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  เคลื่อนที่",
-        ["arcade_shoot"] = "SPACE  ยิง",
-        ["arcade_start"] = "ENTER  เริ่ม",
-        ["arcade_quit"] = "ESC  ออก",
-        ["arcade_highscore"] = "คะแนนสูงสุด: {0}",
-        ["arcade_score"] = "คะแนน: {0}",
-        ["arcade_high"] = "สูงสุด: {0}",
-        ["arcade_wave"] = "ระลอก {0}",
-        ["arcade_spread"] = "SPREAD {0}วิ",
-        ["arcade_rapid"] = "RAPID {0}วิ",
-        ["arcade_magnet"] = "MAGNET {0}วิ",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "จบเกม",
-        ["arcade_score_wave"] = "คะแนน: {0}  ระลอก: {1}",
-        ["arcade_new_highscore"] = "คะแนนสูงสุดใหม่!",
-        ["arcade_retry"] = "ENTER เพื่อลองอีกครั้ง",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "มอนิเตอร์",

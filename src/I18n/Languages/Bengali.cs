@@ -733,23 +733,6 @@ public static class Bengali
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  সরান",
-        ["arcade_shoot"] = "SPACE  গুলি",
-        ["arcade_start"] = "ENTER  শুরু",
-        ["arcade_quit"] = "ESC  প্রস্থান",
-        ["arcade_highscore"] = "সর্বোচ্চ স্কোর: {0}",
-        ["arcade_score"] = "স্কোর: {0}",
-        ["arcade_high"] = "সর্বোচ্চ: {0}",
-        ["arcade_wave"] = "ওয়েভ {0}",
-        ["arcade_spread"] = "SPREAD {0}s",
-        ["arcade_rapid"] = "RAPID {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "শিল্ড",
-        ["arcade_game_over"] = "খেলা শেষ",
-        ["arcade_score_wave"] = "স্কোর: {0}  ওয়েভ: {1}",
-        ["arcade_new_highscore"] = "নতুন সর্বোচ্চ স্কোর!",
-        ["arcade_retry"] = "পুনরায় চেষ্টা করতে ENTER",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "মনিটর",

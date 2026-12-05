@@ -591,23 +591,6 @@ public static class Korean
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  이동",
-        ["arcade_shoot"] = "SPACE  발사",
-        ["arcade_start"] = "ENTER  시작",
-        ["arcade_quit"] = "ESC  종료",
-        ["arcade_highscore"] = "최고 점수: {0}",
-        ["arcade_score"] = "점수: {0}",
-        ["arcade_high"] = "최고: {0}",
-        ["arcade_wave"] = "웨이브 {0}",
-        ["arcade_spread"] = "SPREAD {0}초",
-        ["arcade_rapid"] = "RAPID {0}초",
-        ["arcade_magnet"] = "MAGNET {0}초",
-        ["arcade_shield"] = "SHIELD",
-        ["arcade_game_over"] = "게임 오버",
-        ["arcade_score_wave"] = "점수: {0}  웨이브: {1}",
-        ["arcade_new_highscore"] = "새 최고 점수!",
-        ["arcade_retry"] = "ENTER로 재시도",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "모니터",

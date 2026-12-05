@@ -588,23 +588,6 @@ public static class Vietnamese
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  di chuyển",
-        ["arcade_shoot"] = "SPACE  bắn",
-        ["arcade_start"] = "ENTER  bắt đầu",
-        ["arcade_quit"] = "ESC  thoát",
-        ["arcade_highscore"] = "Điểm cao nhất: {0}",
-        ["arcade_score"] = "Điểm: {0}",
-        ["arcade_high"] = "Cao nhất: {0}",
-        ["arcade_wave"] = "Đợt {0}",
-        ["arcade_spread"] = "TAN {0}s",
-        ["arcade_rapid"] = "NHANH {0}s",
-        ["arcade_magnet"] = "NAM CHÂM {0}s",
-        ["arcade_shield"] = "KHIÊN",
-        ["arcade_game_over"] = "KẾT THÚC",
-        ["arcade_score_wave"] = "Điểm: {0}  Đợt: {1}",
-        ["arcade_new_highscore"] = "ĐIỂM CAO MỚI!",
-        ["arcade_retry"] = "ENTER để thử lại",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Giám sát",

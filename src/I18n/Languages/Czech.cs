@@ -588,23 +588,6 @@ public static class Czech
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  pohyb",
-        ["arcade_shoot"] = "SPACE  střelba",
-        ["arcade_start"] = "ENTER  start",
-        ["arcade_quit"] = "ESC  konec",
-        ["arcade_highscore"] = "Nejlepší skóre: {0}",
-        ["arcade_score"] = "Skóre: {0}",
-        ["arcade_high"] = "Nejlepší: {0}",
-        ["arcade_wave"] = "Vlna {0}",
-        ["arcade_spread"] = "ROZPTYL {0}s",
-        ["arcade_rapid"] = "RYCHLÝ {0}s",
-        ["arcade_magnet"] = "MAGNET {0}s",
-        ["arcade_shield"] = "ŠTÍT",
-        ["arcade_game_over"] = "KONEC HRY",
-        ["arcade_score_wave"] = "Skóre: {0}  Vlna: {1}",
-        ["arcade_new_highscore"] = "NOVÉ NEJLEPŠÍ SKÓRE!",
-        ["arcade_retry"] = "ENTER pro opakování",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitor",

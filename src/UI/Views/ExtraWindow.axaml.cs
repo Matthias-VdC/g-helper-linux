@@ -176,7 +176,6 @@ public partial class ExtraWindow : Window
         // NixOS updates through nixos-rebuild, which installs the latest release.
         rowBetaChannel.IsVisible = Helpers.AppUpdate.Enabled && !NixOS.IsNixOS;
         checkSkipUpdatePrompt.IsVisible = Helpers.AppUpdate.Enabled;
-        checkHoverHelp.Content = HoverHelp.ToggleLabel;
 
         // System Tray Icons
         ToolTip.SetTip(btnCpuTrayBg, Labels.Get("tray_bg_color"));
@@ -1308,7 +1307,6 @@ public partial class ExtraWindow : Window
 
         // Disable OSD/notifications
         checkDisableOsd.IsChecked = Helpers.AppConfig.Is("disable_osd");
-        checkHoverHelp.IsChecked = HoverHelp.Enabled;
 
         // Keep keyboard/lightbar lit (override system/idle dimming)
         checkKeepBacklight.IsChecked = Helpers.AppConfig.Is("kb_keep_on");
@@ -2012,13 +2010,6 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         Helpers.AppConfig.Set("disable_osd", (checkDisableOsd.IsChecked ?? false) ? 1 : 0);
-    }
-
-    private void CheckHoverHelp_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        HoverHelp.Enabled = checkHoverHelp.IsChecked ?? false;
     }
 
     private void CheckKeepBacklight_Changed(object? sender, RoutedEventArgs e)

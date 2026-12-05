@@ -588,23 +588,6 @@ public static class Hungarian
         ["app_version_format"] = "G-Helper Linux v{0} - {1}",
 
         // ARCADE GAME
-        ["arcade_game_title"] = "ROG FIGHTER",
-        ["arcade_move"] = "\u2190 \u2192 \u2191 \u2193 / W A S D  mozgás",
-        ["arcade_shoot"] = "SPACE  lövés",
-        ["arcade_start"] = "ENTER  indítás",
-        ["arcade_quit"] = "ESC  kilépés",
-        ["arcade_highscore"] = "Legjobb pontszám: {0}",
-        ["arcade_score"] = "Pontszám: {0}",
-        ["arcade_high"] = "Legjobb: {0}",
-        ["arcade_wave"] = "Hullám {0}",
-        ["arcade_spread"] = "SZÓRÁS {0}s",
-        ["arcade_rapid"] = "GYORS {0}s",
-        ["arcade_magnet"] = "MÁGNES {0}s",
-        ["arcade_shield"] = "PAJZS",
-        ["arcade_game_over"] = "JÁTÉK VÉGE",
-        ["arcade_score_wave"] = "Pontszám: {0}  Hullám: {1}",
-        ["arcade_new_highscore"] = "ÚJ LEGJOBB PONTSZÁM!",
-        ["arcade_retry"] = "ENTER az újrapróbáláshoz",
 
         // HARDWARE MONITOR
         ["monitor_button"] = "Monitor",
