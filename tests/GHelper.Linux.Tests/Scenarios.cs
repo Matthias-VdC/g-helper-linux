@@ -227,49 +227,27 @@ public static class Scenarios
         Console.WriteLine("\n eBPF default (new installs, later starts, updates, backend boxes) ");
         NewInstall_GenericIntelIgpuOnly_Pci();
         NewInstall_AsusAmdIgpuOnly_Mux();
+        NewInstall_AsusAmdNvidia_BpfAvailable_StaysOnFirmware();
+        NewInstall_GenericIntelNvidia_BpfAvailable_Pci();
+        UpstreamAutoBpfFlag_Cleared();
         NewInstall_AmdIgpuNoBootVga_Pci();
         NewInstall_IgpuOnlyFirmwareDgpuAttr_NoBpf();
-        NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf();
-        NewInstall_GenericIntelAmdDgpu_PicksBpf();
-        NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf();
         NewInstall_AmdDgpu_FirmwareEco_NoBpf();
         NewInstall_AmdDgpu_Ultimate_NoBpf();
         NewInstall_AmdDgpu_BpfUnavailable_NoBpf();
         NewInstall_AmdDgpu_PciMarker_Kept();
         ExistingInstall_AmdDgpu_BackendKept();
-        NewInstall_SystemFilesLater_RetryPicksBpf();
-        NewInstall_UserPickedBeforeRetry_Kept();
-        ExistingInstall_Retry_NoOp();
-        AutoDefault_BpfLater_NextStartPicksBpf();
-        AutoDefault_InEco_WaitsForStandard();
-        AutoDefault_OwnMarker_NextStartPicksBpf();
         AutoDefault_UserPick_NeverReplaced();
         Eco_AmdIgpuAmdDgpu_TargetsDgpu();
         Eco_AmdIgpuPanelOnly_NoTarget();
         LeaveBpf_StaleEbpfMarker_Fallback();
         LeaveBpf_Asus_MarkerElseMux();
-        NewInstall_AsusIntelNvidia_PicksBpf();
-        NewInstall_AsusAmdNvidia_PicksBpf();
-        NewInstall_GenericIntelNvidia_PicksBpf();
-        NewInstall_NoMuxAttr_PicksBpf();
-        NewInstall_TwoDgpus_PicksBpf();
-        NewInstall_SystemFilesDeclined_StaysOnFallback();
-        NewInstall_MarkerSaveFails_RetriesNextStart();
         Capability_AutoPickAgreesWithBackendBox();
         WhenUnticked_EbpfUnlessKernelNever();
         NewInstall_AsusWmiMarker_Kept();
-        NewInstall_EbpfEcoLeft_PicksBpf_KeepsEco();
-        NewInstall_EbpfMarkerLeft_BpfUnavailable_PicksLater();
         NewInstall_PciEcoLeft_NoBpf_FilesKept();
-        NewInstall_UnknownMarker_PicksBpf();
-        NewInstall_OnlyBackupLeft_PicksBpf();
         NewInstall_IconSet_IsBundled();
-        AutoDefault_UltimateEcoOptimized_WaitForStandard();
-        AutoDefault_AsusOwnMuxMarker_NextStartPicksBpf();
-        AutoDefault_DgpuOffBus_Waits();
-        AutoDefault_NeverAvailable_StaysOnFallback();
         ExistingInstall_GenericUnset_Pci();
-        ExistingInstall_InEco_BackendKept();
 
         Console.WriteLine("\n Power limit bounds ");
         PowerLimitBounds_NoFirmwareRange_UsesModelTable();
@@ -1719,11 +1697,13 @@ public static class Scenarios
         });
 
     //
-    // New installs: eBPF only with a dGPU on the PCI bus, on every vendor.
+    // New installs: the ASUS firmware backend (PCI without ASUS firmware);
+    // eBPF is opt-in only, even with a dGPU on the bus.
     //
 
+    // bpfAvailable documents the case; the fork never consults it.
     static void ResolveNewInstall(Harness.Sandbox sb, bool bpfAvailable = true)
-        => GpuBackendChoice.ResolveAtStartup(sb.Wmi, () => bpfAvailable);
+        => GpuBackendChoice.ResolveAtStartup();
 
     static void AssertNoBpf(Harness.Sandbox sb, GpuBackendKind backend)
     {
@@ -1775,6 +1755,39 @@ public static class Scenarios
             AssertNoBpf(sb, GpuBackendKind.AsusWmi);
         });
 
+    // G713PV class: the fork keeps the Windows firmware backend even when eBPF could run.
+    static void NewInstall_AsusAmdNvidia_BpfAvailable_StaysOnFirmware()
+        => Scenario(nameof(NewInstall_AsusAmdNvidia_BpfAvailable_StaysOnFirmware), sb =>
+        {
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeAmdIgpuDevice();
+            sb.WriteFakeNvidiaPciDevice();
+
+            ResolveNewInstall(sb, bpfAvailable: true);
+            AssertNoBpf(sb, GpuBackendKind.AsusWmi);
+        });
+
+    static void NewInstall_GenericIntelNvidia_BpfAvailable_Pci()
+        => Scenario(nameof(NewInstall_GenericIntelNvidia_BpfAvailable_Pci), sb =>
+        {
+            sb.WriteFakeIntelIgpuDevice();
+            sb.WriteFakeNvidiaPciDevice();
+
+            ResolveNewInstall(sb, bpfAvailable: true);
+            AssertNoBpf(sb, GpuBackendKind.Pci);
+        });
+
+    static void UpstreamAutoBpfFlag_Cleared()
+        => Scenario(nameof(UpstreamAutoBpfFlag_Cleared), sb =>
+        {
+            sb.WriteFakeAsusPlatform();
+            AppConfig.Set("gpu_backend_auto", 1);
+
+            ResolveNewInstall(sb);
+            Assert(!AppConfig.Is("gpu_backend_auto"), "upstream auto flag cleared");
+            AssertNoBpf(sb, GpuBackendKind.AsusWmi);
+        });
+
     static void NewInstall_AmdIgpuNoBootVga_Pci()
         => Scenario(nameof(NewInstall_AmdIgpuNoBootVga_Pci), sb =>
         {
@@ -1795,36 +1808,6 @@ public static class Scenarios
 
             ResolveNewInstall(sb);
             AssertNoBpf(sb, GpuBackendKind.AsusWmi);
-        });
-
-    static void NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf), sb =>
-        {
-            AsusAmdAmd(sb);
-
-            AssertEqual("0000:03:00.0", DgpuPci.Find()?.bdf, "dGPU, not the AMD iGPU");
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelAmdDgpu_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelAmdDgpu_PicksBpf), sb =>
-        {
-            GenericIntelAmd(sb);
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf), sb =>
-        {
-            // No NVIDIA or nouveau module on disk: the AMD dGPU on the bus is enough.
-            GenericIntelAmd(sb, nouveauOnDisk: false);
-
-            Assert(GPUModeControl.HasSecondGpu(), "backend selector shows");
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
         });
 
     static void NewInstall_AmdDgpu_FirmwareEco_NoBpf()
@@ -1880,93 +1863,11 @@ public static class Scenarios
             AssertNoBpf(sb, GpuBackendKind.AsusWmi);
         });
 
-    static void NewInstall_SystemFilesLater_RetryPicksBpf()
-        => Scenario(nameof(NewInstall_SystemFilesLater_RetryPicksBpf), sb =>
-        {
-            // First AppImage start: gpu-helper arrives with the system files prompt.
-            GenericIntelAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-
-            Assert(GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => true, () => { }), "retry picks eBPF");
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_UserPickedBeforeRetry_Kept()
-        => Scenario(nameof(NewInstall_UserPickedBeforeRetry_Kept), sb =>
-        {
-            AsusAmdAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            Assert(GpuBackendChoice.Select(GpuBackendKind.Pci), "user ticks PCI");
-            bool waited = false;
-
-            Assert(!GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => true, () => waited = true), "retry leaves the user choice");
-            Assert(!waited, "no wait for the prompt");
-            AssertEqual(GpuBackendKind.Pci, AppConfig.GetGpuBackend(), "backend");
-            AssertEqual("pci", sb.BackendContent(), "marker");
-        });
-
-    static void ExistingInstall_Retry_NoOp()
-        => Scenario(nameof(ExistingInstall_Retry_NoOp), sb =>
-        {
-            File.WriteAllText(Path.Combine(sb.ConfigDir, "config.json"), "{}");
-            AppConfig.ResetForTest(sb.ConfigDir);
-            AsusAmdAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-
-            Assert(!GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => true, () => { }), "existing install: no retry");
-            AssertNoBpf(sb, GpuBackendKind.AsusWmi);
-        });
-
-    // Next app start: the config file exists, so it is no longer a new install.
     static void Restart(Harness.Sandbox sb)
     {
         AppConfig.Flush();
         AppConfig.ResetForTest(sb.ConfigDir);
     }
-
-    static void AutoDefault_BpfLater_NextStartPicksBpf()
-        => Scenario(nameof(AutoDefault_BpfLater_NextStartPicksBpf), sb =>
-        {
-            // bpf joins the LSM list after a reboot: the next start still applies the default.
-            GenericIntelAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void AutoDefault_InEco_WaitsForStandard()
-        => Scenario(nameof(AutoDefault_InEco_WaitsForStandard), sb =>
-        {
-            // Eco state belongs to the current backend: no switch until Standard.
-            AsusAmdAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            AppConfig.Set("gpu_mode", "eco");
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertNoBpf(sb, GpuBackendKind.AsusWmi);
-
-            AppConfig.Set("gpu_mode", "standard");
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void AutoDefault_OwnMarker_NextStartPicksBpf()
-        => Scenario(nameof(AutoDefault_OwnMarker_NextStartPicksBpf), sb =>
-        {
-            // A PCI mode switch wrote the marker of the automatic pick: that marker is ours.
-            GenericIntelAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            sb.WriteBackend("pci");
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
 
     static void AutoDefault_UserPick_NeverReplaced()
         => Scenario(nameof(AutoDefault_UserPick_NeverReplaced), sb =>
@@ -2023,94 +1924,6 @@ public static class Scenarios
             sb.WriteBackend("pci");
             AssertEqual(GpuBackendKind.Pci, GpuBackendChoice.LeaveBpf(), "pci marker wins");
             AssertEqual(GpuBackendKind.Pci, AppConfig.GetGpuBackend(), "config follows");
-        });
-
-    static void NewInstall_AsusIntelNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusIntelNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_AsusAmdNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusAmdNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeAmdIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_NoMuxAttr_PicksBpf()
-        => Scenario(nameof(NewInstall_NoMuxAttr_PicksBpf), sb =>
-        {
-            // A machine with no MUX attribute (reads -1) and no firmware Eco; only MUX 0 means Ultimate.
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-            sb.Wmi.MuxModeSupported = false;
-            sb.Wmi.DgpuDisableSupported = false;
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_TwoDgpus_PicksBpf()
-        => Scenario(nameof(NewInstall_TwoDgpus_PicksBpf), sb =>
-        {
-            // An eGPU or XG Mobile next to the internal dGPU: any dGPU on the bus is enough.
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-            sb.WriteFakeAmdDgpuDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_SystemFilesDeclined_StaysOnFallback()
-        => Scenario(nameof(NewInstall_SystemFilesDeclined_StaysOnFallback), sb =>
-        {
-            // Prompt declined, closed or timed out: eBPF still cannot run after the wait.
-            GenericIntelAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            bool waited = false;
-
-            Assert(!GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => false, () => waited = true), "no eBPF");
-            Assert(waited, "retry waits for the prompt");
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-        });
-
-    static void NewInstall_MarkerSaveFails_RetriesNextStart()
-        => Scenario(nameof(NewInstall_MarkerSaveFails_RetriesNextStart), sb =>
-        {
-            // Polkit cancelled: without the boot marker the config must not say ebpf.
-            GenericIntelAmd(sb);
-            Directory.CreateDirectory(sb.BackendPath);
-            try
-            {
-                ResolveNewInstall(sb);
-                AssertEqual(GpuBackendKind.Pci, AppConfig.GetGpuBackend(), "fallback");
-            }
-            finally { Directory.Delete(sb.BackendPath); }
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
         });
 
     // bpf-caps output of a kernel and helper that can run the filter.
@@ -2181,38 +1994,6 @@ public static class Scenarios
             AssertEqual("asus-wmi", sb.BackendContent(), "marker kept");
         });
 
-    static void NewInstall_EbpfEcoLeft_PicksBpf_KeepsEco()
-        => Scenario(nameof(NewInstall_EbpfEcoLeft_PicksBpf_KeepsEco), sb =>
-        {
-            // Config deleted in eBPF Eco: the filter allows ghelper, so the app still sees the dGPU.
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-            sb.WriteBackend("ebpf");
-            sb.BlockOps.ActiveState = true;
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-            sb.Controller.ApplyPendingOnStartup();
-            AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "Eco from the filter state");
-            Assert(sb.BlockOps.ActiveState, "filter kept");
-            Gate.Resume();
-        });
-
-    static void NewInstall_EbpfMarkerLeft_BpfUnavailable_PicksLater()
-        => Scenario(nameof(NewInstall_EbpfMarkerLeft_BpfUnavailable_PicksLater), sb =>
-        {
-            // The kernel lost bpf in its LSM list since the earlier install.
-            AsusAmdAmd(sb);
-            sb.WriteBackend("ebpf");
-            ResolveNewInstall(sb, bpfAvailable: false);
-            AssertEqual(GpuBackendKind.AsusWmi, AppConfig.GetGpuBackend(), "fallback");
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
     static void NewInstall_PciEcoLeft_NoBpf_FilesKept()
         => Scenario(nameof(NewInstall_PciEcoLeft_NoBpf_FilesKept), sb =>
         {
@@ -2229,29 +2010,6 @@ public static class Scenarios
             Assert(sb.ModprobePresent() && sb.UdevPresent(), "Eco files kept");
         });
 
-    static void NewInstall_UnknownMarker_PicksBpf()
-        => Scenario(nameof(NewInstall_UnknownMarker_PicksBpf), sb =>
-        {
-            GenericIntelAmd(sb);
-            sb.WriteBackend("cardwire");
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_OnlyBackupLeft_PicksBpf()
-        => Scenario(nameof(NewInstall_OnlyBackupLeft_PicksBpf), sb =>
-        {
-            // Writes go through a temp file, so a missing config.json means the user deleted it.
-            File.WriteAllText(Path.Combine(sb.ConfigDir, "config.json.bak"), "{\"gpu_backend\":\"asus-wmi\"}");
-            AppConfig.ResetForTest(sb.ConfigDir);
-            GenericIntelAmd(sb);
-
-            Assert(AppConfig.IsNewInstall, "new install");
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
     static void NewInstall_IconSet_IsBundled()
         => Scenario(nameof(NewInstall_IconSet_IsBundled), sb =>
         {
@@ -2260,81 +2018,6 @@ public static class Scenarios
             string slug = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(root, "src/UI/Controls/IconSets.cs")),
                 @"const string Default = ""([^""]+)""").Groups[1].Value;
             Assert(slug.Length > 0 && Directory.Exists(Path.Combine(root, "src/UI/Assets/Icons", slug)), $"icon set '{slug}' is bundled");
-        });
-
-    static void AutoDefault_UltimateEcoOptimized_WaitForStandard()
-        => Scenario(nameof(AutoDefault_UltimateEcoOptimized_WaitForStandard), sb =>
-        {
-            // Each state belongs to the current backend: no switch while it lasts.
-            AsusAmdAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            foreach (var (name, set) in new (string, Action<bool>)[]
-            {
-                ("Ultimate", on => sb.Wmi.MuxMode = on ? 0 : 1),
-                ("firmware Eco", on => sb.Wmi.EcoEnabled = on),
-                ("Optimized", on =>
-                {
-                    AppConfig.Set("gpu_mode", on ? "optimized" : "standard");
-                    AppConfig.Set("gpu_auto", on ? 1 : 0);
-                }),
-            })
-            {
-                set(true);
-                Restart(sb);
-                ResolveNewInstall(sb);
-                AssertEqual(GpuBackendKind.AsusWmi, AppConfig.GetGpuBackend(), $"{name}: backend");
-                Assert(!sb.BackendPresent(), $"{name}: no marker");
-                set(false);
-            }
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void AutoDefault_AsusOwnMuxMarker_NextStartPicksBpf()
-        => Scenario(nameof(AutoDefault_AsusOwnMuxMarker_NextStartPicksBpf), sb =>
-        {
-            // A MUX mode switch wrote the marker while gpu_backend is unset, which reads as MUX.
-            AsusAmdAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            sb.WriteBackend("asus-wmi");
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void AutoDefault_DgpuOffBus_Waits()
-        => Scenario(nameof(AutoDefault_DgpuOffBus_Waits), sb =>
-        {
-            // PCI Standard before the reboot: the dGPU is not back on the bus yet.
-            GenericIntelAmd(sb);
-            ResolveNewInstall(sb, bpfAvailable: false);
-            Directory.Delete(Path.Combine(sb.TempRoot, "sys", "bus", "pci", "devices", "0000:03:00.0"), recursive: true);
-
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-
-            sb.WriteFakeAmdDgpuDevice();
-            Restart(sb);
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void AutoDefault_NeverAvailable_StaysOnFallback()
-        => Scenario(nameof(AutoDefault_NeverAvailable_StaysOnFallback), sb =>
-        {
-            // A kernel that can never run eBPF: every start keeps PCI and writes no marker.
-            GenericIntelAmd(sb);
-            for (int start = 1; start <= 3; start++)
-            {
-                ResolveNewInstall(sb, bpfAvailable: false);
-                Assert(!GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => false, () => { }), $"start {start}: retry");
-                AssertNoBpf(sb, GpuBackendKind.Pci);
-                Restart(sb);
-            }
         });
 
     static void ExistingInstall_GenericUnset_Pci()
@@ -2347,25 +2030,6 @@ public static class Scenarios
 
             ResolveNewInstall(sb);
             AssertNoBpf(sb, GpuBackendKind.Pci);
-        });
-
-    static void ExistingInstall_InEco_BackendKept()
-        => Scenario(nameof(ExistingInstall_InEco_BackendKept), sb =>
-        {
-            AsusAmdAmd(sb);
-            foreach (var (json, want) in new[]
-            {
-                ("{\"gpu_mode\":\"eco\"}", GpuBackendKind.AsusWmi),
-                ("{\"gpu_backend\":\"pci\",\"gpu_mode\":\"eco\"}", GpuBackendKind.Pci),
-            })
-            {
-                File.WriteAllText(Path.Combine(sb.ConfigDir, "config.json"), json);
-                AppConfig.ResetForTest(sb.ConfigDir);
-
-                ResolveNewInstall(sb);
-                Assert(!GpuBackendChoice.RetryAutoDefault(sb.Wmi, () => true, () => { }), $"{json}: no retry");
-                AssertNoBpf(sb, want);
-            }
         });
 
     // A dGPU enable can outrun its opening pause, so the recovery ladder

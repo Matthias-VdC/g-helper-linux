@@ -142,7 +142,7 @@ public class App : Application
     {
         // Initialize Linux platform backends
         InitializePlatform();
-        Gpu.GpuBackendChoice.ResolveAtStartup(Wmi, Gpu.Block.GpuBlockCapability.IsAvailable);
+        Gpu.GpuBackendChoice.ResolveAtStartup();
 
         // Initialize i18n before any UI
         Labels.Initialize();
@@ -327,14 +327,7 @@ public class App : Application
             // Run on background thread - SetGpuEco can block for 30-60 seconds
             Task.Run(() =>
             {
-
                 GpuModeCtrl?.CacheDgpuSlotIfPresent();
-
-                if (Gpu.GpuBackendChoice.RetryAutoDefault(Wmi, Gpu.Block.GpuBlockCapability.IsAvailable, () => { }))
-                {
-                    SyncUdevMonitor();
-                    RefreshTrayMenu();
-                }
 
                 // Check for boot recovery marker (impossible state was fixed during boot)
                 try

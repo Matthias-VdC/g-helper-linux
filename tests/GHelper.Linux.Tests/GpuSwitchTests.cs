@@ -1092,7 +1092,7 @@ public static class GpuSwitchTests
             foreach (var choice in new[] { "asus-wmi", "pci", "ebpf" })
             {
                 AppConfig.Set("gpu_backend", choice);
-                GpuBackendChoice.ResolveAtStartup(sb.Wmi, () => true);
+                GpuBackendChoice.ResolveAtStartup();
                 Harness.AssertEqual(choice, GpuBackendChoice.Name(AppConfig.GetGpuBackend()), "user choice kept");
             }
         });
