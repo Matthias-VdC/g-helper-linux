@@ -553,13 +553,21 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return (Helpers.AppConfig.Get("min_gpu_core", min), Helpers.AppConfig.Get("max_gpu_core", max));
     }
 
+    // The Linux driver takes the memory offset in 2x (DDR) units; Windows
+    // tools use 1x. Windows G-Helper caps at +/-500 (1000 on 5080/5090), so
+    // the same headroom here is twice that number.
+    private const int NvmlMemScale = 2;
+
     private (int min, int max) MemCap()
     {
         int max = 500, min = -500;
         string n = _gpuName ?? "";
         if (n.Contains("5080") || n.Contains("5090"))
             max = 1000;
-        return (Helpers.AppConfig.Get("min_gpu_memory", min), Helpers.AppConfig.Get("max_gpu_memory", max));
+        // min/max_gpu_memory override in driver units. The result is still
+        // intersected with the range the driver reports for this card.
+        return (Helpers.AppConfig.Get("min_gpu_memory", min * NvmlMemScale),
+                Helpers.AppConfig.Get("max_gpu_memory", max * NvmlMemScale));
     }
 
     private static (int min, int max)? Intersect((int min, int max)? range, (int min, int max) cap)
