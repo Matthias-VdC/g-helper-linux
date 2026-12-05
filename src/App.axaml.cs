@@ -1342,6 +1342,44 @@ public class App : Application
         {
             Logger.WriteLine("Settings re-apply on resume failed", ex);
         }
+
+        ReapplyPerformanceAfterResume();
+    }
+
+    // Wait this long after a resume is detected before touching the EC, so the
+    // firmware has finished waking (Windows waits for display-on plus 1 s).
+    private const int ResumeSettleMs = 2000;
+    private int _resumeReapplyPending;
+
+    /// <summary>
+    /// Re-apply performance mode, fan curves, power limits and undervolt after
+    /// resume. Runs off the power-monitor thread; a second resume while one
+    /// re-apply is still pending is ignored.
+    /// </summary>
+    private void ReapplyPerformanceAfterResume()
+    {
+        if (Interlocked.Exchange(ref _resumeReapplyPending, 1) == 1)
+            return;
+
+        Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(ResumeSettleMs);
+                Mode?.ReapplyAfterResume();
+                UpdateTrayIcon();
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    MainWindowInstance?.RefreshPerformanceMode());
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteLine("Performance re-apply on resume failed", ex);
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _resumeReapplyPending, 0);
+            }
+        });
     }
 
     /// <summary>

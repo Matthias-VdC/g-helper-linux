@@ -268,8 +268,24 @@ public class LinuxAsusWmi : IHardwareControl
         if (_lastThrottlePolicy == mode)
             return;
 
-        SysfsHelper.WriteInt(path, mode);
-        _lastThrottlePolicy = mode;
+        // Cache only a write that landed. A rejected write (EC busy right after
+        // resume, missing permission) must stay retryable, otherwise the dedupe
+        // check above blocks it until restart.
+        if (SysfsHelper.WriteInt(path, mode))
+            _lastThrottlePolicy = mode;
+        else
+            Helpers.Logger.WriteLine($"SetThrottleThermalPolicy: {mode} write failed, not caching");
+    }
+
+    /// <summary>
+    /// Drop every write-dedupe cache (thermal policy and PPT). Firmware can come
+    /// back from suspend on its own defaults while sysfs and these caches still
+    /// hold the pre-suspend values, so the next apply must write everything again.
+    /// </summary>
+    public void ForgetHardwareWrites()
+    {
+        _lastThrottlePolicy = int.MinValue;
+        ForgetPptWrites();
     }
 
     // Fan control

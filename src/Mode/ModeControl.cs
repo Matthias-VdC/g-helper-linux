@@ -712,6 +712,29 @@ public class ModeControl
         }
     }
 
+    /// <summary>
+    /// Re-apply the whole performance mode after suspend: thermal policy,
+    /// platform profile, fan curves, power limits, boost and undervolt.
+    /// Firmware can wake on its own defaults, so the write caches are dropped
+    /// first. AutoPerformance also picks the right mode when the charger was
+    /// plugged or unplugged while asleep (Windows SetAutoModes on wake).
+    /// </summary>
+    public void ReapplyAfterResume()
+    {
+        try
+        {
+            // An AC change seen in the same wake may already have a pipeline in flight.
+            WaitForApply();
+            (App.Wmi as Platform.Linux.LinuxAsusWmi)?.ForgetHardwareWrites();
+            Helpers.Logger.WriteLine("Resume: re-applying performance mode");
+            AutoPerformance();
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("ReapplyAfterResume failed", ex);
+        }
+    }
+
     // CPU undervolt - vendor dispatch. AMD uses the Ryzen Curve Optimizer
     // (RyzenSmu, CO steps); Intel uses the OC voltage-offset mailbox
     // (IntelUndervolt, millivolts). Exactly one backend is available per machine.
