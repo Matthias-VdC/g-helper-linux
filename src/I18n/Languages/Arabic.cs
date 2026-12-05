@@ -691,8 +691,6 @@ public static class Arabic
         ["fnlock_osd_on"] = "Fn-Lock: تشغيل (مفاتيح F)",
         ["fnlock_osd_off"] = "Fn-Lock: إيقاف (مفاتيح الوسائط)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "لوحة مفاتيح على الشاشة",
-        ["osk_dock_tip"] = "تثبيت عند حافة الشاشة",
         ["fnlock_reset_defaults"] = "إعادة التعيين إلى الافتراضي",
         ["fnlock_devices_header"] = "الأجهزة المراد التقاطها",
         ["fnlock_devices_intro"] = "اختر أجهزة الإدخال التي يلتقطها المُعيد تعيينه. تظهر لوحة المفاتيح المدمجة عادةً كإدخال واحد أو إدخالين (i8042 + ASUS N-KEY).",

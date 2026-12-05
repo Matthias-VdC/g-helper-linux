@@ -688,8 +688,6 @@ public static class Russian
         ["fnlock_osd_on"] = "Fn-Lock: ВКЛ (F-клавиши)",
         ["fnlock_osd_off"] = "Fn-Lock: ВЫКЛ (медиаклавиши)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Экранная клавиатура",
-        ["osk_dock_tip"] = "Закрепить у края экрана",
         ["fnlock_reset_defaults"] = "Сбросить по умолчанию",
         ["fnlock_devices_header"] = "Устройства для захвата",
         ["fnlock_devices_intro"] = "Выберите, какие устройства ввода будет захватывать переназначатель. Встроенная клавиатура обычно появляется как одна или две записи (i8042 + ASUS N-KEY).",

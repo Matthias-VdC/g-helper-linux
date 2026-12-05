@@ -397,8 +397,6 @@ public static class Hindi
         ["fnlock_osd_on"] = "FN-Lock: चालू (मीडिया कुंजियाँ)",
         ["fnlock_osd_off"] = "FN-Lock: बंद (F-कुंजियाँ)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "ऑन-स्क्रीन कीबोर्ड",
-        ["osk_dock_tip"] = "स्क्रीन के किनारे डॉक करें",
         ["fnlock_reset_defaults"] = "डिफ़ॉल्ट पर रीसेट करें",
         ["fnlock_devices_header"] = "कैप्चर करने योग्य डिवाइस",
         ["fnlock_devices_intro"] = "चुनें कि रीमैपर कौन से इनपुट डिवाइस पकड़ता है। एकीकृत कीबोर्ड आमतौर पर एक या दो प्रविष्टियों (i8042 + ASUS N-KEY) के रूप में दिखता है।",

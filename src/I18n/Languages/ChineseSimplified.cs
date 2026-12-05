@@ -691,8 +691,6 @@ public static class ChineseSimplified
         ["fnlock_osd_on"] = "Fn-Lock:开启(F 键)",
         ["fnlock_osd_off"] = "Fn-Lock:关闭(媒体键)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "屏幕键盘",
-        ["osk_dock_tip"] = "停靠到屏幕边缘",
         ["fnlock_reset_defaults"] = "重置为默认值",
         ["fnlock_devices_header"] = "要捕获的设备",
         ["fnlock_devices_intro"] = "选择重映射器要捕获哪些输入设备。集成键盘通常显示为一个或两个条目(i8042 + ASUS N-KEY)。",

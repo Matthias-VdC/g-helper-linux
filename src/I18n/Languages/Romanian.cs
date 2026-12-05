@@ -688,8 +688,6 @@ public static class Romanian
         ["fnlock_osd_on"] = "Fn-Lock: PORNIT (taste F)",
         ["fnlock_osd_off"] = "Fn-Lock: OPRIT (taste media)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Tastatură pe ecran",
-        ["osk_dock_tip"] = "Andochează la marginea ecranului",
         ["fnlock_reset_defaults"] = "Resetează la implicit",
         ["fnlock_devices_header"] = "Dispozitive de capturat",
         ["fnlock_devices_intro"] = "Alegeți ce dispozitive de intrare să captureze remapperul. Tastatura integrată apare de obicei ca una sau două intrări (i8042 + ASUS N-KEY).",

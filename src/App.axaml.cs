@@ -53,7 +53,6 @@ public class App : Application
     /// On-screen keyboard window. Created on first use, then hidden/shown by
     /// the tray toggle so its uinput device survives across uses.
     /// </summary>
-    public static UI.Views.OnScreenKeyboardWindow? OskWindowInstance { get; private set; }
 
     /// <summary>
     /// Software fn-lock remapper. Singleton instance, lifetime bound to the app.
@@ -165,7 +164,6 @@ public class App : Application
             if (AppConfig.Is("topmost"))
                 MainWindowInstance.Topmost = true;
 
-            bool oskStart = desktop.Args?.Contains("--osk") == true;
             bool gameMode = Platform.Linux.SteamShortcuts.IsSteamDeckGameMode;
 
             if (gameMode)
@@ -176,9 +174,8 @@ public class App : Application
                 MainWindowInstance.WindowState = WindowState.FullScreen;
                 desktop.MainWindow = MainWindowInstance;
             }
-            // Show main window on startup unless "Start minimized to tray" is
-            // enabled. "--osk" also skips it: the user asked for the keyboard.
-            else if (!AppConfig.Is("silent_start") && !oskStart)
+            // Show main window on startup unless "Start minimized to tray" is enabled.
+            else if (!AppConfig.Is("silent_start"))
             {
                 WindowPositioner.BottomRight(MainWindowInstance);
                 desktop.MainWindow = MainWindowInstance;
@@ -194,17 +191,12 @@ public class App : Application
             if (AppConfig.Is("fnlock_enabled"))
                 StartFnLock(AppConfig.Get("fnlock_on", 1) == 1);
 
-            // Command socket for follow-up "ghelper --osk" invocations, and
-            // the keyboard itself when this startup was osk-initiated.
+            // Command socket: a second launch asks this instance to show itself.
             CommandIpc.StartServer(cmd =>
             {
-                if (cmd == "toggle-osk")
-                    Avalonia.Threading.Dispatcher.UIThread.Post(ToggleOskWindow);
-                else if (cmd == "show")
+                if (cmd == "show")
                     Avalonia.Threading.Dispatcher.UIThread.Post(ShowMainWindow);
             });
-            if (oskStart)
-                Avalonia.Threading.Dispatcher.UIThread.Post(ToggleOskWindow);
 
             // Controller-driven focus navigation (game mode / handhelds).
             GHelper.Linux.Input.GamepadNav.Start();
@@ -973,12 +965,6 @@ public class App : Application
         };
         menu.Add(fnItem);
 
-        // On-screen keyboard, for touch-only use (SteamOS desktop mode on
-        // handhelds). Types into the focused window via uinput.
-        var oskItem = new NativeMenuItem(Labels.Get("osk_tray_label"));
-        oskItem.Click += (_, _) => ToggleOskWindow();
-        menu.Add(oskItem);
-
         menu.Add(new NativeMenuItemSeparator());
 
         // Quit
@@ -999,10 +985,8 @@ public class App : Application
             return;
 
         // Snapshot: Close() modifies the Windows collection during iteration.
-        // The on-screen keyboard lives outside this toggle; it has its own
-        // tray item and must not swallow a "show settings" click.
         var visibleWindows = desktop.Windows
-            .Where(w => w.IsVisible && w is not UI.Views.OnScreenKeyboardWindow)
+            .Where(w => w.IsVisible)
             .ToList();
 
         // Any window visible → close them all (child windows get recreated on demand)
@@ -1073,25 +1057,6 @@ public class App : Application
                 Logger.WriteLine($"Steam offer check failed: {ex.Message}");
             }
         });
-    }
-
-    /// <summary>
-    /// Show/hide the on-screen keyboard. The window is created once and then
-    /// hidden on close so the virtual keyboard device stays registered.
-    /// Never activated: focus must stay on the window being typed into.
-    /// </summary>
-    public static void ToggleOskWindow()
-    {
-        if (OskWindowInstance == null || OskWindowInstance.PlatformImpl == null)
-        {
-            OskWindowInstance = new UI.Views.OnScreenKeyboardWindow();
-            OskWindowInstance.Show();
-            return;
-        }
-        if (OskWindowInstance.IsVisible)
-            OskWindowInstance.Hide();
-        else
-            OskWindowInstance.Show();
     }
 
     /// <summary>
@@ -1573,7 +1538,6 @@ public class App : Application
         _peripheralPollTimer?.Dispose();
         UI.Views.ExtraWindow.StopClamshellInhibit();
         FnLock?.Stop();
-        OskWindowInstance?.ShutdownDevice();
         CommandIpc.Stop();
         GHelper.Linux.Input.GamepadNav.Stop();
         AnimeMatrix?.Dispose();

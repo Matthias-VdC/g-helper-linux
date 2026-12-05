@@ -688,8 +688,6 @@ public static class Turkish
         ["fnlock_osd_on"] = "Fn-Lock: AÇIK (F tuşları)",
         ["fnlock_osd_off"] = "Fn-Lock: KAPALI (medya tuşları)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Ekran klavyesi",
-        ["osk_dock_tip"] = "Ekran kenarına sabitle",
         ["fnlock_reset_defaults"] = "Varsayılana sıfırla",
         ["fnlock_devices_header"] = "Yakalanacak cihazlar",
         ["fnlock_devices_intro"] = "Yeniden eşleyicinin hangi giriş cihazlarını yakalayacağını seçin. Tümleşik klavye genellikle bir veya iki giriş olarak görünür (i8042 + ASUS N-KEY).",

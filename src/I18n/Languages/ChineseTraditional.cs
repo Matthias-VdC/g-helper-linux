@@ -691,8 +691,6 @@ public static class ChineseTraditional
         ["fnlock_osd_on"] = "Fn-Lock:開啟(F 鍵)",
         ["fnlock_osd_off"] = "Fn-Lock:關閉(媒體鍵)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "螢幕鍵盤",
-        ["osk_dock_tip"] = "停靠於螢幕邊緣",
         ["fnlock_reset_defaults"] = "重設為預設",
         ["fnlock_devices_header"] = "要擷取的裝置",
         ["fnlock_devices_intro"] = "選擇重對應器要擷取哪些輸入裝置。內建鍵盤通常顯示為一或兩個項目(i8042 + ASUS N-KEY)。",

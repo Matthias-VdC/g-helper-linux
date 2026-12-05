@@ -428,7 +428,7 @@ public static class GamepadNav
         var child = desktop.Windows.LastOrDefault(w =>
             w.IsVisible
             && !ReferenceEquals(w, App.MainWindowInstance)
-            && w is not UI.Views.OnScreenKeyboardWindow);
+);
         if (child != null)
             return child;
 
@@ -454,12 +454,6 @@ public static class GamepadNav
                 return;
             case NavAction.Back:
                 Back(win);
-                return;
-            case NavAction.Osk:
-                // Game mode has Steam's own overlay keyboard; ours is for
-                // desktop sessions only.
-                if (!Platform.Linux.SteamShortcuts.IsSteamDeckGameMode)
-                    App.ToggleOskWindow();
                 return;
             case NavAction.ScrollUp:
             case NavAction.ScrollDown:
@@ -518,9 +512,6 @@ public static class GamepadNav
         // its own overlay keyboard there).
         if (focused is TextBox)
         {
-            if (!Platform.Linux.SteamShortcuts.IsSteamDeckGameMode
-                && (App.OskWindowInstance == null || !App.OskWindowInstance.IsVisible))
-                App.ToggleOskWindow();
             return;
         }
 
@@ -541,7 +532,7 @@ public static class GamepadNav
 
         // Child windows close; the main window stays (it is the whole app
         // in game mode).
-        if (win is not UI.Views.MainWindow && win is not UI.Views.OnScreenKeyboardWindow)
+        if (win is not UI.Views.MainWindow)
         {
             win.Close();
             return;

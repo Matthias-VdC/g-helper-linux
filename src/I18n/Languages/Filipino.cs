@@ -397,8 +397,6 @@ public static class Filipino
         ["fnlock_osd_on"] = "FN-Lock: ON (media keys)",
         ["fnlock_osd_off"] = "FN-Lock: OFF (F-keys)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "On-screen na keyboard",
-        ["osk_dock_tip"] = "I-dock sa gilid ng screen",
         ["fnlock_reset_defaults"] = "I-reset sa default",
         ["fnlock_devices_header"] = "Mga device na kukunin",
         ["fnlock_devices_intro"] = "Piliin kung aling input device ang kinukuha ng remapper. Karaniwang lumilitaw ang integrated keyboard bilang isa o dalawang entry (i8042 + ASUS N-KEY).",

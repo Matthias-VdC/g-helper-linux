@@ -397,8 +397,6 @@ public static class Nepali
         ["fnlock_osd_on"] = "FN-Lock: चालु (मिडिया कुञ्जी)",
         ["fnlock_osd_off"] = "FN-Lock: बन्द (F-कुञ्जी)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "अन-स्क्रिन किबोर्ड",
-        ["osk_dock_tip"] = "स्क्रिनको किनारामा डक गर्नुहोस्",
         ["fnlock_reset_defaults"] = "पूर्वनिर्धारितमा रिसेट गर्नुहोस्",
         ["fnlock_devices_header"] = "समात्ने उपकरणहरू",
         ["fnlock_devices_intro"] = "रिम्यापरले कुन इनपुट उपकरण समात्छ छान्नुहोस्। एकीकृत किबोर्ड सामान्यतया एक वा दुई प्रविष्टि (i8042 + ASUS N-KEY) रूपमा देखा पर्छ।",

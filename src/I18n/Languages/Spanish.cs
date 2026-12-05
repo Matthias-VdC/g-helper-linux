@@ -688,8 +688,6 @@ public static class Spanish
         ["fnlock_osd_on"] = "Fn-Lock: ACTIVADO (teclas F)",
         ["fnlock_osd_off"] = "Fn-Lock: DESACTIVADO (teclas multimedia)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Teclado en pantalla",
-        ["osk_dock_tip"] = "Anclar al borde de la pantalla",
         ["fnlock_reset_defaults"] = "Restablecer valores predeterminados",
         ["fnlock_devices_header"] = "Dispositivos a capturar",
         ["fnlock_devices_intro"] = "Elija qué dispositivos de entrada captura el remapeador. El teclado integrado suele aparecer como una o dos entradas (i8042 + ASUS N-KEY).",

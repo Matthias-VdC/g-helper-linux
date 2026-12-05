@@ -400,8 +400,6 @@ public static class English
         ["fnlock_osd_on"] = "FN-Lock: ON (media keys)",
         ["fnlock_osd_off"] = "FN-Lock: OFF (F-keys)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "On-screen keyboard",
-        ["osk_dock_tip"] = "Dock to screen edge",
         ["fnlock_reset_defaults"] = "Reset to defaults",
         ["fnlock_devices_header"] = "Devices to capture",
         ["fnlock_devices_intro"] = "Pick which input devices the remapper grabs. The integrated keyboard typically appears as one or two entries (i8042 + ASUS N-KEY).",

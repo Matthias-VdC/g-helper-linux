@@ -397,8 +397,6 @@ public static class Lithuanian
         ["fnlock_osd_on"] = "FN-Lock: ĮJUNGTA (medijos klavišai)",
         ["fnlock_osd_off"] = "FN-Lock: IŠJUNGTA (F klavišai)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Ekrano klaviatūra",
-        ["osk_dock_tip"] = "Pritvirtinti prie ekrano krašto",
         ["fnlock_reset_defaults"] = "Atstatyti numatytuosius",
         ["fnlock_devices_header"] = "Įrenginiai, kuriuos fiksuoti",
         ["fnlock_devices_intro"] = "Pasirinkite, kuriuos įvesties įrenginius fiksuoja perskirstytuvas. Integruota klaviatūra paprastai rodoma kaip vienas ar du įrašai (i8042 + ASUS N-KEY).",

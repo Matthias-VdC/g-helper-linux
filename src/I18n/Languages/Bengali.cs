@@ -397,8 +397,6 @@ public static class Bengali
         ["fnlock_osd_on"] = "FN-Lock: চালু (মিডিয়া কী)",
         ["fnlock_osd_off"] = "FN-Lock: বন্ধ (F-কী)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "অন-স্ক্রিন কীবোর্ড",
-        ["osk_dock_tip"] = "স্ক্রিনের প্রান্তে ডক করুন",
         ["fnlock_reset_defaults"] = "ডিফল্টে রিসেট করুন",
         ["fnlock_devices_header"] = "ক্যাপচার করার ডিভাইস",
         ["fnlock_devices_intro"] = "রিম্যাপার কোন ইনপুট ডিভাইস ধরবে বেছে নিন। সমন্বিত কীবোর্ড সাধারণত এক বা দুটি এন্ট্রি (i8042 + ASUS N-KEY) হিসেবে দেখা যায়।",

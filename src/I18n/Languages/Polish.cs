@@ -688,8 +688,6 @@ public static class Polish
         ["fnlock_osd_on"] = "Fn-Lock: WŁ. (klawisze F)",
         ["fnlock_osd_off"] = "Fn-Lock: WYŁ. (klawisze multimedialne)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Klawiatura ekranowa",
-        ["osk_dock_tip"] = "Zadokuj przy krawędzi ekranu",
         ["fnlock_reset_defaults"] = "Przywróć domyślne",
         ["fnlock_devices_header"] = "Urządzenia do przechwycenia",
         ["fnlock_devices_intro"] = "Wybierz, które urządzenia wejściowe ma przechwytywać remapper. Wbudowana klawiatura zwykle pojawia się jako jeden lub dwa wpisy (i8042 + ASUS N-KEY).",

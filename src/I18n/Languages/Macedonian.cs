@@ -691,8 +691,6 @@ public static class Macedonian
         ["fnlock_osd_on"] = "Fn-Lock: ВКЛ (F-тастери)",
         ["fnlock_osd_off"] = "Fn-Lock: ИСК (медиа тастери)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Тастатура на екран",
-        ["osk_dock_tip"] = "Закотви на работ на екранот",
         ["fnlock_reset_defaults"] = "Ресетирај на стандардно",
         ["fnlock_devices_header"] = "Уреди за фаќање",
         ["fnlock_devices_intro"] = "Одберете кои влезни уреди ги фаќа преназначувачот. Интегрираната тастатура обично се појавува како еден или два записи (i8042 + ASUS N-KEY).",

@@ -138,12 +138,6 @@ public partial class MainWindow : Window
 
         VisualizePeripherals();
 
-        // OSK header button: touch-first devices in desktop sessions only.
-        // Game mode has Steam's overlay keyboard; desktops use the tray item.
-        buttonOsk.IsVisible =
-            (Helpers.AppConfig.IsHandheldDevice() || Platform.Linux.ImmutableOs.IsSteamOs)
-            && !Platform.Linux.SteamShortcuts.IsSteamDeckGameMode;
-
         // Dev-only launchers for UI checks on machines without the
         // matching hardware: every app window, and force-show toggles
         // for hardware-gated panels.
@@ -269,7 +263,6 @@ public partial class MainWindow : Window
         SetButtonText(buttonBalanced, Labels.Get("mode_balanced"));
         SetButtonText(buttonTurbo, Labels.Get("mode_turbo"));
 
-        ToolTip.SetTip(buttonOsk, Labels.Get("osk_tray_label"));
 
         // Lenovo: the power button LED mirrors the firmware thermal mode -
         // surface the color mapping as tooltips for discoverability.
@@ -2577,8 +2570,6 @@ public partial class MainWindow : Window
     /// <summary>Show/hide the on-screen keyboard (same path as the tray item).
     /// A visible button matters on handhelds where the tray is hard to reach
     /// by touch.</summary>
-    private void ButtonOsk_Click(object? sender, RoutedEventArgs e)
-        => App.ToggleOskWindow();
 
     /// <summary>
     /// Update the FN-Lock title-row button visual to reflect remapper state.

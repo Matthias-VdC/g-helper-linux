@@ -691,8 +691,6 @@ public static class Finnish
         ["fnlock_osd_on"] = "Fn-Lock: PÄÄLLÄ (F-näppäimet)",
         ["fnlock_osd_off"] = "Fn-Lock: POIS (medianäppäimet)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Näyttönäppäimistö",
-        ["osk_dock_tip"] = "Kiinnitä näytön reunaan",
         ["fnlock_reset_defaults"] = "Palauta oletukset",
         ["fnlock_devices_header"] = "Kaapattavat laitteet",
         ["fnlock_devices_intro"] = "Valitse, mitä syötelaitteita uudelleenmäärittäjä kaappaa. Sisäänrakennettu näppäimistö näkyy tyypillisesti yhtenä tai kahtena merkintänä (i8042 + ASUS N-KEY).",

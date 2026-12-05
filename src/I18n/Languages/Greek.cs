@@ -691,8 +691,6 @@ public static class Greek
         ["fnlock_osd_on"] = "Fn-Lock: ΕΝΕΡΓΟ (πλήκτρα F)",
         ["fnlock_osd_off"] = "Fn-Lock: ΑΝΕΝΕΡΓΟ (πλήκτρα πολυμέσων)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Πληκτρολόγιο οθόνης",
-        ["osk_dock_tip"] = "Αγκύρωση στην άκρη της οθόνης",
         ["fnlock_reset_defaults"] = "Επαναφορά προεπιλογών",
         ["fnlock_devices_header"] = "Συσκευές προς καταγραφή",
         ["fnlock_devices_intro"] = "Επιλέξτε ποιες συσκευές εισόδου θα καταγράφει ο επαναπροσδιοριστής. Το ενσωματωμένο πληκτρολόγιο εμφανίζεται συνήθως ως μία ή δύο καταχωρήσεις (i8042 + ASUS N-KEY).",

@@ -691,8 +691,6 @@ public static class Danish
         ["fnlock_osd_on"] = "Fn-Lock: TIL (F-taster)",
         ["fnlock_osd_off"] = "Fn-Lock: FRA (medietaster)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Skærmtastatur",
-        ["osk_dock_tip"] = "Fastgør til skærmkant",
         ["fnlock_reset_defaults"] = "Nulstil til standard",
         ["fnlock_devices_header"] = "Enheder at fange",
         ["fnlock_devices_intro"] = "Vælg hvilke inputenheder ommapperen fanger. Det indbyggede tastatur vises typisk som én eller to poster (i8042 + ASUS N-KEY).",

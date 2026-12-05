@@ -688,8 +688,6 @@ public static class French
         ["fnlock_osd_on"] = "Fn-Lock : ACTIVÉ (touches F)",
         ["fnlock_osd_off"] = "Fn-Lock : DÉSACTIVÉ (touches multimédia)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Clavier visuel",
-        ["osk_dock_tip"] = "Ancrer au bord de l'écran",
         ["fnlock_reset_defaults"] = "Réinitialiser",
         ["fnlock_devices_header"] = "Périphériques à capturer",
         ["fnlock_devices_intro"] = "Choisissez quels périphériques d'entrée le remapper capture. Le clavier intégré apparaît généralement comme une ou deux entrées (i8042 + ASUS N-KEY).",

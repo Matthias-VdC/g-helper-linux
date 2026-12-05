@@ -691,8 +691,6 @@ public static class Japanese
         ["fnlock_osd_on"] = "Fn-Lock: ON (Fキー)",
         ["fnlock_osd_off"] = "Fn-Lock: OFF (メディアキー)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "スクリーンキーボード",
-        ["osk_dock_tip"] = "画面の端に固定",
         ["fnlock_reset_defaults"] = "デフォルトにリセット",
         ["fnlock_devices_header"] = "キャプチャするデバイス",
         ["fnlock_devices_intro"] = "再マッパーがキャプチャする入力デバイスを選択します。内蔵キーボードは通常、1つまたは2つのエントリ(i8042 + ASUS N-KEY)として表示されます。",

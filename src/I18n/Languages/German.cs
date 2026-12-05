@@ -688,8 +688,6 @@ public static class German
         ["fnlock_osd_on"] = "Fn-Lock: AN (F-Tasten)",
         ["fnlock_osd_off"] = "Fn-Lock: AUS (Medientasten)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Bildschirmtastatur",
-        ["osk_dock_tip"] = "Am Bildschirmrand andocken",
         ["fnlock_reset_defaults"] = "Auf Standard zurücksetzen",
         ["fnlock_devices_header"] = "Geräte zur Erfassung",
         ["fnlock_devices_intro"] = "Wählen Sie aus, welche Eingabegeräte der Remapper erfasst. Die integrierte Tastatur erscheint typischerweise als ein oder zwei Einträge (i8042 + ASUS N-KEY).",

@@ -397,8 +397,6 @@ public static class Slovenian
         ["fnlock_osd_on"] = "FN-Lock: VKLOP (predstavnostne tipke)",
         ["fnlock_osd_off"] = "FN-Lock: IZKLOP (tipke F)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Zaslonska tipkovnica",
-        ["osk_dock_tip"] = "Zasidraj na rob zaslona",
         ["fnlock_reset_defaults"] = "Ponastavi na privzeto",
         ["fnlock_devices_header"] = "Naprave za zajem",
         ["fnlock_devices_intro"] = "Izberite, katere vhodne naprave preslikovalnik zajame. Vgrajena tipkovnica se običajno pojavi kot en ali dva vnosa (i8042 + ASUS N-KEY).",

@@ -688,8 +688,6 @@ public static class Dutch
         ["fnlock_osd_on"] = "Fn-Lock: AAN (F-toetsen)",
         ["fnlock_osd_off"] = "Fn-Lock: UIT (mediatoetsen)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Schermtoetsenbord",
-        ["osk_dock_tip"] = "Vastzetten aan schermrand",
         ["fnlock_reset_defaults"] = "Standaardwaarden herstellen",
         ["fnlock_devices_header"] = "Apparaten om vast te leggen",
         ["fnlock_devices_intro"] = "Kies welke invoerapparaten de remapper opneemt. Het ingebouwde toetsenbord verschijnt meestal als één of twee items (i8042 + ASUS N-KEY).",

@@ -691,8 +691,6 @@ public static class Norwegian
         ["fnlock_osd_on"] = "Fn-Lock: PÅ (F-taster)",
         ["fnlock_osd_off"] = "Fn-Lock: AV (mediataster)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Skjermtastatur",
-        ["osk_dock_tip"] = "Fest til skjermkanten",
         ["fnlock_reset_defaults"] = "Tilbakestill til standard",
         ["fnlock_devices_header"] = "Enheter å fange",
         ["fnlock_devices_intro"] = "Velg hvilke inndataenheter ommapperen fanger. Det innebygde tastaturet vises vanligvis som én eller to oppføringer (i8042 + ASUS N-KEY).",

@@ -688,8 +688,6 @@ public static class Vietnamese
         ["fnlock_osd_on"] = "Fn-Lock: BẬT (phím F)",
         ["fnlock_osd_off"] = "Fn-Lock: TẮT (phím đa phương tiện)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Bàn phím ảo",
-        ["osk_dock_tip"] = "Neo vào cạnh màn hình",
         ["fnlock_reset_defaults"] = "Đặt lại mặc định",
         ["fnlock_devices_header"] = "Thiết bị để bắt giữ",
         ["fnlock_devices_intro"] = "Chọn thiết bị đầu vào nào mà trình ánh xạ lại sẽ bắt giữ. Bàn phím tích hợp thường xuất hiện dưới dạng một hoặc hai mục (i8042 + ASUS N-KEY).",

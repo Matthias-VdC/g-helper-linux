@@ -691,8 +691,6 @@ public static class Indonesian
         ["fnlock_osd_on"] = "Fn-Lock: HIDUP (tombol F)",
         ["fnlock_osd_off"] = "Fn-Lock: MATI (tombol media)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Keyboard di layar",
-        ["osk_dock_tip"] = "Tambatkan ke tepi layar",
         ["fnlock_reset_defaults"] = "Atur ulang ke default",
         ["fnlock_devices_header"] = "Perangkat untuk ditangkap",
         ["fnlock_devices_intro"] = "Pilih perangkat input mana yang akan ditangkap pemeta ulang. Keyboard terintegrasi biasanya muncul sebagai satu atau dua entri (i8042 + ASUS N-KEY).",

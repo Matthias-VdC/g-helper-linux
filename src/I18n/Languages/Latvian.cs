@@ -397,8 +397,6 @@ public static class Latvian
         ["fnlock_osd_on"] = "FN-Lock: IESL. (multivides taustiņi)",
         ["fnlock_osd_off"] = "FN-Lock: IZSL. (F taustiņi)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Ekrāna tastatūra",
-        ["osk_dock_tip"] = "Piespraust ekrāna malai",
         ["fnlock_reset_defaults"] = "Atiestatīt uz noklusējumiem",
         ["fnlock_devices_header"] = "Tveramās ierīces",
         ["fnlock_devices_intro"] = "Izvēlieties, kuras ievadierīces pārkartētājs satver. Integrētā tastatūra parasti parādās kā viens vai divi ieraksti (i8042 + ASUS N-KEY).",

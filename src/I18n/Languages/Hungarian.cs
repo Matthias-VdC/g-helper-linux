@@ -688,8 +688,6 @@ public static class Hungarian
         ["fnlock_osd_on"] = "Fn-Lock: BE (F-billentyűk)",
         ["fnlock_osd_off"] = "Fn-Lock: KI (médiabillentyűk)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Képernyő-billentyűzet",
-        ["osk_dock_tip"] = "Rögzítés a képernyő széléhez",
         ["fnlock_reset_defaults"] = "Alapértékek visszaállítása",
         ["fnlock_devices_header"] = "Rögzítendő eszközök",
         ["fnlock_devices_intro"] = "Válassza ki, mely beviteli eszközöket fogja a leképező. A beépített billentyűzet általában egy vagy két bejegyzésként jelenik meg (i8042 + ASUS N-KEY).",

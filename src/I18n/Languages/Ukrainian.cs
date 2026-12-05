@@ -688,8 +688,6 @@ public static class Ukrainian
         ["fnlock_osd_on"] = "Fn-Lock: УВІМК (F-клавіші)",
         ["fnlock_osd_off"] = "Fn-Lock: ВИМК (мультимедійні клавіші)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Екранна клавіатура",
-        ["osk_dock_tip"] = "Закріпити біля краю екрана",
         ["fnlock_reset_defaults"] = "Скинути до типових",
         ["fnlock_devices_header"] = "Пристрої для захоплення",
         ["fnlock_devices_intro"] = "Оберіть, які пристрої вводу захоплюватиме перепризначувач. Вбудована клавіатура зазвичай з'являється як один або два записи (i8042 + ASUS N-KEY).",

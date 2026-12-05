@@ -691,8 +691,6 @@ public static class Serbian
         ["fnlock_osd_on"] = "Fn-Lock: UKLJ (F-tasteri)",
         ["fnlock_osd_off"] = "Fn-Lock: ISK (medijski tasteri)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Тастатура на екрану",
-        ["osk_dock_tip"] = "Усидри уз ивицу екрана",
         ["fnlock_reset_defaults"] = "Vrati na podrazumevano",
         ["fnlock_devices_header"] = "Uređaji za hvatanje",
         ["fnlock_devices_intro"] = "Izaberite koje ulazne uređaje premapator hvata. Integrisana tastatura se obično prikazuje kao jedan ili dva unosa (i8042 + ASUS N-KEY).",

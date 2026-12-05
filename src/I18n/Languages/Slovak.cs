@@ -397,8 +397,6 @@ public static class Slovak
         ["fnlock_osd_on"] = "FN-Lock: ZAP. (multimediálne klávesy)",
         ["fnlock_osd_off"] = "FN-Lock: VYP. (klávesy F)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Klávesnica na obrazovke",
-        ["osk_dock_tip"] = "Ukotviť k okraju obrazovky",
         ["fnlock_reset_defaults"] = "Obnoviť predvolené",
         ["fnlock_devices_header"] = "Zariadenia na zachytenie",
         ["fnlock_devices_intro"] = "Vyberte, ktoré vstupné zariadenia premapovač zachytí. Integrovaná klávesnica sa zvyčajne zobrazí ako jedna alebo dve položky (i8042 + ASUS N-KEY).",

@@ -691,8 +691,6 @@ public static class Korean
         ["fnlock_osd_on"] = "Fn-Lock: 켜짐 (F 키)",
         ["fnlock_osd_off"] = "Fn-Lock: 꺼짐 (미디어 키)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "화상 키보드",
-        ["osk_dock_tip"] = "화면 가장자리에 고정",
         ["fnlock_reset_defaults"] = "기본값으로 재설정",
         ["fnlock_devices_header"] = "캡처할 장치",
         ["fnlock_devices_intro"] = "재매퍼가 캡처할 입력 장치를 선택합니다. 내장 키보드는 보통 하나 또는 두 개의 항목(i8042 + ASUS N-KEY)으로 나타납니다.",

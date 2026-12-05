@@ -691,8 +691,6 @@ public static class Thai
         ["fnlock_osd_on"] = "Fn-Lock: เปิด (ปุ่ม F)",
         ["fnlock_osd_off"] = "Fn-Lock: ปิด (ปุ่มสื่อ)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "แป้นพิมพ์บนหน้าจอ",
-        ["osk_dock_tip"] = "ยึดกับขอบจอ",
         ["fnlock_reset_defaults"] = "รีเซ็ตเป็นค่าเริ่มต้น",
         ["fnlock_devices_header"] = "อุปกรณ์ที่จะจับ",
         ["fnlock_devices_intro"] = "เลือกอุปกรณ์อินพุตที่ตัวแมปใหม่จะจับ คีย์บอร์ดในตัวมักปรากฏเป็นหนึ่งหรือสองรายการ (i8042 + ASUS N-KEY)",

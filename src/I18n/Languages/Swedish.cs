@@ -691,8 +691,6 @@ public static class Swedish
         ["fnlock_osd_on"] = "Fn-Lock: PÅ (F-tangenter)",
         ["fnlock_osd_off"] = "Fn-Lock: AV (mediatangenter)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Skärmtangentbord",
-        ["osk_dock_tip"] = "Fäst vid skärmkanten",
         ["fnlock_reset_defaults"] = "Återställ till standard",
         ["fnlock_devices_header"] = "Enheter att fånga",
         ["fnlock_devices_intro"] = "Välj vilka inmatningsenheter ommappnaren fångar. Det inbyggda tangentbordet visas vanligtvis som en eller två poster (i8042 + ASUS N-KEY).",

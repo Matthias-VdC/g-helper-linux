@@ -688,8 +688,6 @@ public static class Italian
         ["fnlock_osd_on"] = "Fn-Lock: ATTIVO (tasti F)",
         ["fnlock_osd_off"] = "Fn-Lock: DISATTIVATO (tasti multimediali)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Tastiera su schermo",
-        ["osk_dock_tip"] = "Aggancia al bordo dello schermo",
         ["fnlock_reset_defaults"] = "Ripristina predefiniti",
         ["fnlock_devices_header"] = "Dispositivi da catturare",
         ["fnlock_devices_intro"] = "Scegli quali dispositivi di input il rimappatore cattura. La tastiera integrata appare tipicamente come una o due voci (i8042 + ASUS N-KEY).",

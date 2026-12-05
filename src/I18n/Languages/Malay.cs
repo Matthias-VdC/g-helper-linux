@@ -397,8 +397,6 @@ public static class Malay
         ["fnlock_osd_on"] = "FN-Lock: HIDUP (kekunci media)",
         ["fnlock_osd_off"] = "FN-Lock: MATI (kekunci F)",
         ["fnlock_tray_label"] = "FN-Lock",
-        ["osk_tray_label"] = "Papan kekunci pada skrin",
-        ["osk_dock_tip"] = "Labuhkan ke tepi skrin",
         ["fnlock_reset_defaults"] = "Tetap semula kepada lalai",
         ["fnlock_devices_header"] = "Peranti untuk ditangkap",
         ["fnlock_devices_intro"] = "Pilih peranti input mana yang ditangkap oleh pemeta semula. Papan kekunci bersepadu biasanya muncul sebagai satu atau dua entri (i8042 + ASUS N-KEY).",
