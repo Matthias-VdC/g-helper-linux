@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# kernel-check.sh - Track Linux kernel ASUS/Lenovo platform drivers and hid-asus for
+# kernel-check.sh - Track Linux kernel ASUS platform drivers and hid-asus for
 # features portable to g-helper-linux. Kernel analog of upstream-check.sh.
 #
 # Usage:
 #   ./scripts/kernel-check.sh             # commits touching watched drivers since last check
 #   ./scripts/kernel-check.sh --details   # + per-commit diffs of watched files
-#   ./scripts/kernel-check.sh --since REF # scan REF..HEAD (rename-aware; spans the v7.1 lenovo/ move)
+#   ./scripts/kernel-check.sh --since REF # scan REF..HEAD
 #   ./scripts/kernel-check.sh --catalog   # full present-day attribute/device-id inventory + port cross-ref
 #   ./scripts/kernel-check.sh --mark      # save current kernel HEAD as "last checked"
 #   ./scripts/kernel-check.sh --reset     # set baseline to current HEAD without review
 #
 # Requires: a torvalds/linux clone at ../linux (relative to repo root).
-# Historical floor for --since: v6.16 (start of the asus-armoury / lenovo-wmi era).
+# Historical floor for --since: v6.16 (start of the asus-armoury era).
 
 set -euo pipefail
 
@@ -39,38 +39,6 @@ ASUS_PATHS=(
     include/linux/platform_data/x86/asus-wmi.h
     drivers/hid/hid-asus.c
 )
-LENOVO_PATHS=(
-    drivers/platform/x86/lenovo/ideapad-laptop.c
-    drivers/platform/x86/lenovo/ideapad-laptop.h
-    drivers/platform/x86/lenovo/wmi-gamezone.c
-    drivers/platform/x86/lenovo/wmi-other.c
-    drivers/platform/x86/lenovo/wmi-events.c
-    drivers/platform/x86/lenovo/wmi-events.h
-    drivers/platform/x86/lenovo/wmi-capdata.c
-    drivers/platform/x86/lenovo/wmi-capdata.h
-    drivers/platform/x86/lenovo/wmi-helpers.c
-    drivers/platform/x86/lenovo/wmi-helpers.h
-    drivers/platform/x86/lenovo/wmi-camera.c
-    drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-    drivers/platform/x86/lenovo/ymc.c
-    drivers/platform/x86/lenovo/think-lmi.c
-    drivers/platform/x86/lenovo/think-lmi.h
-    drivers/platform/x86/lenovo/thinkpad_acpi.c
-)
-# Pre-v7.1 locations (the lenovo/ subdir reorg). Added so --since spans the move.
-LENOVO_OLD_PATHS=(
-    drivers/platform/x86/ideapad-laptop.c
-    drivers/platform/x86/lenovo-wmi-gamezone.c
-    drivers/platform/x86/lenovo-wmi-other.c
-    drivers/platform/x86/lenovo-wmi-events.c
-    drivers/platform/x86/lenovo-wmi-capdata01.c
-    drivers/platform/x86/lenovo-wmi-helpers.c
-    drivers/platform/x86/lenovo-wmi-camera.c
-    drivers/platform/x86/lenovo-wmi-hotkey-utilities.c
-    drivers/platform/x86/lenovo-ymc.c
-    drivers/platform/x86/think-lmi.c
-    drivers/platform/x86/thinkpad_acpi.c
-)
 
 show_details=false; mark_checked=false; reset_mode=false; catalog_mode=false; since_ref=""
 
@@ -90,7 +58,7 @@ done
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
-echo -e "${BOLD}=== Kernel Driver Check (ASUS / Lenovo platform, hid-asus) ===${NC}"
+echo -e "${BOLD}=== Kernel Driver Check (ASUS platform, hid-asus) ===${NC}"
 echo -e "${DIM}Fetching kernel...${NC}"
 git -C "$KERNEL_DIR" fetch origin --quiet 2>/dev/null || echo -e "${YELLOW}(fetch failed - using local refs)${NC}"
 
@@ -127,20 +95,12 @@ diff_added() {
 extract_signals() {
     local input; input="$(cat)"
     : > "$TMP/asus_devid"; : > "$TMP/asus_attr"; : > "$TMP/asus_attr_var"
-    : > "$TMP/len_tun"; : > "$TMP/len_feat"; : > "$TMP/len_gz"; : > "$TMP/idea_attr"; : > "$TMP/pp"
     grep -oE 'ASUS_WMI_DEVID_[A-Z0-9_]+'                       <<<"$input" | sort -u > "$TMP/asus_devid" || true
     # asus-armoury: ASUS_ATTR_GROUP_*(var, "sysfs_name", ...) -> the quoted sysfs name
     grep -oE 'ASUS_ATTR_GROUP_[A-Z_]+\([a-z0-9_]+,[[:space:]]*"[a-z0-9_]+"' <<<"$input" \
         | grep -oE '"[a-z0-9_]+"' | tr -d '"' | sort -u > "$TMP/asus_attr" || true
     # ROG tunables name the attr via a macro -> capture the first (var) arg, drop macro-internal _names
     grep -oE 'ASUS_ATTR_GROUP_[A-Z_]+\([a-z0-9_]+' <<<"$input" | sed -E 's/.*\(//' | grep -vE '^_' | sort -u > "$TMP/asus_attr_var" || true
-    # tunable name = the variable in `static struct tunable_attr_01 <name> = {`
-    grep -oE 'struct tunable_attr_01[[:space:]]+[a-z0-9_]+[[:space:]]*=' <<<"$input" \
-        | sed -E 's/.*tunable_attr_01[[:space:]]+//; s/[[:space:]]*=.*//' | sort -u > "$TMP/len_tun" || true
-    grep -oE 'LWMI_FEATURE_ID_[A-Z0-9_]+'                      <<<"$input" | sort -u > "$TMP/len_feat" || true
-    grep -oE 'LWMI_GZ_METHOD_ID_[A-Z0-9_]+'                    <<<"$input" | sort -u > "$TMP/len_gz" || true
-    grep -oE 'DEVICE_ATTR(_RW|_RO|_WO)?\([a-z0-9_]+'           <<<"$input" | sed -E 's/.*\(//' | grep -vE '^_' | sort -u > "$TMP/idea_attr" || true
-    grep -oE 'PLATFORM_PROFILE_[A-Z_]+'                        <<<"$input" | grep -vE 'PLATFORM_PROFILE_MAX$' | sort -u > "$TMP/pp" || true
 }
 
 # True if a sysfs attribute name appears anywhere in the port's src/.
@@ -201,20 +161,13 @@ report_signals() {
     print_set "$TMP/asus_attr"     "asus-armoury firmware-attributes (sysfs names)" xref
     print_set "$TMP/asus_attr_var" "asus-armoury attribute groups (vars: ppt_*/nv_* etc.)" xref
     print_set "$TMP/asus_devid"    "ASUS_WMI device IDs" xref-devid
-    echo ""
-    echo -e "${GREEN}${BOLD}Lenovo knobs${NC}"
-    print_set "$TMP/len_tun"   "wmi-other firmware-attribute tunables" xref
-    print_set "$TMP/len_feat"  "wmi-other feature IDs (CPU/GPU/PSU/FAN)"
-    print_set "$TMP/len_gz"    "wmi-gamezone method IDs"
-    print_set "$TMP/idea_attr" "sysfs attributes (DEVICE_ATTR: ideapad/thinkpad/armoury)" xref
-    print_set "$TMP/pp"        "platform_profile choices"
 }
 
 # ---- Catalog mode: full present-day inventory ----
 if $catalog_mode; then
     echo -e "\n${BOLD}=== Present-day catalog @ ${tip_ver:-$tip_short} ===${NC}"
     echo -e "${DIM}([in port] = name already referenced in src/, candidate = not yet)${NC}\n"
-    extract_signals < <(cat_paths "$TIP" "${ASUS_PATHS[@]}" "${LENOVO_PATHS[@]}")
+    extract_signals < <(cat_paths "$TIP" "${ASUS_PATHS[@]}")
     report_signals
     exit 0
 fi
@@ -223,17 +176,17 @@ fi
 if [[ -n "$since_ref" ]]; then
     BASE="$(git -C "$KERNEL_DIR" rev-parse "$since_ref" 2>/dev/null)" || { echo -e "${RED}Unknown ref: $since_ref${NC}"; exit 1; }
     base_label="$since_ref"
-    PATHS=("${ASUS_PATHS[@]}" "${LENOVO_PATHS[@]}" "${LENOVO_OLD_PATHS[@]}")
+    PATHS=("${ASUS_PATHS[@]}")
 elif [[ -f "$STATE_FILE" ]]; then
     BASE="$(tr -d '[:space:]' < "$STATE_FILE")"
     base_label="$(git -C "$KERNEL_DIR" rev-parse --short "$BASE" 2>/dev/null || echo "$BASE")"
-    PATHS=("${ASUS_PATHS[@]}" "${LENOVO_PATHS[@]}")
+    PATHS=("${ASUS_PATHS[@]}")
     if ! git -C "$KERNEL_DIR" merge-base --is-ancestor "$BASE" "$TIP" 2>/dev/null; then
         echo -e "${RED}WARNING: last-checked is not an ancestor of HEAD. Use --reset.${NC}"; exit 1
     fi
 else
     echo -e "${YELLOW}No baseline recorded.${NC} Showing full catalog; run --reset to set a baseline, or --since v6.16 to scan history.\n"
-    extract_signals < <(cat_paths "$TIP" "${ASUS_PATHS[@]}" "${LENOVO_PATHS[@]}")
+    extract_signals < <(cat_paths "$TIP" "${ASUS_PATHS[@]}")
     report_signals
     exit 0
 fi
@@ -255,8 +208,6 @@ list_commits() {
     echo ""
 }
 list_commits "ASUS"   "${ASUS_PATHS[@]}"
-LEN_LIST=("${LENOVO_PATHS[@]}"); [[ -n "$since_ref" ]] && LEN_LIST+=("${LENOVO_OLD_PATHS[@]}")
-list_commits "Lenovo" "${LEN_LIST[@]}"
 
 # ---- New capabilities surfaced in the range ----
 echo -e "${BOLD}=== New capabilities surfaced (${base_label}..${tip_short}) ===${NC}"
