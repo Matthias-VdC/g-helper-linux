@@ -280,8 +280,24 @@ public sealed class RyzenSmu
     }
 
     /// <summary>
-    /// Set Curve Optimizer offset for a single core. Kept for future per-core UI
-    /// (no Windows public analogue; internal helper).
+    /// Per-core Curve Optimizer by flat core index. Mirrors Windows RyzenSmu.SetCoPer:
+    /// RSMU parts (desktop / Dragon Range) select CCD + core, MP1 APUs take the core index.
+    /// </summary>
+    public bool SetCoPer(int core, int offset)
+    {
+        if (!IsAvailable || _commands == null)
+            return false;
+        if (!_commands.Mp1)
+            return SetPerCoreCO(core / 8, core % 8, offset);
+
+        offset = Math.Clamp(offset, MinCPUUV, MaxCPUUV);
+        uint arg = ((uint)core << 20) | ((uint)offset & 0xFFFF);
+        Helpers.Logger.WriteLine($"RyzenSmu: SetCoPer core={core} offset={offset} arg=0x{arg:X8}");
+        return SendRsmuCommand(_commands.SetPerCoreCO, arg);
+    }
+
+    /// <summary>
+    /// Set Curve Optimizer offset for a single core on RSMU parts (used by SetCoPer).
     /// </summary>
     /// <param name="ccd">CCD index (0-based)</param>
     /// <param name="core">Core index within CCD (0-7)</param>

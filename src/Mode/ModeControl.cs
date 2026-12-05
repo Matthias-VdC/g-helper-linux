@@ -817,7 +817,13 @@ public class ModeControl
     public void SetRyzen()
     {
         int cpuUV = Helpers.AppConfig.GetMode("cpu_uv", 0);
-        SetUV(cpuUV);
+        // Windows: a per-mode "cpu_uv_cores" string ("20-15-20-...", one positive
+        // undervolt per core) takes priority over the all-core cpu_uv value.
+        string? cpuUVCores = Helpers.AppConfig.GetModeString("cpu_uv_cores");
+        if (cpuUVCores is not null && App.Smu?.IsAvailable == true)
+            SetUVCores(cpuUVCores);
+        else
+            SetUV(cpuUV);
         if (App.Smu?.IsIGpuSupported == true)
         {
             int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
@@ -841,6 +847,23 @@ public class ModeControl
             SetUV(0);
         if (App.Smu?.IsIGpuSupported == true && (force || _igpuUV != 0) && App.Smu.SetIGpuCoAll(0))
             _igpuUV = 0;
+    }
+
+    private static void SetUVCores(string cores)
+    {
+        int core = 0;
+        foreach (var token in cores.Split('-', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (int.TryParse(token, out int uv)
+                && -uv >= Platform.Linux.RyzenSmu.MinCPUUV && -uv <= Platform.Linux.RyzenSmu.MaxCPUUV)
+            {
+                bool ok = App.Smu!.SetCoPer(core, -uv);
+                Helpers.Logger.WriteLine($"Ryzen UV core {core}: {-uv} {(ok ? "OK" : "FAILED")}");
+                if (ok && uv != 0)
+                    _cpuUV = -uv;
+            }
+            core++;
+        }
     }
 
     private static void SetUV(int cpuUV)
