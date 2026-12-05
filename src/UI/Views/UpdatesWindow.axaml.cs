@@ -1643,7 +1643,7 @@ public partial class UpdatesWindow : Window
         {
             try
             {
-                Process.Start(new ProcessStartInfo(CoinButton.DonateUrl) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(MainWindow.DonateUrl) { UseShellExecute = true });
             }
             catch (Exception ex)
             {

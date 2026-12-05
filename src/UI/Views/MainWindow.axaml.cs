@@ -30,9 +30,6 @@ public partial class MainWindow : Window
     private int _currentGpuMode = -1;  // 0=Eco, 1=Standard, 2=Optimized (auto), 3=Ultimate (MUX=0)
 
     // Easter egg: click version label 7 times → arcade game
-    private int _versionClickCount;
-    private DateTime _versionClickStart;
-    private ArcadeWindow? _arcadeWindow;
 
     // Accent colors matching G-Helper's RForm.cs
     private static readonly IBrush AccentBrush = new SolidColorBrush(Color.Parse("#4CC2FF"));
@@ -43,7 +40,6 @@ public partial class MainWindow : Window
         InitializeComponent();
         panelAudio.IsVisible = !Helpers.AppConfig.Is("disable_audio");
         Labels.LanguageChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyLabels());
-        InitDonate();
 
         // Refresh timer for live sensor data
         _refreshTimer = new DispatcherTimer
@@ -149,10 +145,6 @@ public partial class MainWindow : Window
         buttonOsk.IsVisible =
             (Helpers.AppConfig.IsHandheldDevice() || Platform.Linux.ImmutableOs.IsSteamOs)
             && !Platform.Linux.SteamShortcuts.IsSteamDeckGameMode;
-
-        // Arcade launcher: handhelds + SteamOS (gamepad-playable).
-        buttonArcade.IsVisible =
-            Helpers.AppConfig.IsHandheldDevice() || Platform.Linux.ImmutableOs.IsSteamOs;
 
         // Dev-only launchers for UI checks on machines without the
         // matching hardware: every app window, and force-show toggles
@@ -2035,9 +2027,6 @@ public partial class MainWindow : Window
         // Version + model in footer
         labelVersion.Text = Labels.Format("version_prefix", Helpers.AppConfig.AppVersion, model);
 
-        // Play glyph + localized game title.
-        labelArcade.Text = "\u25B6  " + Labels.Get("arcade_game_title");
-
         // Check autostart status from config (suppress to avoid re-writing .desktop file)
         _suppressEvents = true;
         checkStartup.IsChecked = Helpers.AppConfig.IsNotFalse("autostart");
@@ -2687,43 +2676,17 @@ public partial class MainWindow : Window
     }
 
 
-    private void InitDonate()
+    internal const string DonateUrl = "https://buymeacoffee.com/utajum";
+
+    private void ButtonDonate_Click(object? sender, RoutedEventArgs e)
     {
-        _ = new CoinButton(buttonDonate, labelCoinCount, borderCoinMute, labelCoinMute);
-
-        // Easter egg: 7 clicks on version label within 3 seconds
-        labelVersion.PointerPressed += (_, _) =>
+        try
         {
-            var now = DateTime.UtcNow;
-            if ((now - _versionClickStart).TotalSeconds > 3)
-            {
-                _versionClickCount = 0;
-                _versionClickStart = now;
-            }
-            _versionClickCount++;
-            if (_versionClickCount == 5)
-                Helpers.Logger.WriteLine("Easter egg: 🎮 getting close...");
-            if (_versionClickCount >= 7)
-            {
-                _versionClickCount = 0;
-                OpenArcade();
-            }
-        };
-    }
-
-    private void ButtonArcade_Click(object? sender, RoutedEventArgs e) => OpenArcade();
-
-    private void OpenArcade()
-    {
-        if (_arcadeWindow == null || !_arcadeWindow.IsVisible)
-        {
-            _arcadeWindow = new ArcadeWindow();
-            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_arcadeWindow);
-            _arcadeWindow.Show();
+            Process.Start(new ProcessStartInfo(DonateUrl) { UseShellExecute = true });
         }
-        else
+        catch (Exception ex)
         {
-            _arcadeWindow.Activate();
+            Helpers.Logger.WriteLine("Open donate page failed", ex);
         }
     }
 

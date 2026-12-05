@@ -543,55 +543,13 @@
                     <TextBlock x:Name="labelVersion" Classes="label-dim" Cursor="Hand"
                                Text="G-Helper Linux v1.0.0" FontSize="12" Margin="0,0,0,6" />
 
-                    <!-- Arcade (handhelds / SteamOS) -->
-                    <Button x:Name="buttonArcade" Classes="ghelper"
-                            IsVisible="False"
-                            HorizontalAlignment="Stretch" Height="44"
-                            Margin="0,0,0,6"
-                            Click="ButtonArcade_Click">
-                        <TextBlock x:Name="labelArcade" Text="ROG FIGHTER"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   FontSize="15" FontWeight="SemiBold" />
-                    </Button>
-
                     <!-- Donate + Updates + Quit -->
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                        <Button Grid.Column="0" x:Name="buttonDonate" Classes="ghelper-coin"
-                                Margin="0,0,6,0" Height="36" MinWidth="140">
-                            <Grid>
-                                <StackPanel Orientation="Horizontal" Spacing="6"
-                                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                                            Margin="0,0,24,0">
-                                    <Border CornerRadius="12" Width="24" Height="24"
-                                            Background="#B8860B" BorderBrush="#8B6914"
-                                            BorderThickness="2" VerticalAlignment="Center">
-                                        <!-- No FontFamily="monospace" / Weight=Black here: fontconfig's
-                                             monospace alias can resolve to a family without a Black face
-                                             (e.g. Source Code Pro Regular only) and Avalonia then throws
-                                             "Could not create glyphTypeface" fatally at startup (#133).
-                                             The embedded default font always resolves. -->
-                                        <TextBlock Text="$" FontWeight="Bold" FontSize="15"
-                                                   Foreground="#FFD700"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                   Margin="1,0,0,2" />
-                                    </Border>
-                                    <TextBlock x:Name="labelDonateText" Text="{i18n:Label donate}" FontSize="12" FontWeight="Bold"
-                                               Foreground="#4A3800" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="labelCoinCount" Text="" FontSize="12"
-                                               VerticalAlignment="Center" FontWeight="Bold"
-                                               Foreground="#8B6914" />
-                                </StackPanel>
-                                <!-- Mute toggle: ♪ when unmuted, M when muted -->
-                                <Border x:Name="borderCoinMute" CornerRadius="3"
-                                        Background="#B8860B" Padding="4,1"
-                                        HorizontalAlignment="Right" VerticalAlignment="Center"
-                                        Margin="0,0,3,0" Cursor="Hand">
-                                    <TextBlock x:Name="labelCoinMute" Text="&#x266A;"
-                                               FontSize="12" FontWeight="Bold"
-                                               Foreground="#FFD700"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Border>
-                            </Grid>
+                        <Button Grid.Column="0" x:Name="buttonDonate" Classes="ghelper"
+                                Margin="0,0,6,0" Height="32"
+                                Click="ButtonDonate_Click">
+                            <TextBlock Text="{i18n:Label donate}" FontSize="11"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Button>
                         <Button Grid.Column="2" x:Name="buttonUpdates" Classes="ghelper"
                                 Margin="0,0,4,0" Height="32"

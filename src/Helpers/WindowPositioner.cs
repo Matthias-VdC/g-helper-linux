@@ -94,7 +94,7 @@ public static class WindowPositioner
     /// Center window on the same screen as the MainWindow currently lives on,
     /// falling back to the primary monitor if the MainWindow instance is not
     /// available (null or disposed). Used for secondary windows (Updates, Extra,
-    /// Arcade, Monitor, BatteryInfo, SystemInfo) so they follow the user's
+    /// Monitor, BatteryInfo, SystemInfo) so they follow the user's
     /// active display in multi-monitor setups instead of whichever screen the
     /// compositor picks when WindowStartupLocation=CenterScreen is left to
     /// defaults.
