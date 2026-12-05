@@ -8,8 +8,6 @@ public static class Arabic
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "مُفعَّل",
-        ["disabled"] = "مُعطَّل",
         ["muted"] = "صامت",
         ["unmuted"] = "غير صامت",
         ["unknown"] = "غير معروف",
@@ -185,12 +183,10 @@ public static class Arabic
         ["kbd_medium"] = "متوسط  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "مرتفع  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "المستوى {0}",
-        ["keyboard"] = "لوحة المفاتيح",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "الأداء",
         ["aura"] = "Aura",
-        ["microphone"] = "الميكروفون",
         ["speaker"] = "مكبر الصوت",
         ["panel_overdrive"] = "تسريع اللوحة",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Arabic
         ["ally_mode_label_format"] = "الوضع: {0}",
         ["ally_backlight_label_format"] = "الإضاءة الخلفية {0}٪",
         ["ally_turbo_off"] = "إيقاف",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "تلقائي",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

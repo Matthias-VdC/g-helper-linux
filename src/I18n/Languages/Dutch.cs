@@ -5,8 +5,6 @@ public static class Dutch
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Ingeschakeld",
-        ["disabled"] = "Uitgeschakeld",
         ["muted"] = "Gedempt",
         ["unmuted"] = "Geluid aan",
         ["unknown"] = "Onbekend",
@@ -182,12 +180,10 @@ public static class Dutch
         ["kbd_medium"] = "Gemiddeld  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Hoog  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Niveau {0}",
-        ["keyboard"] = "Toetsenbord",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Prestatie",
         ["aura"] = "Aura",
-        ["microphone"] = "Microfoon",
         ["speaker"] = "Luidspreker",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Dutch
         ["ally_mode_label_format"] = "Modus: {0}",
         ["ally_backlight_label_format"] = "Verlichting {0}%",
         ["ally_turbo_off"] = "Uit",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

@@ -5,8 +5,6 @@ public static class Romanian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Activat",
-        ["disabled"] = "Dezactivat",
         ["muted"] = "Dezactivat sunet",
         ["unmuted"] = "Activat sunet",
         ["unknown"] = "Necunoscut",
@@ -182,12 +180,10 @@ public static class Romanian
         ["kbd_medium"] = "Mediu  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Ridicat  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Nivel {0}",
-        ["keyboard"] = "Tastatură",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Performanță",
         ["aura"] = "Aura",
-        ["microphone"] = "Microfon",
         ["speaker"] = "Difuzor",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Romanian
         ["ally_mode_label_format"] = "Mod: {0}",
         ["ally_backlight_label_format"] = "Iluminare {0}%",
         ["ally_turbo_off"] = "Oprit",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

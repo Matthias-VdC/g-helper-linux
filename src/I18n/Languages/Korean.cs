@@ -8,8 +8,6 @@ public static class Korean
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "활성화됨",
-        ["disabled"] = "비활성화됨",
         ["muted"] = "음소거됨",
         ["unmuted"] = "음소거 해제됨",
         ["unknown"] = "알 수 없음",
@@ -185,12 +183,10 @@ public static class Korean
         ["kbd_medium"] = "중간  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "높음  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "레벨 {0}",
-        ["keyboard"] = "키보드",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "성능",
         ["aura"] = "Aura",
-        ["microphone"] = "마이크",
         ["speaker"] = "스피커",
         ["panel_overdrive"] = "패널 오버드라이브",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Korean
         ["ally_mode_label_format"] = "모드: {0}",
         ["ally_backlight_label_format"] = "백라이트 {0}%",
         ["ally_turbo_off"] = "끔",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "자동",
         ["controller_mode_gamepad"] = "게임패드",
         ["controller_mode_wasd"] = "WASD",

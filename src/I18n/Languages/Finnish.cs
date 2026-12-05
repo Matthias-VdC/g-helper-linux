@@ -8,8 +8,6 @@ public static class Finnish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Käytössä",
-        ["disabled"] = "Pois käytöstä",
         ["muted"] = "Mykistetty",
         ["unmuted"] = "Ääni päällä",
         ["unknown"] = "Tuntematon",
@@ -185,12 +183,10 @@ public static class Finnish
         ["kbd_medium"] = "Keskitaso  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Korkea  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Taso {0}",
-        ["keyboard"] = "Näppäimistö",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Suorituskyky",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofoni",
         ["speaker"] = "Kaiutin",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Finnish
         ["ally_mode_label_format"] = "Tila: {0}",
         ["ally_backlight_label_format"] = "Taustavalo {0}%",
         ["ally_turbo_off"] = "Pois",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Peliohjain",
         ["controller_mode_wasd"] = "WASD",

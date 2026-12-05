@@ -5,8 +5,6 @@ public static class Ukrainian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Увімкнено",
-        ["disabled"] = "Вимкнено",
         ["muted"] = "Вимкнено звук",
         ["unmuted"] = "Увімкнено звук",
         ["unknown"] = "Невідомо",
@@ -182,12 +180,10 @@ public static class Ukrainian
         ["kbd_medium"] = "Середнє  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Високе  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Рівень {0}",
-        ["keyboard"] = "Клавіатура",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Продуктивність",
         ["aura"] = "Aura",
-        ["microphone"] = "Мікрофон",
         ["speaker"] = "Динамік",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Ukrainian
         ["ally_mode_label_format"] = "Режим: {0}",
         ["ally_backlight_label_format"] = "Підсвічування {0}%",
         ["ally_turbo_off"] = "Вимк",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Авто",
         ["controller_mode_gamepad"] = "Геймпад",
         ["controller_mode_wasd"] = "WASD",

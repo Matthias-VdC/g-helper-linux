@@ -8,8 +8,6 @@ public static class ChineseTraditional
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "已啟用",
-        ["disabled"] = "已停用",
         ["muted"] = "已靜音",
         ["unmuted"] = "已取消靜音",
         ["unknown"] = "未知",
@@ -185,12 +183,10 @@ public static class ChineseTraditional
         ["kbd_medium"] = "中  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "高  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "等級 {0}",
-        ["keyboard"] = "鍵盤",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "效能",
         ["aura"] = "Aura",
-        ["microphone"] = "麥克風",
         ["speaker"] = "喇叭",
         ["panel_overdrive"] = "面板超頻",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class ChineseTraditional
         ["ally_mode_label_format"] = "模式: {0}",
         ["ally_backlight_label_format"] = "背光 {0}%",
         ["ally_turbo_off"] = "關",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "自動",
         ["controller_mode_gamepad"] = "遊戲手把",
         ["controller_mode_wasd"] = "WASD",

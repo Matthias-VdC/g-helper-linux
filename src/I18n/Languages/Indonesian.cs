@@ -8,8 +8,6 @@ public static class Indonesian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Diaktifkan",
-        ["disabled"] = "Dinonaktifkan",
         ["muted"] = "Dibisukan",
         ["unmuted"] = "Suara aktif",
         ["unknown"] = "Tidak diketahui",
@@ -185,12 +183,10 @@ public static class Indonesian
         ["kbd_medium"] = "Sedang  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Tinggi  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Level {0}",
-        ["keyboard"] = "Keyboard",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Performa",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Speaker",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Indonesian
         ["ally_mode_label_format"] = "Mode: {0}",
         ["ally_backlight_label_format"] = "Lampu latar {0}%",
         ["ally_turbo_off"] = "Mati",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Otomatis",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

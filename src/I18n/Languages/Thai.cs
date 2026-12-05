@@ -8,8 +8,6 @@ public static class Thai
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "เปิดใช้งาน",
-        ["disabled"] = "ปิดใช้งาน",
         ["muted"] = "ปิดเสียง",
         ["unmuted"] = "เปิดเสียง",
         ["unknown"] = "ไม่ทราบ",
@@ -185,12 +183,10 @@ public static class Thai
         ["kbd_medium"] = "ปานกลาง  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "สูง  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "ระดับ {0}",
-        ["keyboard"] = "แป้นพิมพ์",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "ประสิทธิภาพ",
         ["aura"] = "Aura",
-        ["microphone"] = "ไมโครโฟน",
         ["speaker"] = "ลำโพง",
         ["panel_overdrive"] = "โอเวอร์ไดรว์จอ",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Thai
         ["ally_mode_label_format"] = "โหมด: {0}",
         ["ally_backlight_label_format"] = "ไฟพื้นหลัง {0}%",
         ["ally_turbo_off"] = "ปิด",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "อัตโนมัติ",
         ["controller_mode_gamepad"] = "เกมแพด",
         ["controller_mode_wasd"] = "WASD",

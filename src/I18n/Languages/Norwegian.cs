@@ -8,8 +8,6 @@ public static class Norwegian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Aktivert",
-        ["disabled"] = "Deaktivert",
         ["muted"] = "Dempet",
         ["unmuted"] = "Lyd på",
         ["unknown"] = "Ukjent",
@@ -185,12 +183,10 @@ public static class Norwegian
         ["kbd_medium"] = "Middels  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Høy  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Nivå {0}",
-        ["keyboard"] = "Tastatur",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Ytelse",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Høyttaler",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Norwegian
         ["ally_mode_label_format"] = "Modus: {0}",
         ["ally_backlight_label_format"] = "Bakgrunnsbelysning {0}%",
         ["ally_turbo_off"] = "Av",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

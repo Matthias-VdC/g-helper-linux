@@ -8,8 +8,6 @@ public static class Japanese
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "有効",
-        ["disabled"] = "無効",
         ["muted"] = "ミュート",
         ["unmuted"] = "ミュート解除",
         ["unknown"] = "不明",
@@ -185,12 +183,10 @@ public static class Japanese
         ["kbd_medium"] = "中  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "高  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "レベル {0}",
-        ["keyboard"] = "キーボード",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "パフォーマンス",
         ["aura"] = "Aura",
-        ["microphone"] = "マイク",
         ["speaker"] = "スピーカー",
         ["panel_overdrive"] = "パネルオーバードライブ",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Japanese
         ["ally_mode_label_format"] = "モード: {0}",
         ["ally_backlight_label_format"] = "バックライト {0}%",
         ["ally_turbo_off"] = "オフ",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "自動",
         ["controller_mode_gamepad"] = "ゲームパッド",
         ["controller_mode_wasd"] = "WASD",

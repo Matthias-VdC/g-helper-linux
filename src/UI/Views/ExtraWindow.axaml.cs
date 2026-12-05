@@ -1437,9 +1437,6 @@ public partial class ExtraWindow : Window
             _suppressEvents = false;
             return;
         }
-        App.System?.ShowNotification(Labels.Get("camera"),
-            enabled ? Labels.Get("enabled") : Labels.Get("disabled"),
-            enabled ? "camera-on" : "camera-off");
     }
 
     private void CheckTouchpad_Changed(object? sender, RoutedEventArgs e)
@@ -1448,9 +1445,6 @@ public partial class ExtraWindow : Window
             return;
         bool enabled = checkTouchpad.IsChecked ?? true;
         LinuxSystemIntegration.SetTouchpadEnabled(enabled);
-        App.System?.ShowNotification(Labels.Get("touchpad"),
-            enabled ? Labels.Get("enabled") : Labels.Get("disabled"),
-            enabled ? "input-touchpad-on" : "input-touchpad-off");
     }
 
     private void CheckTouchscreen_Changed(object? sender, RoutedEventArgs e)
@@ -1459,9 +1453,6 @@ public partial class ExtraWindow : Window
             return;
         bool enabled = checkTouchscreen.IsChecked ?? true;
         LinuxSystemIntegration.SetTouchscreenEnabled(enabled);
-        App.System?.ShowNotification(Labels.Get("touchscreen"),
-            enabled ? Labels.Get("enabled") : Labels.Get("disabled"),
-            "preferences-desktop-touchscreen");
     }
 
 

@@ -8,8 +8,6 @@ public static class Danish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Aktiveret",
-        ["disabled"] = "Deaktiveret",
         ["muted"] = "Lydløs",
         ["unmuted"] = "Lyd til",
         ["unknown"] = "Ukendt",
@@ -185,12 +183,10 @@ public static class Danish
         ["kbd_medium"] = "Medium  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Høj  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Niveau {0}",
-        ["keyboard"] = "Tastatur",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Ydelse",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Højttaler",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Danish
         ["ally_mode_label_format"] = "Tilstand: {0}",
         ["ally_backlight_label_format"] = "Baggrundslys {0}%",
         ["ally_turbo_off"] = "Fra",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

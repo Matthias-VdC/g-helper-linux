@@ -5,8 +5,6 @@ public static class Czech
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Povoleno",
-        ["disabled"] = "Zakázáno",
         ["muted"] = "Ztlumeno",
         ["unmuted"] = "Odtlumeno",
         ["unknown"] = "Neznámý",
@@ -182,12 +180,10 @@ public static class Czech
         ["kbd_medium"] = "Střední  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Vysoké  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Úroveň {0}",
-        ["keyboard"] = "Klávesnice",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Výkon",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Reproduktor",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Czech
         ["ally_mode_label_format"] = "Režim: {0}",
         ["ally_backlight_label_format"] = "Podsvícení {0}%",
         ["ally_turbo_off"] = "Vypnuto",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

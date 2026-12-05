@@ -5,8 +5,6 @@ public static class Hungarian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Engedélyezve",
-        ["disabled"] = "Letiltva",
         ["muted"] = "Némítva",
         ["unmuted"] = "Némítás feloldva",
         ["unknown"] = "Ismeretlen",
@@ -182,12 +180,10 @@ public static class Hungarian
         ["kbd_medium"] = "Közepes  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Magas  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Szint {0}",
-        ["keyboard"] = "Billentyűzet",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Teljesítmény",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Hangszóró",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Hungarian
         ["ally_mode_label_format"] = "Mód: {0}",
         ["ally_backlight_label_format"] = "Háttérvilágítás {0}%",
         ["ally_turbo_off"] = "Ki",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

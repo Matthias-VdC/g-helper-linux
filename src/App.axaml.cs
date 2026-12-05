@@ -773,7 +773,8 @@ public class App : Application
             {
                 foreach (var window in desktop.Windows)
                 {
-                    window.Topmost = topmost;
+                    if (window is not UI.Views.ToastWindow)
+                        window.Topmost = topmost;
                 }
             }
         });
@@ -960,7 +961,7 @@ public class App : Application
             return;
 
         // Snapshot: Close() modifies the Windows collection during iteration.
-        foreach (var w in desktop.Windows.Where(w => w.IsVisible && w != MainWindowInstance).ToList())
+        foreach (var w in desktop.Windows.Where(w => w.IsVisible && w != MainWindowInstance && w is not UI.Views.ToastWindow).ToList())
         {
             try
             { w.Close(); }

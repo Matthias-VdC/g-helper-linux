@@ -8,8 +8,6 @@ public static class Latvian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Iespējots",
-        ["disabled"] = "Atspējots",
         ["muted"] = "Apklusināts",
         ["unmuted"] = "Skaņa ieslēgta",
         ["unknown"] = "Nezināms",
@@ -185,12 +183,10 @@ public static class Latvian
         ["kbd_medium"] = "Vidēja  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Augsta  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Līmenis {0}",
-        ["keyboard"] = "Tastatūra",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Veiktspēja",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofons",
         ["speaker"] = "Skaļrunis",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Latvian
         ["ally_mode_label_format"] = "Režīms: {0}",
         ["ally_backlight_label_format"] = "Pretgaisma {0} %",
         ["ally_turbo_off"] = "Izsl.",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Automātisks",

@@ -5,8 +5,6 @@ public static class Vietnamese
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Đã bật",
-        ["disabled"] = "Đã tắt",
         ["muted"] = "Đã tắt tiếng",
         ["unmuted"] = "Đã bật tiếng",
         ["unknown"] = "Không xác định",
@@ -182,12 +180,10 @@ public static class Vietnamese
         ["kbd_medium"] = "Trung bình  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Cao  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Mức {0}",
-        ["keyboard"] = "Bàn phím",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Hiệu năng",
         ["aura"] = "Aura",
-        ["microphone"] = "Micro",
         ["speaker"] = "Loa",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Vietnamese
         ["ally_mode_label_format"] = "Chế độ: {0}",
         ["ally_backlight_label_format"] = "Đèn nền {0}%",
         ["ally_turbo_off"] = "Tắt",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Tự động",
         ["controller_mode_gamepad"] = "Tay cầm",
         ["controller_mode_wasd"] = "WASD",

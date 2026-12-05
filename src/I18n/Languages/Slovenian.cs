@@ -8,8 +8,6 @@ public static class Slovenian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Omogočeno",
-        ["disabled"] = "Onemogočeno",
         ["muted"] = "Utišano",
         ["unmuted"] = "Zvok vklopljen",
         ["unknown"] = "Neznano",
@@ -185,12 +183,10 @@ public static class Slovenian
         ["kbd_medium"] = "Srednja  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Visoka  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Raven {0}",
-        ["keyboard"] = "Tipkovnica",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Zmogljivost",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Zvočnik",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Slovenian
         ["ally_mode_label_format"] = "Način: {0}",
         ["ally_backlight_label_format"] = "Osvetlitev {0} %",
         ["ally_turbo_off"] = "Izklop",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Samodejno",

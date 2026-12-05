@@ -8,8 +8,6 @@ public static class Lithuanian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Įjungta",
-        ["disabled"] = "Išjungta",
         ["muted"] = "Nutildyta",
         ["unmuted"] = "Garsas įjungtas",
         ["unknown"] = "Nežinoma",
@@ -185,12 +183,10 @@ public static class Lithuanian
         ["kbd_medium"] = "Vidutinis  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Aukštas  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Lygis {0}",
-        ["keyboard"] = "Klaviatūra",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Našumas",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofonas",
         ["speaker"] = "Garsiakalbis",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Lithuanian
         ["ally_mode_label_format"] = "Režimas: {0}",
         ["ally_backlight_label_format"] = "Foninis apšvietimas {0} %",
         ["ally_turbo_off"] = "Išj.",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Automatinis",

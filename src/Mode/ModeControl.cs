@@ -290,7 +290,7 @@ public class ModeControl
 
         if (notify)
         {
-            App.System?.ShowNotification(Labels.Get("performance"), Modes.GetName(mode), "preferences-system-performance");
+            UI.Views.ToastWindow.Run(Modes.GetName(mode));
         }
     }
 

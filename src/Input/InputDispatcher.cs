@@ -201,7 +201,7 @@ public static class InputDispatcher
 
             case "aura":
                 string modeName = USB.Aura.CycleAuraMode();
-                App.System?.ShowNotification(Labels.Get("aura"), modeName, "preferences-desktop-color");
+                UI.Views.ToastWindow.Run(modeName);
                 // Refresh main window keyboard section if visible
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                     App.MainWindowInstance?.RefreshKeyboard());
@@ -218,17 +218,13 @@ public static class InputDispatcher
             case "micmute":
                 App.Audio?.ToggleMicMute();
                 bool micMuted = App.Audio?.IsMicMuted() ?? false;
-                App.System?.ShowNotification(Labels.Get("microphone"),
-                    micMuted ? Labels.Get("muted") : Labels.Get("unmuted"),
-                    micMuted ? "microphone-sensitivity-muted" : "microphone-sensitivity-high");
+                UI.Views.ToastWindow.Run(micMuted ? Labels.Get("muted") : Labels.Get("unmuted"));
                 break;
 
             case "mute":
                 App.Audio?.ToggleSpeakerMute();
                 bool spkMuted = App.Audio?.IsSpeakerMuted() ?? false;
-                App.System?.ShowNotification(Labels.Get("speaker"),
-                    spkMuted ? Labels.Get("muted") : Labels.Get("unmuted"),
-                    spkMuted ? "audio-volume-muted" : "audio-volume-high");
+                UI.Views.ToastWindow.Run(Labels.Get("speaker") + " " + (spkMuted ? Labels.Get("muted") : Labels.Get("unmuted")));
                 break;
 
             case "screen_refresh":
@@ -239,26 +235,20 @@ public static class InputDispatcher
                 bool currentOd = App.Wmi?.GetPanelOverdrive() ?? false;
                 App.Wmi?.SetPanelOverdrive(!currentOd);
                 AppConfig.Set("panel_od", !currentOd ? 1 : 0);
-                App.System?.ShowNotification(Labels.Get("panel_overdrive"),
-                    !currentOd ? Labels.Get("enabled") : Labels.Get("disabled"),
-                    "preferences-desktop-display");
+                UI.Views.ToastWindow.Run(Labels.Get("panel_overdrive") + " " + (!currentOd ? Labels.Get("on") : Labels.Get("off")));
                 break;
 
             case "miniled":
                 int nextMiniLed = Display.MiniLed.CycleMode();
                 if (nextMiniLed >= 0)
-                    App.System?.ShowNotification(Labels.Get("mini_led"),
-                        nextMiniLed != 0 ? Labels.Get("enabled") : Labels.Get("disabled"),
-                        "preferences-desktop-display");
+                    UI.Views.ToastWindow.Run(Labels.Get("mini_led") + " " + (nextMiniLed != 0 ? Labels.Get("on") : Labels.Get("off")));
                 break;
 
             case "camera":
                 bool camOn = LinuxSystemIntegration.IsCameraEnabled();
                 if (!LinuxSystemIntegration.SetCameraEnabled(!camOn))
                     break;
-                App.System?.ShowNotification(Labels.Get("camera"),
-                    !camOn ? Labels.Get("enabled") : Labels.Get("disabled"),
-                    !camOn ? "camera-on" : "camera-off");
+                UI.Views.ToastWindow.Run(Labels.Get("camera") + " " + (!camOn ? Labels.Get("on") : Labels.Get("off")));
                 break;
 
             case "screenpad_up":
@@ -266,8 +256,7 @@ public static class InputDispatcher
                 if (Display.Screenpad.IsAvailable())
                 {
                     int percent = Display.Screenpad.ChangeBrightness(action == "screenpad_up" ? 10 : -10);
-                    App.System?.ShowNotification(Labels.Get("screenpad"), $"{percent}%",
-                        "preferences-desktop-display");
+                    UI.Views.ToastWindow.Run($"{Labels.Get("screenpad")} {percent}%");
                 }
                 break;
 
@@ -282,9 +271,7 @@ public static class InputDispatcher
                 if (tpOn.HasValue)
                 {
                     LinuxSystemIntegration.SetTouchpadEnabled(!tpOn.Value);
-                    App.System?.ShowNotification(Labels.Get("touchpad"),
-                        !tpOn.Value ? Labels.Get("enabled") : Labels.Get("disabled"),
-                        !tpOn.Value ? "input-touchpad-on" : "input-touchpad-off");
+                    UI.Views.ToastWindow.Run(Labels.Get("touchpad") + " " + (!tpOn.Value ? Labels.Get("on") : Labels.Get("off")));
                 }
                 break;
 
@@ -352,7 +339,7 @@ public static class InputDispatcher
         }
 
         display.SetRefreshRate(nextRate);
-        App.System?.ShowNotification(Labels.Get("display"), Labels.Format("refresh_rate_format", nextRate), "video-display");
+        UI.Views.ToastWindow.Run(Labels.Format("refresh_rate_format", nextRate));
 
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             App.MainWindowInstance?.RefreshScreenPublic());
@@ -384,7 +371,7 @@ public static class InputDispatcher
             3 => Labels.Get("kbd_high"),
             _ => Labels.Format("kbd_level", next)
         };
-        App.System?.ShowNotification(Labels.Get("keyboard"), level, "keyboard-brightness");
+        UI.Views.ToastWindow.Run(level);
 
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {

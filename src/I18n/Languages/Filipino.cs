@@ -8,8 +8,6 @@ public static class Filipino
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Naka-enable",
-        ["disabled"] = "Naka-disable",
         ["muted"] = "Naka-mute",
         ["unmuted"] = "Naka-unmute",
         ["unknown"] = "Hindi alam",
@@ -185,12 +183,10 @@ public static class Filipino
         ["kbd_medium"] = "Katamtaman  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Mataas  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Antas {0}",
-        ["keyboard"] = "Keyboard",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Performance",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikropono",
         ["speaker"] = "Speaker",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Filipino
         ["ally_mode_label_format"] = "Mode: {0}",
         ["ally_backlight_label_format"] = "Backlight {0} %",
         ["ally_turbo_off"] = "Off",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Auto",

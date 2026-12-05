@@ -8,8 +8,6 @@ public static class ChineseSimplified
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "已启用",
-        ["disabled"] = "已禁用",
         ["muted"] = "已静音",
         ["unmuted"] = "已取消静音",
         ["unknown"] = "未知",
@@ -185,12 +183,10 @@ public static class ChineseSimplified
         ["kbd_medium"] = "中  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "高  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "级别 {0}",
-        ["keyboard"] = "键盘",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "性能",
         ["aura"] = "Aura",
-        ["microphone"] = "麦克风",
         ["speaker"] = "扬声器",
         ["panel_overdrive"] = "面板超频",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class ChineseSimplified
         ["ally_mode_label_format"] = "模式: {0}",
         ["ally_backlight_label_format"] = "背光 {0}%",
         ["ally_turbo_off"] = "关闭",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "自动",
         ["controller_mode_gamepad"] = "游戏手柄",
         ["controller_mode_wasd"] = "WASD",

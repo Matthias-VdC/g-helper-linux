@@ -8,8 +8,6 @@ public static class Greek
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Ενεργοποιημένο",
-        ["disabled"] = "Απενεργοποιημένο",
         ["muted"] = "Σε σίγαση",
         ["unmuted"] = "Χωρίς σίγαση",
         ["unknown"] = "Άγνωστο",
@@ -185,12 +183,10 @@ public static class Greek
         ["kbd_medium"] = "Μεσαίο  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Υψηλό  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Επίπεδο {0}",
-        ["keyboard"] = "Πληκτρολόγιο",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Απόδοση",
         ["aura"] = "Aura",
-        ["microphone"] = "Μικρόφωνο",
         ["speaker"] = "Ηχείο",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Greek
         ["ally_mode_label_format"] = "Λειτουργία: {0}",
         ["ally_backlight_label_format"] = "Φωτισμός {0}%",
         ["ally_turbo_off"] = "Απ.",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Αυτό",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

@@ -8,8 +8,6 @@ public static class Hindi
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "सक्षम",
-        ["disabled"] = "अक्षम",
         ["muted"] = "म्यूट किया गया",
         ["unmuted"] = "अनम्यूट किया गया",
         ["unknown"] = "अज्ञात",
@@ -185,12 +183,10 @@ public static class Hindi
         ["kbd_medium"] = "मध्यम  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "उच्च  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "स्तर {0}",
-        ["keyboard"] = "कीबोर्ड",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "प्रदर्शन",
         ["aura"] = "Aura",
-        ["microphone"] = "माइक्रोफ़ोन",
         ["speaker"] = "स्पीकर",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Hindi
         ["ally_mode_label_format"] = "मोड: {0}",
         ["ally_backlight_label_format"] = "बैकलाइट {0} %",
         ["ally_turbo_off"] = "बंद",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "ऑटो",

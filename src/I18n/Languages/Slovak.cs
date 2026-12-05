@@ -8,8 +8,6 @@ public static class Slovak
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Povolené",
-        ["disabled"] = "Zakázané",
         ["muted"] = "Stlmené",
         ["unmuted"] = "Zvuk zapnutý",
         ["unknown"] = "Neznáme",
@@ -185,12 +183,10 @@ public static class Slovak
         ["kbd_medium"] = "Stredné  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Vysoké  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Úroveň {0}",
-        ["keyboard"] = "Klávesnica",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Výkon",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofón",
         ["speaker"] = "Reproduktor",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Slovak
         ["ally_mode_label_format"] = "Režim: {0}",
         ["ally_backlight_label_format"] = "Podsvietenie {0} %",
         ["ally_turbo_off"] = "Vyp.",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Auto",

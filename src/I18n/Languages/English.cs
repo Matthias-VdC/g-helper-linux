@@ -10,8 +10,6 @@ public static class English
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Enabled",
-        ["disabled"] = "Disabled",
         ["muted"] = "Muted",
         ["unmuted"] = "Unmuted",
         ["unknown"] = "Unknown",
@@ -187,12 +185,10 @@ public static class English
         ["kbd_medium"] = "Medium  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "High  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Level {0}",
-        ["keyboard"] = "Keyboard",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Performance",
         ["aura"] = "Aura",
-        ["microphone"] = "Microphone",
         ["speaker"] = "Speaker",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -648,7 +644,6 @@ public static class English
         ["ally_mode_label_format"] = "Mode: {0}",
         ["ally_backlight_label_format"] = "Backlight {0}%",
         ["ally_turbo_off"] = "Off",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Auto",

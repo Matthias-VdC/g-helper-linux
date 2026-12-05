@@ -8,8 +8,6 @@ public static class Serbian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Укључено",
-        ["disabled"] = "Искључено",
         ["muted"] = "Утишано",
         ["unmuted"] = "Одутишано",
         ["unknown"] = "Непознато",
@@ -185,12 +183,10 @@ public static class Serbian
         ["kbd_medium"] = "Средње  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Високо  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Ниво {0}",
-        ["keyboard"] = "Тастатура",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Перформансе",
         ["aura"] = "Аура",
-        ["microphone"] = "Микрофон",
         ["speaker"] = "Звучник",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Serbian
         ["ally_mode_label_format"] = "Режим: {0}",
         ["ally_backlight_label_format"] = "Позадинско осветљење {0}%",
         ["ally_turbo_off"] = "Искљ",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Ауто",
         ["controller_mode_gamepad"] = "Гејмпад",
         ["controller_mode_wasd"] = "WASD",

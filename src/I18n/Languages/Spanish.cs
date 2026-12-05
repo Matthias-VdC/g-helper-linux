@@ -5,8 +5,6 @@ public static class Spanish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Activado",
-        ["disabled"] = "Desactivado",
         ["muted"] = "Silenciado",
         ["unmuted"] = "Con sonido",
         ["unknown"] = "Desconocido",
@@ -182,12 +180,10 @@ public static class Spanish
         ["kbd_medium"] = "Medio  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Alto  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Nivel {0}",
-        ["keyboard"] = "Teclado",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Rendimiento",
         ["aura"] = "Aura",
-        ["microphone"] = "Micrófono",
         ["speaker"] = "Altavoz",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Spanish
         ["ally_mode_label_format"] = "Modo: {0}",
         ["ally_backlight_label_format"] = "Retroiluminación {0}%",
         ["ally_turbo_off"] = "Apagado",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Mando",
         ["controller_mode_wasd"] = "WASD",

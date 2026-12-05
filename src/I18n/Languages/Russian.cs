@@ -5,8 +5,6 @@ public static class Russian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Включено",
-        ["disabled"] = "Отключено",
         ["muted"] = "Без звука",
         ["unmuted"] = "Звук включён",
         ["unknown"] = "Неизвестно",
@@ -182,12 +180,10 @@ public static class Russian
         ["kbd_medium"] = "Средняя  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Высокая  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Уровень {0}",
-        ["keyboard"] = "Клавиатура",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Производительность",
         ["aura"] = "Aura",
-        ["microphone"] = "Микрофон",
         ["speaker"] = "Динамик",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Russian
         ["ally_mode_label_format"] = "Режим: {0}",
         ["ally_backlight_label_format"] = "Подсветка {0}%",
         ["ally_turbo_off"] = "Выкл",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Авто",
         ["controller_mode_gamepad"] = "Геймпад",
         ["controller_mode_wasd"] = "WASD",

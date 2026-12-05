@@ -8,8 +8,6 @@ public static class Bengali
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "সক্রিয়",
-        ["disabled"] = "নিষ্ক্রিয়",
         ["muted"] = "নিঃশব্দ",
         ["unmuted"] = "শব্দ চালু",
         ["unknown"] = "অজানা",
@@ -185,12 +183,10 @@ public static class Bengali
         ["kbd_medium"] = "মাঝারি  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "উচ্চ  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "স্তর {0}",
-        ["keyboard"] = "কীবোর্ড",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "পারফরম্যান্স",
         ["aura"] = "Aura",
-        ["microphone"] = "মাইক্রোফোন",
         ["speaker"] = "স্পিকার",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Bengali
         ["ally_mode_label_format"] = "মোড: {0}",
         ["ally_backlight_label_format"] = "ব্যাকলাইট {0} %",
         ["ally_turbo_off"] = "বন্ধ",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "অটো",

@@ -8,8 +8,6 @@ public static class Malay
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Didayakan",
-        ["disabled"] = "Dilumpuhkan",
         ["muted"] = "Disenyapkan",
         ["unmuted"] = "Bunyi dihidupkan",
         ["unknown"] = "Tidak diketahui",
@@ -185,12 +183,10 @@ public static class Malay
         ["kbd_medium"] = "Sederhana  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Tinggi  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Tahap {0}",
-        ["keyboard"] = "Papan kekunci",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Prestasi",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Pembesar suara",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -645,7 +641,6 @@ public static class Malay
         ["ally_mode_label_format"] = "Mod: {0}",
         ["ally_backlight_label_format"] = "Lampu latar {0} %",
         ["ally_turbo_off"] = "Mati",
-        ["ally_toast_title"] = "Ally",
 
         // ALLY - controller modes
         ["controller_mode_auto"] = "Auto",

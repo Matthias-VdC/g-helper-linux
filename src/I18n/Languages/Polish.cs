@@ -5,8 +5,6 @@ public static class Polish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Włączono",
-        ["disabled"] = "Wyłączono",
         ["muted"] = "Wyciszony",
         ["unmuted"] = "Odciszony",
         ["unknown"] = "Nieznany",
@@ -182,12 +180,10 @@ public static class Polish
         ["kbd_medium"] = "Średnie  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Wysokie  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Poziom {0}",
-        ["keyboard"] = "Klawiatura",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Wydajność",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Głośnik",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Polish
         ["ally_mode_label_format"] = "Tryb: {0}",
         ["ally_backlight_label_format"] = "Podświetlenie {0}%",
         ["ally_turbo_off"] = "Wył.",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

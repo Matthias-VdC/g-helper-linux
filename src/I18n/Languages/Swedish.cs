@@ -8,8 +8,6 @@ public static class Swedish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Aktiverad",
-        ["disabled"] = "Inaktiverad",
         ["muted"] = "Tystad",
         ["unmuted"] = "Ljudet på",
         ["unknown"] = "Okänd",
@@ -185,12 +183,10 @@ public static class Swedish
         ["kbd_medium"] = "Medel  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Hög  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Nivå {0}",
-        ["keyboard"] = "Tangentbord",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Prestanda",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Högtalare",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Swedish
         ["ally_mode_label_format"] = "Läge: {0}",
         ["ally_backlight_label_format"] = "Bakgrundsbelysning {0}%",
         ["ally_turbo_off"] = "Av",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Auto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

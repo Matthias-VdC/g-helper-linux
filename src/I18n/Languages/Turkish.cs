@@ -5,8 +5,6 @@ public static class Turkish
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Etkin",
-        ["disabled"] = "Devre Dışı",
         ["muted"] = "Sessize Alındı",
         ["unmuted"] = "Ses Açıldı",
         ["unknown"] = "Bilinmiyor",
@@ -182,12 +180,10 @@ public static class Turkish
         ["kbd_medium"] = "Orta  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Yüksek  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Seviye {0}",
-        ["keyboard"] = "Klavye",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Performans",
         ["aura"] = "Aura",
-        ["microphone"] = "Mikrofon",
         ["speaker"] = "Hoparlör",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -617,7 +613,6 @@ public static class Turkish
         ["ally_mode_label_format"] = "Mod: {0}",
         ["ally_backlight_label_format"] = "Arka aydınlatma %{0}",
         ["ally_turbo_off"] = "Kapalı",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Oto",
         ["controller_mode_gamepad"] = "Gamepad",
         ["controller_mode_wasd"] = "WASD",

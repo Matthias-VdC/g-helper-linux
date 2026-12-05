@@ -31,7 +31,7 @@ namespace GHelper.Linux.Ally;
 ///        ⇒ <c>SysfsHelper.WriteToAllBackends(AsusAttributes.PptPl2Sppt/PptPl1Spl/PptFppt, t)</c>
 ///   - <c>amdControl.GetiGpuUse()</c>
 ///        ⇒ <c>LinuxAmdGpuMetrics.GetIgpuBusyPercent()</c>
-///   - <c>Program.toast.RunToast()</c> ⇒ <c>App.System?.ShowNotification()</c>
+///   - <c>Program.toast.RunToast()</c> ⇒ <c>UI.Views.ToastWindow.Run()</c>
 ///   - <c>InputDispatcher.GetBacklight()/SetBacklight()</c>
 ///        ⇒ <c>App.Wmi?.GetKeyboardBrightness()/SetKeyboardBrightness()</c>
 ///
@@ -270,14 +270,12 @@ public class AllyControl
         if (_applyMode == ControllerMode.Gamepad)
         {
             SetMode(ControllerMode.Mouse);
-            App.System?.ShowNotification(Labels.Get("ally_toast_title"),
-                Labels.Get("controller_mode_mouse"), "input-gaming");
+            UI.Views.ToastWindow.Run(Labels.Get("controller_mode_mouse"));
         }
         else
         {
             SetMode(ControllerMode.Gamepad);
-            App.System?.ShowNotification(Labels.Get("ally_toast_title"),
-                Labels.Get("controller_mode_gamepad"), "input-gaming");
+            UI.Views.ToastWindow.Run(Labels.Get("controller_mode_gamepad"));
         }
     }
 

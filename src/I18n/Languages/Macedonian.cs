@@ -8,8 +8,6 @@ public static class Macedonian
     public static Dictionary<string, string> Translations => new()
     {
         // COMMON
-        ["enabled"] = "Вклучено",
-        ["disabled"] = "Исклучено",
         ["muted"] = "Занемено",
         ["unmuted"] = "Одзанемено",
         ["unknown"] = "Непознато",
@@ -185,12 +183,10 @@ public static class Macedonian
         ["kbd_medium"] = "Средно  \u25cf\u25cf\u25cb",
         ["kbd_high"] = "Високо  \u25cf\u25cf\u25cf",
         ["kbd_level"] = "Ниво {0}",
-        ["keyboard"] = "Тастатура",
 
         // OTHER NOTIFICATIONS
         ["performance"] = "Перформанси",
         ["aura"] = "Аура",
-        ["microphone"] = "Микрофон",
         ["speaker"] = "Звучник",
         ["panel_overdrive"] = "Panel Overdrive",
         ["mini_led"] = "Mini LED",
@@ -620,7 +616,6 @@ public static class Macedonian
         ["ally_mode_label_format"] = "Режим: {0}",
         ["ally_backlight_label_format"] = "Позадинско осветлување {0}%",
         ["ally_turbo_off"] = "Исклучено",
-        ["ally_toast_title"] = "Ally",
         ["controller_mode_auto"] = "Авто",
         ["controller_mode_gamepad"] = "Гејмпад",
         ["controller_mode_wasd"] = "WASD",
