@@ -24,12 +24,6 @@ public partial class DevWindowsWindow : Window
         ("Handheld (Ally)", () => new HandheldWindow()),
         ("NumberPad", () => new NumberPadWindow()),
         ("Mouse", () => new MouseWindow()),
-        ("Audio", () => new AudioWindow()),
-        ("Equalizer", () => new EqWindow()),
-        ("Noise Suppression", () => new NoiseWindow()),
-        ("Vocoder", () => new VocoderWindow()),
-        ("Delay", () => new DelayWindow()),
-        ("Reverb", () => new ReverbWindow()),
         ("Changelog", () => new ChangelogWindow()),
     };
 

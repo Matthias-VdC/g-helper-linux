@@ -89,9 +89,6 @@
       <!-- wlr-randr: Wayland display tool (vendored v0.5.0, MIT license).
            Built by build.sh before dotnet publish. Only embedded if the binary exists. -->
       <EmbeddedResource Include="../vendor/wlr-randr/wlr-randr" Condition="Exists('../vendor/wlr-randr/wlr-randr')" LogicalName="wlr-randr" />
-      <!-- ghelper-audio: PipeWire helper with bundled rnnoise + parametric EQ + delay + reverb DSP.
-           Built by build.sh from audio-helper/. Provides the virtual G-Helper Microphone source. -->
-      <EmbeddedResource Include="../build/embedded/ghelper-audio" Condition="Exists('../build/embedded/ghelper-audio')" LogicalName="ghelper-audio" />
       <EmbeddedResource Include="../vendor/gpu-helper/gpu-helper" LogicalName="gpu-helper" />
       <!-- ryzenadj: upstream RyzenAdj CLI (static musl build from GitHub
            releases, vendored in git). Updated via scripts/update-ryzenadj.sh. -->

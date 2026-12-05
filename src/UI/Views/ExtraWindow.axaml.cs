@@ -1303,7 +1303,6 @@ public partial class ExtraWindow : Window
         checkSkipUpdatePrompt.IsChecked = Helpers.AppConfig.Is("skip_update_prompt");
         checkBetaChannel.IsChecked = Helpers.AppConfig.Is("beta_channel");
 
-        checkDisableAudio.IsChecked = Helpers.AppConfig.Is("disable_audio");
 
         // Disable OSD/notifications
         checkDisableOsd.IsChecked = Helpers.AppConfig.Is("disable_osd");
@@ -1988,21 +1987,6 @@ public partial class ExtraWindow : Window
         Helpers.AppConfig.Set("beta_channel", (checkBetaChannel.IsChecked ?? false) ? 1 : 0);
         // Offer the build of the new channel now, not at the next start.
         UpdatesWindow.CheckForUpdateAtStartup(this);
-    }
-
-    private void CheckDisableAudio_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool disable = checkDisableAudio.IsChecked ?? false;
-        Helpers.AppConfig.Set("disable_audio", disable ? 1 : 0);
-        if (disable)
-        {
-            Helpers.AppConfig.Set("audio_enabled", 0);
-            if (Helpers.AudioHelper.Instance.IsRunning)
-                Helpers.AudioHelper.Instance.Stop();
-        }
-        App.MainWindowInstance?.RefreshAudioToggle();
     }
 
     private void CheckDisableOsd_Changed(object? sender, RoutedEventArgs e)

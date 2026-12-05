@@ -38,7 +38,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        panelAudio.IsVisible = !Helpers.AppConfig.Is("disable_audio");
         Labels.LanguageChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyLabels());
 
         // Refresh timer for live sensor data
@@ -133,7 +132,6 @@ public partial class MainWindow : Window
         // Also refreshes mode, GPU, screen, battery, keyboard and footer.
         ApplyLabels();
         RefreshFnLockButton();
-        RefreshAudioToggle();
         RefreshAnimeMatrix();
         RefreshSensorData();
         RefreshAllyPanel();
@@ -296,12 +294,6 @@ public partial class MainWindow : Window
 
         buttonColor1.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_primary"));
         buttonColor2.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_secondary"));
-
-        // Audio panel localisation.
-        Avalonia.Controls.ToolTip.SetTip(buttonAudio,
-            Labels.Get("audio_configure_chain"));
-        Avalonia.Controls.ToolTip.SetTip(buttonAudioToggle,
-            Labels.Get("audio_toggle_tooltip"));
 
         // Refresh dynamic labels
         RefreshPerformanceMode();
@@ -2097,69 +2089,6 @@ public partial class MainWindow : Window
         else
         {
             _extraWindow.Activate();
-        }
-    }
-
-    private AudioWindow? _audioWindow;
-
-    /// <summary>
-    /// Click on the FN-Lock-style toggle at the right of the Microphone
-    /// header: starts or stops the audio helper. Persists the user's
-    /// intent so the state survives across launches.
-    /// </summary>
-    private void ButtonAudioToggle_Click(object? sender, RoutedEventArgs e)
-    {
-        Helpers.AudioHelper.Instance.ToggleMaster();
-        RefreshAudioToggle();
-        _audioWindow?.RefreshFromMain();
-    }
-
-    /// <summary>
-    /// Click on the chain-configuration button below the toggle: opens the
-    /// dedicated audio window. Never changes the helper's running state.
-    /// </summary>
-    private void ButtonAudio_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_audioWindow == null || !_audioWindow.IsVisible)
-        {
-            _audioWindow = new AudioWindow();
-            if (Helpers.AppConfig.Is("topmost"))
-                _audioWindow.Topmost = true;
-            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_audioWindow);
-            _audioWindow.Show();
-        }
-        else
-        {
-            _audioWindow.Activate();
-        }
-    }
-
-    /// <summary>
-    /// Sync the FN-Lock-style toggle's label + style class to the helper's
-    /// actual running state. Called after toggles and from external paths
-    /// (hotkey, helper crash) to keep the visual honest.
-    /// </summary>
-    public void RefreshAudioToggle()
-    {
-        bool audioVisible = !Helpers.AppConfig.Is("disable_audio");
-        bool changed = panelAudio.IsVisible != audioVisible;
-        panelAudio.IsVisible = audioVisible;
-
-        bool on = Helpers.AudioHelper.Instance.IsRunning;
-        labelAudioToggle.Text = on ? Labels.Get("audio_toggle_on") : Labels.Get("audio_toggle_off");
-        if (on && !buttonAudioToggle.Classes.Contains("audio-on"))
-            buttonAudioToggle.Classes.Add("audio-on");
-        else if (!on && buttonAudioToggle.Classes.Contains("audio-on"))
-            buttonAudioToggle.Classes.Remove("audio-on");
-
-        if (changed && _layoutReady)
-        {
-            Height = double.NaN;
-            SizeToContent = SizeToContent.Manual;
-            SizeToContent = SizeToContent.Height;
-            Dispatcher.UIThread.Post(
-                () => WindowPositioner.BottomRight(this),
-                DispatcherPriority.Loaded);
         }
     }
 

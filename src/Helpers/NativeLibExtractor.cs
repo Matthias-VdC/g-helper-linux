@@ -131,7 +131,7 @@ public static class NativeLibExtractor
     }
 
     /// <summary>
-    /// Find an embedded tool binary (e.g. wlr-randr, ghelper-audio).
+    /// Find an embedded tool binary (e.g. wlr-randr).
     /// Extracts (when changed) if the resource exists; falls back to the
     /// cached copy or the system PATH otherwise.
     /// </summary>

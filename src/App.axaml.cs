@@ -432,22 +432,6 @@ public class App : Application
 
             OptimalBrightness.Init();
 
-            // Auto-start the audio helper if the user enabled it in a prior
-            // session. The helper is cheap (~10 MB RSS, <1% CPU when idle),
-            // and starting at app launch keeps the FN-Lock-style toggle
-            // visually consistent with what's actually running.
-            if (AppConfig.Is("audio_enabled") && !AppConfig.Is("disable_audio"))
-            {
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    if (AudioHelper.Instance.Start())
-                    {
-                        AudioHelper.Instance.ReapplyAllState();
-                        MainWindowInstance?.RefreshAudioToggle();
-                    }
-                });
-            }
-
             // Lenovo internal-mic boost clamp (ALC287 distortion fix): applied
             // at startup and after every resume while the option is on.
             if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))

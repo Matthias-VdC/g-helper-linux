@@ -47,16 +47,6 @@ public static class InputDispatcher
         // BIOS revision and aren't standard XInput - Ally users will need to
         // discover them with `evtest` and map via the existing key-binding UI.
         { "ally_toggle_mode",  "Ally: Toggle Controller Mode" },
-        // Audio / DSP chain hotkey targets. Display names are prefixed
-        // "Audio: ..." so they cluster together at the bottom of the
-        // dropdown (Dictionary preserves insertion order in .NET 5+).
-        { "audio_toggle",   "Audio: Toggle Audio Helper" },
-        { "audio_rnnoise",  "Audio: Toggle Denoise" },
-        { "audio_vocoder",  "Audio: Toggle Vocoder" },
-        { "audio_eq",       "Audio: Toggle Parametric EQ" },
-        { "audio_delay",    "Audio: Toggle Delay" },
-        { "audio_reverb",   "Audio: Toggle Reverb" },
-        { "audio_monitor",  "Audio: Toggle Monitor Playback" },
     };
 
     /// <summary>Default actions for each configurable key (matches Windows G-Helper).</summary>
@@ -105,13 +95,6 @@ public static class InputDispatcher
             "screenpad_up" => Labels.Get("action_screenpad_up"),
             "screenpad_down" => Labels.Get("action_screenpad_down"),
             "ally_toggle_mode" => Labels.Get("action_ally_toggle_mode"),
-            "audio_toggle" => Labels.Get("action_audio_toggle"),
-            "audio_rnnoise" => Labels.Get("action_audio_rnnoise"),
-            "audio_vocoder" => Labels.Get("action_audio_vocoder"),
-            "audio_eq" => Labels.Get("action_audio_eq"),
-            "audio_delay" => Labels.Get("action_audio_delay"),
-            "audio_reverb" => Labels.Get("action_audio_reverb"),
-            "audio_monitor" => Labels.Get("action_audio_monitor"),
             _ => actionId
         };
     }
@@ -325,43 +308,7 @@ public static class InputDispatcher
                 }
                 break;
 
-            case "audio_toggle":
-                {
-                    bool on = AudioHelper.Instance.ToggleMaster();
-                    App.System?.ShowNotification(Labels.Get("microphone"),
-                        on ? Labels.Get("enabled") : Labels.Get("disabled"),
-                        on ? "microphone-sensitivity-high" : "microphone-sensitivity-muted");
-                    Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                        App.MainWindowInstance?.RefreshAudioToggle());
-                    break;
-                }
-
-            case "audio_rnnoise":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleRnnoise(), "Denoise");
-                break;
-            case "audio_vocoder":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleVocoder(), "Vocoder");
-                break;
-            case "audio_eq":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleEq(), "EQ");
-                break;
-            case "audio_delay":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleDelay(), "Delay");
-                break;
-            case "audio_reverb":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleReverb(), "Reverb");
-                break;
-            case "audio_monitor":
-                NotifyAudioToggle(AudioHelper.Instance.ToggleMonitor(), "Monitor");
-                break;
         }
-    }
-
-    private static void NotifyAudioToggle(bool on, string effectName)
-    {
-        App.System?.ShowNotification($"Audio: {effectName}",
-            on ? Labels.Get("enabled") : Labels.Get("disabled"),
-            on ? "audio-x-generic" : "audio-volume-muted");
     }
 
     /// <summary>Coalesce rapid FnF5 presses over 300ms, apply once.</summary>

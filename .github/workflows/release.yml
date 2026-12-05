@@ -72,7 +72,7 @@ jobs:
           dotnet-version: '10.0'
 
       - name: Install Native AOT dependencies
-        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev libwayland-dev libpipewire-0.3-dev pkg-config
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev libwayland-dev pkg-config
 
       - name: Build
         run: ./build.sh

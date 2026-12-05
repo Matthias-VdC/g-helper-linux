@@ -1180,10 +1180,6 @@
                                 <TextBlock x:Name="headerAudio" Classes="header" Text="{i18n:Label sysinfo_audio_header}" />
                             </Border>
 
-                            <CheckBox x:Name="checkDisableAudio" Content="{i18n:Label disable_audio_label}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckDisableAudio_Changed" />
-
                             <StackPanel>
                                 <CheckBox x:Name="checkLenovoMicFix"
                                           Content="Fix internal microphone distortion (limit mic boost)"
