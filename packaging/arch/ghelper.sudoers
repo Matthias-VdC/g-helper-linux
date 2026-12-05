@@ -1,0 +1,4 @@
+# G-Helper: passwordless root for the root-owned helpers installed by the package.
+ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/gpu-helper
+ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/gpu-block-helper.sh
+ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/ryzenadj

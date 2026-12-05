@@ -568,22 +568,22 @@ test_contract_app_udev_vendor_class_set_matches_helper() {
 test_contract_app_finds_installed_helper() {
     local first
     first=$(grep -A3 'HelperSearchPaths = new' "$GPU_MODE_CS" | grep -m1 -oE '"/[^"]+"' | tr -d '"')
-    [[ "$first" == /usr/local/lib/ghelper/gpu-block-helper.sh ]] || { fail "app looks first at $first"; return 1; }
-    grep -q 'Dest = "/usr/local/lib/ghelper/gpu-block-helper.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the helper elsewhere"
+    [[ "$first" == /usr/lib/ghelper/gpu-block-helper.sh ]] || { fail "app looks first at $first"; return 1; }
+    grep -q 'Dest = "/usr/lib/ghelper/gpu-block-helper.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the helper elsewhere"
 }
 
 test_contract_gpu_helper_path() {
     local boot app
     boot=$(shell_var "$BOOT_SCRIPT" GPU_HELPER)
-    [[ "$boot" == /usr/local/lib/ghelper/gpu-helper ]] || { fail "boot script gpu-helper=$boot"; return 1; }
-    app=$(grep -m1 -oE 'foreach \(var p in new\[\] \{ "[^"]+"' "$REPO_DIR/src/Platform/Linux/SysfsHelper.cs" | grep -oE '"[^"]+"$' | tr -d '"')
-    [[ "$app" == "$boot" ]] || { fail "app looks first at $app, boot script uses $boot"; return 1; }
-    grep -q ': "/usr/local/lib/ghelper/gpu-helper";' "$REPO_DIR/src/Platform/Linux/SysfsHelper.cs" || fail "Repair installs gpu-helper elsewhere"
+    [[ "$boot" == /usr/lib/ghelper/gpu-helper ]] || { fail "boot script gpu-helper=$boot"; return 1; }
+    app=$(grep -m1 -oE 'DefaultGpuHelperInstallPath => "[^"]+"' "$REPO_DIR/src/Platform/Linux/SysfsHelper.cs" | grep -oE '"[^"]+"$' | tr -d '"')
+    [[ "$app" == "$boot" ]] || { fail "app uses $app, boot script uses $boot"; return 1; }
+    grep -q 'NOPASSWD: /usr/lib/ghelper/gpu-helper$' "$REPO_DIR/packaging/arch/ghelper.sudoers" || fail "sudoers names another gpu-helper path"
 }
 
 test_contract_boot_service_execstart() {
-    grep -qx 'ExecStart=/usr/local/lib/ghelper/ghelper-gpu-boot.sh' "$INSTALL_DIR/ghelper-gpu-boot.service" || { fail "service ExecStart moved"; return 1; }
-    grep -q 'Dest = "/usr/local/lib/ghelper/ghelper-gpu-boot.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the boot script elsewhere"
+    grep -qx 'ExecStart=/usr/lib/ghelper/ghelper-gpu-boot.sh' "$INSTALL_DIR/ghelper-gpu-boot.service" || { fail "service ExecStart moved"; return 1; }
+    grep -q 'Dest = "/usr/lib/ghelper/ghelper-gpu-boot.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the boot script elsewhere"
 }
 
 test_contract_boot_service_can_write_artifacts() {
@@ -598,7 +598,7 @@ test_contract_boot_service_can_write_artifacts() {
 test_contract_sudoers_grant_both_helpers() {
     grep -q 'IDS+=",udev_rules,kernel_modules,desktop,icon,sudoers"' "$INSTALL_DIR/install.sh" || { fail "install.sh does not apply the sudoers rule"; return 1; }
     grep -q 'NOPASSWD: {GpuHelperDest}' "$REPO_DIR/src/Install/Installer.cs" || { fail "Repair sudoers has no gpu-helper line"; return 1; }
-    grep -q 'NOPASSWD: /usr/local/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair sudoers has no block helper line"
+    grep -q 'NOPASSWD: /usr/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair sudoers has no block helper line"
 }
 
 test_contract_root_never_runs_user_owned_binary() {

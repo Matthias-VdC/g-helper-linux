@@ -93,7 +93,7 @@ on_ac_power() {
 }
 
 # Path to the privileged gpu-helper binary (whitelists rmmod/unbind/smi).
-GPU_HELPER="${ROOT:+$ROOT}/usr/local/lib/ghelper/gpu-helper"
+GPU_HELPER="${ROOT:+$ROOT}/usr/lib/ghelper/gpu-helper"
 
 # Run gpu-helper with a timeout. Args: <timeout_sec> <subcommand> [args...]
 # Returns the gpu-helper exit code, or 124 on timeout.

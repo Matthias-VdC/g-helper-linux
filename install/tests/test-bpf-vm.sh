@@ -50,14 +50,14 @@ cp "$(command -v busybox)" "$R/bin/busybox"
 for a in sh cat ls sleep mount umount insmod grep printf tr poweroff readlink basename dirname head sed; do
     ln -sf busybox "$R/bin/$a"
 done
-cp "$W/gpu-helper" "$R/usr/local/lib/ghelper/gpu-helper"
+cp "$W/gpu-helper" "$R/usr/lib/ghelper/gpu-helper"
 cc -static -O2 -o "$R/bin/probe" "$VM/probe.c"
 cp "$R/bin/probe" "$R/bin/launcher"
 cp "$R/bin/probe" "$R/bin/ghelper-beta"
 cc -O2 -o "$R/bin/dbgload" "$VM/dbgload.c" -ldl
 cp "$W/f.o" "$R/f.o"
 libbpf=$(ldconfig -p | awk '/libbpf\.so\.1 /{p = $NF} END {print p}')
-for b in "$R/usr/local/lib/ghelper/gpu-helper" "$R/bin/dbgload" "$libbpf"; do
+for b in "$R/usr/lib/ghelper/gpu-helper" "$R/bin/dbgload" "$libbpf"; do
     for l in $(ldd "$b" | grep -o '/[^ ]*'); do mkdir -p "$R$(dirname "$l")"; cp -L "$l" "$R$l"; done
 done
 mkdir -p "$R$(dirname "$libbpf")"

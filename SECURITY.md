@@ -18,7 +18,7 @@ Its purpose is privileged hardware control: GPU power and PCI
 bind/unbind, embedded controller writes, MSR access, fan curves, TDP
 limits, keyboard remapping.
 
-To do this it installs root-owned helpers in /usr/local/lib/ghelper
+To do this it installs root-owned helpers in /usr/lib/ghelper
 and a passwordless sudoers rule for them. That is the documented
 design, not a defect. The application cannot perform its function
 without root access to hardware interfaces.

@@ -411,7 +411,7 @@ if [[ "$MODE" == "uninstall" ]]; then
     fi
 
     # eBPF GPU block: detach the filter and undo the kernel LSM change while the helper exists
-    for dir in /usr/local/lib/ghelper /etc/ghelper; do
+    for dir in /usr/lib/ghelper /etc/ghelper; do
         [[ -x $dir/gpu-helper ]] || continue
         ebpf_rc=0
         $dir/gpu-helper bpf-block uninstall >/dev/null 2>&1 || ebpf_rc=$?
@@ -428,7 +428,7 @@ if [[ "$MODE" == "uninstall" ]]; then
     _safe_remove "/etc/modules-load.d/ghelper.conf"       "modules-load config"
     _safe_remove "/etc/modules-load.d/ghelper-lenovo.conf"    "modules-load config (legacy)"
     _safe_remove "/etc/systemd/system/ghelper-gpu-boot.service" "GPU boot systemd unit"
-    _safe_remove "/usr/local/lib/ghelper"                 "ghelper lib directory"
+    _safe_remove "/usr/lib/ghelper"                 "ghelper lib directory"
     _safe_remove "/etc/sudoers.d/zz-ghelper-gpu"          "sudoers rule"
     _safe_remove "/etc/sudoers.d/ghelper-gpu"             "sudoers rule (legacy)"
     _safe_remove "/etc/modprobe.d/ghelper-gpu-block.conf"    "dGPU block (modprobe)"

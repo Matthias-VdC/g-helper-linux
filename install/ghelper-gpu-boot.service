@@ -9,7 +9,7 @@ ConditionPathExists=|/etc/ghelper/backend
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/lib/ghelper/ghelper-gpu-boot.sh
+ExecStart=/usr/lib/ghelper/ghelper-gpu-boot.sh
 RemainAfterExit=no
 # Internal timeouts cap each hardware write. This is the systemd backstop
 # in case those fail to fire. Must exceed the sum of internal timeouts.

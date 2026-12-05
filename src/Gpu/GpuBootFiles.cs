@@ -538,8 +538,7 @@ internal static class GpuBootFiles
     /// <summary>Known locations for the GPU block helper script.</summary>
     private static readonly string[] HelperSearchPaths = new[]
     {
-        "/usr/local/lib/ghelper/gpu-block-helper.sh",
-        "/opt/ghelper/gpu-block-helper.sh",
+        "/usr/lib/ghelper/gpu-block-helper.sh",
     };
 
     /// <summary>Cached path to the helper script. Null if not found.</summary>

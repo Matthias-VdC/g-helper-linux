@@ -216,7 +216,7 @@ public static partial class Installer
                 // cannot even write /usr/local/lib while readonly is on).
                 Id = "gpu_block_helper", NameKey = "sysfiles_name_gpu_block_helper",
                 Resource = "gpu-block-helper.sh",
-                Dest = "/usr/local/lib/ghelper/gpu-block-helper.sh",
+                Dest = "/usr/lib/ghelper/gpu-block-helper.sh",
                 Mode = M755, RootRequired = true, RootOwned = true,
                 AppliesWhen = BootGpuApplies,
             },
@@ -224,7 +224,7 @@ public static partial class Installer
             {
                 Id = "gpu_boot_script", NameKey = "sysfiles_name_gpu_boot_script",
                 Resource = "ghelper-gpu-boot.sh",
-                Dest = "/usr/local/lib/ghelper/ghelper-gpu-boot.sh",
+                Dest = "/usr/lib/ghelper/ghelper-gpu-boot.sh",
                 Mode = M755, RootRequired = true, RootOwned = true,
                 AppliesWhen = BootGpuApplies,
             },
@@ -471,7 +471,7 @@ public static partial class Installer
         var sb = new StringBuilder();
         sb.Append("# G-Helper: passwordless access to the root-owned helper binaries\n");
         if (BootGpuApplies())
-            sb.Append("ALL ALL=(root) NOPASSWD: /usr/local/lib/ghelper/gpu-block-helper.sh\n");
+            sb.Append("ALL ALL=(root) NOPASSWD: /usr/lib/ghelper/gpu-block-helper.sh\n");
         sb.Append($"ALL ALL=(root) NOPASSWD: {GpuHelperDest}\n");
         if (RyzenApplies())
             sb.Append($"ALL ALL=(root) NOPASSWD: {RyzenadjDest}\n");
@@ -765,7 +765,7 @@ public static partial class Installer
         }
 
         string gpuHelperPath = GpuHelperDest;
-        string blockHelperPath = "/usr/local/lib/ghelper/gpu-block-helper.sh";
+        string blockHelperPath = "/usr/lib/ghelper/gpu-block-helper.sh";
         string ryzenadjPath = RyzenadjDest;
 
         // NixOS: the sudoers rule references the nix store paths. The resolvers

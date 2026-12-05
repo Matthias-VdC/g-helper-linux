@@ -1,0 +1,4 @@
+# Kernel modules G-Helper needs: uinput for FN-Lock remapping and the
+# NumberPad, i2c-dev for the NumberPad's touchpad.
+uinput
+i2c-dev

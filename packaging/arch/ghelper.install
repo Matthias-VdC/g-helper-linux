@@ -1,0 +1,27 @@
+post_install() {
+    udevadm control --reload-rules 2>/dev/null
+    udevadm trigger 2>/dev/null
+    modprobe uinput 2>/dev/null
+    modprobe i2c-dev 2>/dev/null
+    systemctl daemon-reload 2>/dev/null
+    systemctl enable ghelper-gpu-boot.service 2>/dev/null
+    echo ":: G-Helper installed. Start it from your app menu or run 'ghelper'."
+    echo ":: If upstream g-helper-linux was installed from its own app, run"
+    echo ":: remove-upstream-install.sh from the fork's packaging/arch folder."
+}
+
+post_upgrade() {
+    udevadm control --reload-rules 2>/dev/null
+    udevadm trigger 2>/dev/null
+    systemctl daemon-reload 2>/dev/null
+}
+
+pre_remove() {
+    systemctl disable ghelper-gpu-boot.service 2>/dev/null
+    return 0
+}
+
+post_remove() {
+    udevadm control --reload-rules 2>/dev/null
+    systemctl daemon-reload 2>/dev/null
+}

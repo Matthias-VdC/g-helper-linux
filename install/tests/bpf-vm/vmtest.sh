@@ -2,7 +2,7 @@
 # Runs inside the VM as root. "probe", "launcher" and "ghelper-beta" are one static binary.
 # Only ghelper-beta is allowed, so probe and launcher show what the filter does to ordinary apps.
 echo VMTEST-BEGIN
-H=/usr/local/lib/ghelper/gpu-helper
+H=/usr/lib/ghelper/gpu-helper
 P=0; F=0
 pass() { echo "PASS $1"; P=$((P+1)); }
 fail() { echo "FAIL $1"; F=$((F+1)); }

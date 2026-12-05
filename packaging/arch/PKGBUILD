@@ -1,0 +1,90 @@
+# Maintainer: Matthias-VdC
+#
+# G-Helper for Linux, trimmed to match Windows G-Helper. Fork of
+# utajum/g-helper-linux (GPL-3.0), itself a port of seerge/g-helper.
+#
+# Build from the fork's master:   makepkg -si
+# Build another branch:           GHELPER_BRANCH=fork/1to1 makepkg -si
+#
+# Replaces an upstream in-app install. If upstream was installed from its own
+# app (not with pacman), run packaging/arch/remove-upstream-install.sh first:
+# pacman refuses to overwrite files it does not own.
+
+pkgname=g-helper-linux-fork-git
+_branch=${GHELPER_BRANCH:-master}
+pkgver=r0
+pkgrel=1
+pkgdesc="ASUS laptop control (performance modes, fans, GPU modes, keyboard) matching Windows G-Helper"
+arch=('x86_64')
+url="https://github.com/Matthias-VdC/g-helper-linux"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'zlib' 'fontconfig' 'libx11' 'libice' 'libsm' 'wayland'
+         'sudo' 'polkit' 'systemd')
+optdepends=('libbpf: eBPF dGPU backend'
+            'nvidia-utils: NVIDIA GPU clocks and power'
+            'xorg-xrandr: refresh rate switching on X11')
+makedepends=('git' 'dotnet-sdk' 'clang' 'wayland')
+provides=('g-helper-linux' 'ghelper')
+conflicts=('g-helper-linux' 'g-helper-linux-git' 'g-helper-linux-bin')
+backup=('etc/sudoers.d/ghelper')
+install=ghelper.install
+options=('!strip' '!debug')
+source=("$pkgname::git+${url}.git#branch=${_branch}")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+    cd "$pkgname"
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+    export NUGET_PACKAGES="$srcdir/nuget"
+    dotnet restore src --runtime linux-x64 -q
+}
+
+build() {
+    cd "$pkgname"
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+    export NUGET_PACKAGES="$srcdir/nuget"
+    ./build.sh
+}
+
+check() {
+    cd "$pkgname"
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+    export NUGET_PACKAGES="$srcdir/nuget"
+    dotnet run --project tests/GHelper.Linux.Tests -c Release
+}
+
+package() {
+    cd "$pkgname"
+    local lib="$pkgdir/usr/lib/ghelper"
+
+    install -Dm755 dist/ghelper "$pkgdir/usr/bin/ghelper"
+
+    # Root-owned helpers. sudoers grants passwordless root to these paths only.
+    install -Dm755 dist/lib/gpu-helper "$lib/gpu-helper"
+    install -Dm755 vendor/ryzenadj/ryzenadj "$lib/ryzenadj"
+    install -Dm755 install/gpu-block-helper.sh "$lib/gpu-block-helper.sh"
+    install -Dm755 install/ghelper-gpu-boot.sh "$lib/ghelper-gpu-boot.sh"
+
+    install -Dm644 install/ghelper-gpu-boot.service \
+        "$pkgdir/usr/lib/systemd/system/ghelper-gpu-boot.service"
+    install -Dm644 packaging/arch/ghelper.modules-load "$pkgdir/usr/lib/modules-load.d/ghelper.conf"
+    install -dm750 "$pkgdir/etc/sudoers.d"
+    install -Dm440 packaging/arch/ghelper.sudoers "$pkgdir/etc/sudoers.d/ghelper"
+
+    # udev: the full rule set without the world-writable compat section, and
+    # without the #@section markers the old in-app installer read.
+    install -dm755 "$pkgdir/usr/lib/udev/rules.d"
+    awk '/^#@section /{ s=$2; next } s != "compat0666"' install/90-ghelper.rules \
+        > "$pkgdir/usr/lib/udev/rules.d/90-ghelper.rules"
+    chmod 644 "$pkgdir/usr/lib/udev/rules.d/90-ghelper.rules"
+
+    install -Dm644 install/ghelper.desktop "$pkgdir/usr/share/applications/ghelper.desktop"
+    install -Dm644 install/ghelper.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/ghelper.png"
+    install -Dm644 install/ghelper.appdata.xml "$pkgdir/usr/share/metainfo/ghelper.appdata.xml"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -282,6 +282,12 @@ else
 fi
 chmod +x "$DIST_DIR/ghelper"
 
+# Root helper for packaging (packaging/arch/PKGBUILD installs it to /usr/lib/ghelper).
+if [[ -n "$GPU_HELPER_BIN" ]]; then
+    mkdir -p "$DIST_DIR/lib"
+    cp "$GPU_HELPER_BIN" "$DIST_DIR/lib/gpu-helper"
+fi
+
 # Clean wlr-randr build artifacts from vendor dir (binary is embedded in ghelper)
 if [[ -n "$WLR_RANDR_BIN" ]]; then
     rm -f "$WLR_RANDR_DIR/wlr-randr" \

@@ -721,12 +721,8 @@ public static class SysfsHelper
     // Re-resolved per call so a Repair that moves the helper applies without restart.
     public static string GpuHelperPath => ResolveGpuHelperPath();
 
-    /// <summary>Where gpu-helper should be installed on this machine.
-    /// A read-only /usr/local (sealed SteamOS, KDE Linux) moves it to /etc.</summary>
-    internal static string DefaultGpuHelperInstallPath =>
-        ImmutableOs.IsReadOnly("/usr/local")
-            ? "/etc/ghelper/gpu-helper"
-            : "/usr/local/lib/ghelper/gpu-helper";
+    /// <summary>Where the package installs gpu-helper (root-owned, named in sudoers).</summary>
+    internal static string DefaultGpuHelperInstallPath => "/usr/lib/ghelper/gpu-helper";
 
     private static string ResolveGpuHelperPath()
     {
@@ -735,23 +731,13 @@ public static class SysfsHelper
         if (nixPath != null)
             return nixPath;
 
-        // /etc/ghelper is the location when /usr/local is read-only.
-        // TODO needs to be removed at some point. /opt/ghelper is the legacy user-owned location, used only until Repair.
-        foreach (var p in new[] { "/usr/local/lib/ghelper/gpu-helper", "/etc/ghelper/gpu-helper", "/opt/ghelper/gpu-helper" })
-            if (System.IO.File.Exists(p))
-                return p;
-
         return DefaultGpuHelperInstallPath;
     }
 
     public static string RyzenadjPath => ResolveRyzenadjPath();
 
-    /// <summary>Where the bundled ryzenadj CLI should be installed.
-    /// A read-only /usr/local (sealed SteamOS, KDE Linux) moves it to /etc.</summary>
-    internal static string DefaultRyzenadjInstallPath =>
-        ImmutableOs.IsReadOnly("/usr/local")
-            ? "/etc/ghelper/ryzenadj"
-            : "/usr/local/lib/ghelper/ryzenadj";
+    /// <summary>Where the package installs ryzenadj (root-owned, named in sudoers).</summary>
+    internal static string DefaultRyzenadjInstallPath => "/usr/lib/ghelper/ryzenadj";
 
     private static string ResolveRyzenadjPath()
     {
@@ -759,11 +745,6 @@ public static class SysfsHelper
         var nixPath = NixOS.ResolveRyzenadj();
         if (nixPath != null)
             return nixPath;
-
-        // TODO needs to be removed at some point. /opt/ghelper is the legacy user-owned location, used only until Repair.
-        foreach (var p in new[] { "/usr/local/lib/ghelper/ryzenadj", "/etc/ghelper/ryzenadj", "/opt/ghelper/ryzenadj" })
-            if (System.IO.File.Exists(p))
-                return p;
 
         return DefaultRyzenadjInstallPath;
     }
