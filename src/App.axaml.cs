@@ -312,6 +312,7 @@ public class App : Application
             Power?.StartPowerMonitoring();
             if (Power != null)
             {
+                _appliedAcState = Power.IsOnAcPower();
                 Power.PowerStateChanged += OnPowerStateChanged;
                 Power.SystemResumed += OnSystemResumed;
                 Power.MonitorSlept += OnMonitorSlept;
@@ -1029,8 +1030,11 @@ public class App : Application
         });
     }
 
-    /// <summary>Debounce guard, skip power events within 3 seconds of the last one.</summary>
-    private long _lastPowerChangeMs;
+    // Windows Program.SchedulePowerCheck/OnPowerSettled: every charger event restarts
+    // a settle timer (charger_delay, at least 2 s); when it fires, the auto modes run
+    // only if the power source really changed since they last ran.
+    private System.Threading.Timer? _powerSettleTimer;
+    private bool? _appliedAcState;
 
     /// <summary>Run the udev watcher only on the eBPF backend.</summary>
     public static void SyncUdevMonitor()
@@ -1086,18 +1090,40 @@ public class App : Application
             GpuModeCtrl?.ReconcileBpfAuto();
     }
 
+    private void OnPowerStateChanged(bool onAc) => SchedulePowerCheck();
+
+    private void SchedulePowerCheck()
+    {
+        if (AppConfig.Is("disable_power_event"))
+            return;
+        int delay = Math.Max(AppConfig.Get("charger_delay", 0), 2000);
+        _powerSettleTimer ??= new System.Threading.Timer(_ => OnPowerSettled());
+        _powerSettleTimer.Change(delay, Timeout.Infinite);
+    }
+
+    private void OnPowerSettled()
+    {
+        try
+        {
+            bool onAc = Power?.IsOnAcPower() ?? true;
+            if (_appliedAcState == onAc)
+                return;
+            Logger.WriteLine($"Power source: {(_appliedAcState == true ? "AC" : "battery")} -> {(onAc ? "AC" : "battery")}");
+            _appliedAcState = onAc;
+            ApplyPowerChange(onAc);
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine("Power change apply failed", ex);
+        }
+    }
+
     /// <summary>
-    /// Handle power state change (AC plugged/unplugged).
+    /// Power source changed (AC plugged/unplugged) and settled.
     /// Triggers auto GPU mode switch and auto performance mode.
     /// </summary>
-    private void OnPowerStateChanged(bool onAc)
+    private void ApplyPowerChange(bool onAc)
     {
-        long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-        if (Math.Abs(now - _lastPowerChangeMs) < 3000)
-            return;
-        _lastPowerChangeMs = now;
-
-        Logger.WriteLine($"Power state changed: AC={onAc}");
 
         // Auto GPU mode (Optimized = auto Eco/Standard based on AC power)
         // Run on background thread - SetGpuEco can block for 30-60 seconds
