@@ -210,8 +210,6 @@ public static class ChineseTraditional
         ["udev_not_installed"] = "udev 規則未安裝。請執行 install.sh 以獲得完整功能（電池限制、風扇控制等）",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU：Eco（僅 iGPU）",
         ["tray_gpu_standard"] = "GPU：Standard（dGPU）",
         ["tray_gpu_optimized"] = "GPU：最佳化（自動）",
@@ -360,15 +358,8 @@ public static class ChineseTraditional
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "系統匣圖示",
-        ["cpu_temp_tray"] = "顯示 CPU 溫度",
-        ["gpu_temp_tray"] = "顯示 GPU 溫度",
-        ["dgpu_status_tray"] = "顯示 dGPU 狀態",
-        ["dgpu_status_tray_hint"] = "綠色 = 活動，灰色 = 暫停，空心 = 關閉",
         ["dgpu_monitor"] = "dGPU 溫度監控",
         ["dgpu_monitor_hint"] = "停用以允許 dGPU 進入執行階段暫停 (RTD3)",
-        ["tray_bg_color"] = "背景顏色",
-        ["tray_text_color"] = "文字顏色",
-        ["tray_bg_transparent"] = "透明",
 
         ["key_bindings_header"] = "按鍵繫結",
         ["key_rog_m5"] = "ROG / M5 鍵",
@@ -589,15 +580,6 @@ public static class ChineseTraditional
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "監控",
-        ["monitor_title"] = "硬體監控",
-        ["monitor_temperature"] = "溫度 (°C)",
-        ["monitor_fan_speed"] = "風扇轉速 (RPM)",
-        ["monitor_power_load"] = "功率與負載",
-        ["monitor_gpu_load"] = "GPU 負載 %",
-        ["monitor_gpu_power"] = "GPU 功率 W",
-        ["monitor_battery_power"] = "電池 W",
-        ["monitor_memory"] = "記憶體使用率 (%)",
 
         // AURA MODES
         ["aura_static"] = "靜態",

@@ -210,8 +210,6 @@ public static class Nepali
         ["udev_not_installed"] = "udev नियमहरू स्थापना भएका छैनन्। पूर्ण कार्यक्षमताका लागि install.sh चलाउनुहोस् (ब्याट्री सीमा, पङ्खा नियन्त्रण, आदि)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU मात्र)",
         ["tray_gpu_standard"] = "GPU: स्ट्यान्डर्ड (dGPU)",
         ["tray_gpu_optimized"] = "GPU: अनुकूलित (स्वतः)",
@@ -422,15 +420,8 @@ public static class Nepali
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "सिस्टम ट्रे आइकनहरू",
-        ["cpu_temp_tray"] = "CPU तापक्रम देखाउनुहोस्",
-        ["gpu_temp_tray"] = "GPU तापक्रम देखाउनुहोस्",
-        ["dgpu_status_tray"] = "dGPU स्थिति देखाउनुहोस्",
-        ["dgpu_status_tray_hint"] = "हरियो = सक्रिय, खैरो = निलम्बित, खोक्रो = बन्द",
         ["dgpu_monitor"] = "dGPU तापक्रम निगरानी",
         ["dgpu_monitor_hint"] = "dGPU लाई रनटाइम सस्पेन्ड (RTD3) मा जान दिन अक्षम गर्नुहोस्",
-        ["tray_bg_color"] = "पृष्ठभूमि रङ",
-        ["tray_text_color"] = "पाठ रङ",
-        ["tray_bg_transparent"] = "पारदर्शी",
 
         ["key_bindings_header"] = "कुञ्जी बाइन्डिङहरू",
         ["key_rog_m5"] = "ROG / M5 कुञ्जी",
@@ -651,15 +642,6 @@ public static class Nepali
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "मनिटर",
-        ["monitor_title"] = "हार्डवेयर मनिटर",
-        ["monitor_temperature"] = "तापक्रम (°C)",
-        ["monitor_fan_speed"] = "पङ्खा गति (RPM)",
-        ["monitor_power_load"] = "पावर र लोड",
-        ["monitor_gpu_load"] = "GPU लोड %",
-        ["monitor_gpu_power"] = "GPU पावर W",
-        ["monitor_battery_power"] = "ब्याट्री W",
-        ["monitor_memory"] = "मेमोरी प्रयोग (%)",
 
         // AURA MODES
         ["aura_static"] = "स्थिर",

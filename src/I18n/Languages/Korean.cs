@@ -210,8 +210,6 @@ public static class Korean
         ["udev_not_installed"] = "udev 규칙이 설치되지 않았습니다. 전체 기능(배터리 제한, 팬 제어 등)을 사용하려면 install.sh를 실행하세요",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU 전용)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: 최적화 (자동)",
@@ -360,15 +358,8 @@ public static class Korean
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "시스템 트레이 아이콘",
-        ["cpu_temp_tray"] = "CPU 온도 표시",
-        ["gpu_temp_tray"] = "GPU 온도 표시",
-        ["dgpu_status_tray"] = "dGPU 상태 표시",
-        ["dgpu_status_tray_hint"] = "녹색 = 활성, 회색 = 절전, 빈 원 = 꺼짐",
         ["dgpu_monitor"] = "dGPU 온도 모니터링",
         ["dgpu_monitor_hint"] = "비활성화하면 dGPU가 런타임 절전(RTD3)에 진입합니다",
-        ["tray_bg_color"] = "배경색",
-        ["tray_text_color"] = "글자색",
-        ["tray_bg_transparent"] = "투명",
 
         ["key_bindings_header"] = "키 바인딩",
         ["key_rog_m5"] = "ROG / M5 키",
@@ -589,15 +580,6 @@ public static class Korean
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "모니터",
-        ["monitor_title"] = "하드웨어 모니터",
-        ["monitor_temperature"] = "온도 (°C)",
-        ["monitor_fan_speed"] = "팬 속도 (RPM)",
-        ["monitor_power_load"] = "전력 및 부하",
-        ["monitor_gpu_load"] = "GPU 부하 %",
-        ["monitor_gpu_power"] = "GPU 전력 W",
-        ["monitor_battery_power"] = "배터리 W",
-        ["monitor_memory"] = "메모리 사용률 (%)",
 
         // AURA MODES
         ["aura_static"] = "정적",

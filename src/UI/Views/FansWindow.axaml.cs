@@ -857,26 +857,6 @@ public partial class FansWindow : Window
         labelGpuOcWarning.IsVisible = true;
     }
 
-    // Monitor
-
-    private MonitorWindow? _monitorWindow;
-
-    private void ButtonMonitor_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_monitorWindow == null || !_monitorWindow.IsVisible)
-        {
-            _monitorWindow = new MonitorWindow();
-            if (Helpers.AppConfig.Is("topmost"))
-                _monitorWindow.Topmost = true;
-            Helpers.WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_monitorWindow);
-            _monitorWindow.Show();
-        }
-        else
-        {
-            _monitorWindow.Activate();
-        }
-    }
-
     private void ApplyLabels()
     {
         headerFanCurves.Text = Labels.Get("fan_curves");

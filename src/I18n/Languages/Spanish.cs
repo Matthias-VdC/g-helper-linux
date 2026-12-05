@@ -207,8 +207,6 @@ public static class Spanish
         ["udev_not_installed"] = "Reglas udev no instaladas. Ejecute install.sh para funcionalidad completa (límite de batería, control de ventiladores, etc.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (solo iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimizado (auto)",
@@ -357,15 +355,8 @@ public static class Spanish
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Iconos de la bandeja del sistema",
-        ["cpu_temp_tray"] = "Mostrar temperatura de CPU",
-        ["gpu_temp_tray"] = "Mostrar temperatura de GPU",
-        ["dgpu_status_tray"] = "Mostrar estado de dGPU",
-        ["dgpu_status_tray_hint"] = "Verde = activo, gris = suspendido, hueco = apagado",
         ["dgpu_monitor"] = "Monitoreo de temperatura de dGPU",
         ["dgpu_monitor_hint"] = "Desactivar para permitir la suspensión de la dGPU (RTD3)",
-        ["tray_bg_color"] = "Color de fondo",
-        ["tray_text_color"] = "Color de texto",
-        ["tray_bg_transparent"] = "Transparente",
 
         ["key_bindings_header"] = "Asignación de teclas",
         ["key_rog_m5"] = "Tecla ROG / M5",
@@ -586,15 +577,6 @@ public static class Spanish
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Monitor de hardware",
-        ["monitor_temperature"] = "Temperatura (°C)",
-        ["monitor_fan_speed"] = "Velocidad ventiladores (RPM)",
-        ["monitor_power_load"] = "Potencia y carga",
-        ["monitor_gpu_load"] = "Carga GPU %",
-        ["monitor_gpu_power"] = "Potencia GPU W",
-        ["monitor_battery_power"] = "Batería W",
-        ["monitor_memory"] = "Uso de memoria (%)",
 
         // AURA MODES
         ["aura_static"] = "Estático",

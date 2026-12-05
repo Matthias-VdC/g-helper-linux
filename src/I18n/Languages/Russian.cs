@@ -207,8 +207,6 @@ public static class Russian
         ["udev_not_installed"] = "Правила udev не установлены. Запустите install.sh для полной функциональности (лимит батареи, управление вентиляторами и т.д.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (только iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Оптимизированный (авто)",
@@ -357,15 +355,8 @@ public static class Russian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Иконки в системном трее",
-        ["cpu_temp_tray"] = "Показывать температуру CPU",
-        ["gpu_temp_tray"] = "Показывать температуру GPU",
-        ["dgpu_status_tray"] = "Показывать состояние dGPU",
-        ["dgpu_status_tray_hint"] = "Зелёный = активна, серый = приостановлена, контур = выкл",
         ["dgpu_monitor"] = "Мониторинг температуры dGPU",
         ["dgpu_monitor_hint"] = "Отключите, чтобы dGPU могла уходить в сон (RTD3)",
-        ["tray_bg_color"] = "Цвет фона",
-        ["tray_text_color"] = "Цвет текста",
-        ["tray_bg_transparent"] = "Прозрачный",
 
         ["key_bindings_header"] = "Назначение клавиш",
         ["key_rog_m5"] = "Клавиша ROG / M5",
@@ -586,15 +577,6 @@ public static class Russian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Монитор",
-        ["monitor_title"] = "Монитор оборудования",
-        ["monitor_temperature"] = "Температура (°C)",
-        ["monitor_fan_speed"] = "Скорость вент. (об/мин)",
-        ["monitor_power_load"] = "Мощность и нагрузка",
-        ["monitor_gpu_load"] = "Нагрузка GPU %",
-        ["monitor_gpu_power"] = "Мощность GPU Вт",
-        ["monitor_battery_power"] = "Батарея Вт",
-        ["monitor_memory"] = "Использование памяти (%)",
 
         // AURA MODES
         ["aura_static"] = "Статичный",

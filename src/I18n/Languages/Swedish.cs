@@ -210,8 +210,6 @@ public static class Swedish
         ["udev_not_installed"] = "udev-regler ej installerade. Kör install.sh för full funktionalitet (batterigräns, fläktstyrning, etc.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (enbart iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimerad (auto)",
@@ -360,15 +358,8 @@ public static class Swedish
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Systemfältsikoner",
-        ["cpu_temp_tray"] = "Visa CPU-temperatur",
-        ["gpu_temp_tray"] = "Visa GPU-temperatur",
-        ["dgpu_status_tray"] = "Visa dGPU-status",
-        ["dgpu_status_tray_hint"] = "Grön = aktiv, grå = vilande, ihålig = av",
         ["dgpu_monitor"] = "dGPU-temperaturövervakning",
         ["dgpu_monitor_hint"] = "Inaktivera för att låta dGPU gå i viloläge (RTD3)",
-        ["tray_bg_color"] = "Bakgrundsfärg",
-        ["tray_text_color"] = "Textfärg",
-        ["tray_bg_transparent"] = "Transparent",
 
         ["key_bindings_header"] = "Tangentbindningar",
         ["key_rog_m5"] = "ROG / M5-tangent",
@@ -589,15 +580,6 @@ public static class Swedish
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Övervakning",
-        ["monitor_title"] = "Hårdvaruövervakning",
-        ["monitor_temperature"] = "Temperatur (°C)",
-        ["monitor_fan_speed"] = "Fläkthastighet (RPM)",
-        ["monitor_power_load"] = "Effekt och belastning",
-        ["monitor_gpu_load"] = "GPU-belastning %",
-        ["monitor_gpu_power"] = "GPU-effekt W",
-        ["monitor_battery_power"] = "Batteri W",
-        ["monitor_memory"] = "Minnesanvändning (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisk",

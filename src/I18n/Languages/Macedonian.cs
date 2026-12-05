@@ -210,8 +210,6 @@ public static class Macedonian
         ["udev_not_installed"] = "udev правилата не се инсталирани. Извршете install.sh за целосна функционалност (ограничување на батерија, контрола на вентилатори, итн.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (само iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Оптимизиран (авто)",
@@ -360,15 +358,8 @@ public static class Macedonian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Икони на системската лента",
-        ["cpu_temp_tray"] = "Прикажи температура на CPU",
-        ["gpu_temp_tray"] = "Прикажи температура на GPU",
-        ["dgpu_status_tray"] = "Прикажи статус на dGPU",
-        ["dgpu_status_tray_hint"] = "Зелено = активна, сиво = во мирување, шупливо = исклучено",
         ["dgpu_monitor"] = "Следење на температура на dGPU",
         ["dgpu_monitor_hint"] = "Исклучете за да дозволите dGPU да премине во мирување (RTD3)",
-        ["tray_bg_color"] = "Боја на позадина",
-        ["tray_text_color"] = "Боја на текст",
-        ["tray_bg_transparent"] = "Проѕирно",
 
         ["key_bindings_header"] = "Врзување на копчиња",
         ["key_rog_m5"] = "ROG / M5 копче",
@@ -589,15 +580,6 @@ public static class Macedonian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Монитор",
-        ["monitor_title"] = "Монитор на хардвер",
-        ["monitor_temperature"] = "Температура (°C)",
-        ["monitor_fan_speed"] = "Брзина на вентилатор (RPM)",
-        ["monitor_power_load"] = "Моќност и оптоварување",
-        ["monitor_gpu_load"] = "Оптоварување GPU %",
-        ["monitor_gpu_power"] = "Моќност GPU W",
-        ["monitor_battery_power"] = "Батерија W",
-        ["monitor_memory"] = "Користење меморија (%)",
 
         // AURA MODES
         ["aura_static"] = "Статичен",

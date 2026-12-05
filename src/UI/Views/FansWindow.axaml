@@ -555,13 +555,6 @@
                                   SelectionChanged="ComboMode_Changed" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,2,0,0">
-                        <Button x:Name="buttonMonitor" Classes="ghelper" Height="30"
-                                Click="ButtonMonitor_Click">
-                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                <controls:Icon IconName="bolt" Width="14" Height="14" VerticalAlignment="Center" />
-                                <TextBlock x:Name="labelMonitorButton" Text="{i18n:Label monitor_button}" FontSize="11" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
                         <Button x:Name="buttonApplyFans" Classes="ghelper"
                                 Content="{i18n:Label apply}" Click="ButtonApplyFans_Click" />
                         <Button x:Name="buttonReset" Classes="ghelper"

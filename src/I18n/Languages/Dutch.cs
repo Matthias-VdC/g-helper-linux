@@ -207,8 +207,6 @@ public static class Dutch
         ["udev_not_installed"] = "udev-regels niet geïnstalleerd. Voer install.sh uit voor volledige functionaliteit (acculimiet, ventilatorregeling, enz.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (alleen iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Geoptimaliseerd (auto)",
@@ -357,15 +355,8 @@ public static class Dutch
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Systeemvakpictogrammen",
-        ["cpu_temp_tray"] = "CPU-temperatuur tonen",
-        ["gpu_temp_tray"] = "GPU-temperatuur tonen",
-        ["dgpu_status_tray"] = "dGPU-status tonen",
-        ["dgpu_status_tray_hint"] = "Groen = actief, grijs = onderbroken, hol = uit",
         ["dgpu_monitor"] = "dGPU-temperatuurbewaking",
         ["dgpu_monitor_hint"] = "Uitschakelen om dGPU in slaapstand (RTD3) te laten gaan",
-        ["tray_bg_color"] = "Achtergrondkleur",
-        ["tray_text_color"] = "Tekstkleur",
-        ["tray_bg_transparent"] = "Transparant",
 
         ["key_bindings_header"] = "Toetsbindingen",
         ["key_rog_m5"] = "ROG / M5-toets",
@@ -586,15 +577,6 @@ public static class Dutch
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Hardware-monitor",
-        ["monitor_temperature"] = "Temperatuur (°C)",
-        ["monitor_fan_speed"] = "Ventilatorsnelheid (RPM)",
-        ["monitor_power_load"] = "Vermogen & belasting",
-        ["monitor_gpu_load"] = "GPU-belasting %",
-        ["monitor_gpu_power"] = "GPU-vermogen W",
-        ["monitor_battery_power"] = "Accu W",
-        ["monitor_memory"] = "Geheugengebruik (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisch",

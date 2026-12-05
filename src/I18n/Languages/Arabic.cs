@@ -210,8 +210,6 @@ public static class Arabic
         ["udev_not_installed"] = "قواعد udev غير مثبّتة. قم بتشغيل install.sh للحصول على الوظائف الكاملة (حد البطارية، التحكم بالمروحة، إلخ)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU فقط)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: مُحسَّن (تلقائي)",
@@ -360,15 +358,8 @@ public static class Arabic
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "أيقونات شريط النظام",
-        ["cpu_temp_tray"] = "عرض درجة حرارة المعالج",
-        ["gpu_temp_tray"] = "عرض درجة حرارة بطاقة الرسومات",
-        ["dgpu_status_tray"] = "عرض حالة dGPU",
-        ["dgpu_status_tray_hint"] = "أخضر = نشطة، رمادي = معلّقة، مجوّف = متوقفة",
         ["dgpu_monitor"] = "مراقبة حرارة dGPU",
         ["dgpu_monitor_hint"] = "تعطيل للسماح لـ dGPU بالدخول في وضع السكون (RTD3)",
-        ["tray_bg_color"] = "لون الخلفية",
-        ["tray_text_color"] = "لون النص",
-        ["tray_bg_transparent"] = "شفاف",
 
         ["key_bindings_header"] = "ارتباطات المفاتيح",
         ["key_rog_m5"] = "مفتاح ROG / M5",
@@ -589,15 +580,6 @@ public static class Arabic
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "مراقب",
-        ["monitor_title"] = "مراقب الأجهزة",
-        ["monitor_temperature"] = "درجة الحرارة (°C)",
-        ["monitor_fan_speed"] = "سرعة المراوح (RPM)",
-        ["monitor_power_load"] = "الطاقة والحمل",
-        ["monitor_gpu_load"] = "حمل GPU %",
-        ["monitor_gpu_power"] = "طاقة GPU W",
-        ["monitor_battery_power"] = "البطارية W",
-        ["monitor_memory"] = "استخدام الذاكرة (%)",
 
         // AURA MODES
         ["aura_static"] = "ثابت",

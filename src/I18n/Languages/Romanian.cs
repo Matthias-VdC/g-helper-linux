@@ -207,8 +207,6 @@ public static class Romanian
         ["udev_not_installed"] = "Regulile udev nu sunt instalate. Rulați install.sh pentru funcționalitate completă (limită baterie, control ventilatoare etc.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (doar iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimizat (auto)",
@@ -357,15 +355,8 @@ public static class Romanian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Pictograme bară de sistem",
-        ["cpu_temp_tray"] = "Afișează temperatura CPU",
-        ["gpu_temp_tray"] = "Afișează temperatura GPU",
-        ["dgpu_status_tray"] = "Afișează starea dGPU",
-        ["dgpu_status_tray_hint"] = "Verde = activ, gri = suspendat, gol = oprit",
         ["dgpu_monitor"] = "Monitorizare temperatură dGPU",
         ["dgpu_monitor_hint"] = "Dezactivați pentru a permite dGPU să intre în suspendare (RTD3)",
-        ["tray_bg_color"] = "Culoare fundal",
-        ["tray_text_color"] = "Culoare text",
-        ["tray_bg_transparent"] = "Transparent",
 
         ["key_bindings_header"] = "Asocieri taste",
         ["key_rog_m5"] = "Tasta ROG / M5",
@@ -586,15 +577,6 @@ public static class Romanian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Monitor hardware",
-        ["monitor_temperature"] = "Temperatură (°C)",
-        ["monitor_fan_speed"] = "Viteză ventilatoare (RPM)",
-        ["monitor_power_load"] = "Putere și sarcină",
-        ["monitor_gpu_load"] = "Sarcină GPU %",
-        ["monitor_gpu_power"] = "Putere GPU W",
-        ["monitor_battery_power"] = "Baterie W",
-        ["monitor_memory"] = "Utilizare memorie (%)",
 
         // AURA MODES
         ["aura_static"] = "Static",

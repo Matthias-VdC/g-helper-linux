@@ -210,8 +210,6 @@ public static class Greek
         ["udev_not_installed"] = "Οι κανόνες udev δεν έχουν εγκατασταθεί. Εκτελέστε install.sh για πλήρη λειτουργικότητα (όριο μπαταρίας, έλεγχος ανεμιστήρων κ.λπ.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (μόνο iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Βελτιστοποιημένο (auto)",
@@ -360,15 +358,8 @@ public static class Greek
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Εικονίδια περιοχής ειδοποιήσεων",
-        ["cpu_temp_tray"] = "Εμφάνιση θερμοκρασίας CPU",
-        ["gpu_temp_tray"] = "Εμφάνιση θερμοκρασίας GPU",
-        ["dgpu_status_tray"] = "Εμφάνιση κατάστασης dGPU",
-        ["dgpu_status_tray_hint"] = "Πράσινο = ενεργή, γκρι = σε αναστολή, κενό = ανενεργή",
         ["dgpu_monitor"] = "Παρακολούθηση θερμοκρασίας dGPU",
         ["dgpu_monitor_hint"] = "Απενεργοποιήστε για αναστολή λειτουργίας της dGPU (RTD3)",
-        ["tray_bg_color"] = "Χρώμα φόντου",
-        ["tray_text_color"] = "Χρώμα κειμένου",
-        ["tray_bg_transparent"] = "Διαφανές",
 
         ["key_bindings_header"] = "Αντιστοιχίσεις πλήκτρων",
         ["key_rog_m5"] = "Πλήκτρο ROG / M5",
@@ -589,15 +580,6 @@ public static class Greek
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Παρακολούθηση",
-        ["monitor_title"] = "Παρακολούθηση υλικού",
-        ["monitor_temperature"] = "Θερμοκρασία (°C)",
-        ["monitor_fan_speed"] = "Ταχύτητα ανεμιστήρων (RPM)",
-        ["monitor_power_load"] = "Ισχύς & φορτίο",
-        ["monitor_gpu_load"] = "Φορτίο GPU %",
-        ["monitor_gpu_power"] = "Ισχύς GPU W",
-        ["monitor_battery_power"] = "Μπαταρία W",
-        ["monitor_memory"] = "Χρήση μνήμης (%)",
 
         // AURA MODES
         ["aura_static"] = "Στατικό",

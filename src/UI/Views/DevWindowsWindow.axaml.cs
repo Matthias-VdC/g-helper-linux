@@ -17,7 +17,6 @@ public partial class DevWindowsWindow : Window
         ("Matrix", () => new MatrixWindow()),
         ("Battery Info", () => new BatteryInfoWindow()),
         ("System Info", () => new SystemInfoWindow()),
-        ("Hardware Monitor", () => new MonitorWindow()),
         ("Nvidia Processes", () => new NvidiaProcessesWindow()),
         ("dGPU Apps", () => new GpuAppsWindow()),
         ("Fn Lock Remap", () => new FnLockWindow()),

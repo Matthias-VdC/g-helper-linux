@@ -210,8 +210,6 @@ public static class Bengali
         ["udev_not_installed"] = "udev নিয়ম ইনস্টল নেই। সম্পূর্ণ কার্যকারিতার জন্য install.sh চালান (ব্যাটারি সীমা, ফ্যান নিয়ন্ত্রণ ইত্যাদি)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (শুধু iGPU)",
         ["tray_gpu_standard"] = "GPU: স্ট্যান্ডার্ড (dGPU)",
         ["tray_gpu_optimized"] = "GPU: অপ্টিমাইজড (অটো)",
@@ -422,15 +420,8 @@ public static class Bengali
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "সিস্টেম ট্রে আইকন",
-        ["cpu_temp_tray"] = "CPU তাপমাত্রা দেখান",
-        ["gpu_temp_tray"] = "GPU তাপমাত্রা দেখান",
-        ["dgpu_status_tray"] = "dGPU স্ট্যাটাস দেখান",
-        ["dgpu_status_tray_hint"] = "সবুজ = সক্রিয়, ধূসর = স্থগিত, ফাঁপা = বন্ধ",
         ["dgpu_monitor"] = "dGPU তাপমাত্রা মনিটরিং",
         ["dgpu_monitor_hint"] = "dGPU কে রানটাইম সাসপেন্ডে (RTD3) যেতে দিতে নিষ্ক্রিয় করুন",
-        ["tray_bg_color"] = "পটভূমির রঙ",
-        ["tray_text_color"] = "টেক্সটের রঙ",
-        ["tray_bg_transparent"] = "স্বচ্ছ",
 
         ["key_bindings_header"] = "কী বাইন্ডিং",
         ["key_rog_m5"] = "ROG / M5 কী",
@@ -651,15 +642,6 @@ public static class Bengali
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "মনিটর",
-        ["monitor_title"] = "হার্ডওয়্যার মনিটর",
-        ["monitor_temperature"] = "তাপমাত্রা (°C)",
-        ["monitor_fan_speed"] = "ফ্যান গতি (RPM)",
-        ["monitor_power_load"] = "পাওয়ার ও লোড",
-        ["monitor_gpu_load"] = "GPU লোড %",
-        ["monitor_gpu_power"] = "GPU পাওয়ার W",
-        ["monitor_battery_power"] = "ব্যাটারি W",
-        ["monitor_memory"] = "মেমরি ব্যবহার (%)",
 
         // AURA MODES
         ["aura_static"] = "স্থির",

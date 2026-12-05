@@ -207,8 +207,6 @@ public static class Hungarian
         ["udev_not_installed"] = "Az udev szabályok nincsenek telepítve. Futtassa az install.sh-t a teljes funkcionalitáshoz (akkumulátor korlát, ventilátor vezérlés stb.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (csak iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimalizált (auto)",
@@ -357,15 +355,8 @@ public static class Hungarian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Tálcaikonok",
-        ["cpu_temp_tray"] = "CPU hőmérséklet megjelenítése",
-        ["gpu_temp_tray"] = "GPU hőmérséklet megjelenítése",
-        ["dgpu_status_tray"] = "dGPU állapot megjelenítése",
-        ["dgpu_status_tray_hint"] = "Zöld = aktív, szürke = felfüggesztve, üres = kikapcsolva",
         ["dgpu_monitor"] = "dGPU homerseklet-figyelés",
         ["dgpu_monitor_hint"] = "Kikapcsolás a dGPU alvásba lépéséhez (RTD3)",
-        ["tray_bg_color"] = "Háttérszín",
-        ["tray_text_color"] = "Szövegszín",
-        ["tray_bg_transparent"] = "Átlátszó",
 
         ["key_bindings_header"] = "Billentyű-kiosztás",
         ["key_rog_m5"] = "ROG / M5 gomb",
@@ -586,15 +577,6 @@ public static class Hungarian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Hardverfigyelő",
-        ["monitor_temperature"] = "Hőmérséklet (°C)",
-        ["monitor_fan_speed"] = "Ventilátorsebesség (RPM)",
-        ["monitor_power_load"] = "Teljesítmény és terhelés",
-        ["monitor_gpu_load"] = "GPU terhelés %",
-        ["monitor_gpu_power"] = "GPU teljesítmény W",
-        ["monitor_battery_power"] = "Akkumulátor W",
-        ["monitor_memory"] = "Memóriahasználat (%)",
 
         // AURA MODES
         ["aura_static"] = "Statikus",

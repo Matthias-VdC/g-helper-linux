@@ -73,7 +73,9 @@ public class App : Application
     private static string BuildDgpuStatusHeader()
         => "dGPU: " + (Gpu.GPUModeControl.DgpuRuntimeStatus() ?? "off");
 
-    /// <summary>Refresh the tray dGPU status row. Called from TraySystemMonitor's tick.</summary>
+    private static Avalonia.Threading.DispatcherTimer? _trayStatusTimer;
+
+    /// <summary>Refresh the tray dGPU status row. Called from a 3 s tray timer.</summary>
     public static void RefreshTrayDgpuStatus()
     {
         if (_trayDgpuStatusItem == null)
@@ -735,7 +737,11 @@ public class App : Application
             TrayIconInstance = trayIcon;
             TrayIcon.SetIcons(this, new TrayIcons { trayIcon });
 
-            TraySystemMonitor.Start(trayIcon, () => ToggleMainWindow());
+            // Keep the tray's dGPU status row current.
+            _trayStatusTimer?.Stop();
+            _trayStatusTimer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            _trayStatusTimer.Tick += (_, _) => RefreshTrayDgpuStatus();
+            _trayStatusTimer.Start();
 
             Labels.LanguageChanged += () =>
             {
@@ -789,7 +795,7 @@ public class App : Application
             int mode = Modes.GetCurrent();
             int baseMode = Modes.GetBase(mode);
 
-            TraySystemMonitor.Refresh();
+            RefreshTrayDgpuStatus();
 
             bool bw = AppConfig.IsBWIcon();
 
@@ -884,7 +890,7 @@ public class App : Application
         }
 
         // dGPU runtime PM status row (issue #150). Non-clickable text; the
-        // sysfs read never wakes the card. TraySystemMonitor refreshes it.
+        // sysfs read never wakes the card. A 3 s tray timer refreshes it.
         if (Gpu.GPUModeControl.HasSecondGpu())
         {
             _trayDgpuStatusItem = new NativeMenuItem(BuildDgpuStatusHeader()) { IsEnabled = false };
@@ -1398,7 +1404,7 @@ public class App : Application
     private static void DisposeTrayIcons()
     {
         try
-        { TraySystemMonitor.Stop(); }
+        { _trayStatusTimer?.Stop(); _trayStatusTimer = null; }
         catch { }
         try
         {

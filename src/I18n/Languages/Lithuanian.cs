@@ -210,8 +210,6 @@ public static class Lithuanian
         ["udev_not_installed"] = "udev taisyklės neįdiegtos. Visam funkcionalumui paleiskite install.sh (baterijos riba, ventiliatorių valdymas ir kt.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (tik iGPU)",
         ["tray_gpu_standard"] = "GPU: Standartinis (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimizuotas (automatinis)",
@@ -422,15 +420,8 @@ public static class Lithuanian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Sistemos dėklo piktogramos",
-        ["cpu_temp_tray"] = "Rodyti CPU temperatūrą",
-        ["gpu_temp_tray"] = "Rodyti GPU temperatūrą",
-        ["dgpu_status_tray"] = "Rodyti dGPU būseną",
-        ["dgpu_status_tray_hint"] = "Žalia = aktyvi, pilka = sustabdyta, tuščia = išjungta",
         ["dgpu_monitor"] = "dGPU temperatūros stebėjimas",
         ["dgpu_monitor_hint"] = "Išjunkite, kad dGPU galėtų pereiti į miego režimą (RTD3)",
-        ["tray_bg_color"] = "Fono spalva",
-        ["tray_text_color"] = "Teksto spalva",
-        ["tray_bg_transparent"] = "Skaidri",
 
         ["key_bindings_header"] = "Klavišų susiejimai",
         ["key_rog_m5"] = "ROG / M5 klavišas",
@@ -651,15 +642,6 @@ public static class Lithuanian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Stebėjimas",
-        ["monitor_title"] = "Aparatinės įrangos stebėjimas",
-        ["monitor_temperature"] = "Temperatūra (°C)",
-        ["monitor_fan_speed"] = "Ventiliatoriaus greitis (RPM)",
-        ["monitor_power_load"] = "Galia ir apkrova",
-        ["monitor_gpu_load"] = "GPU apkrova %",
-        ["monitor_gpu_power"] = "GPU galia W",
-        ["monitor_battery_power"] = "Baterija W",
-        ["monitor_memory"] = "Atminties naudojimas (%)",
 
         // AURA MODES
         ["aura_static"] = "Statinis",

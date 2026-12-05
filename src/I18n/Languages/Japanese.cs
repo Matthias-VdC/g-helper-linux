@@ -210,8 +210,6 @@ public static class Japanese
         ["udev_not_installed"] = "udev ルールがインストールされていません。完全な機能（バッテリー制限、ファン制御など）を利用するには install.sh を実行してください",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU のみ)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: 最適化 (自動)",
@@ -360,15 +358,8 @@ public static class Japanese
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "システムトレイアイコン",
-        ["cpu_temp_tray"] = "CPU 温度を表示",
-        ["gpu_temp_tray"] = "GPU 温度を表示",
-        ["dgpu_status_tray"] = "dGPU の状態を表示",
-        ["dgpu_status_tray_hint"] = "緑 = 動作中、グレー = 休止、白抜き = オフ",
         ["dgpu_monitor"] = "dGPU 温度モニタリング",
         ["dgpu_monitor_hint"] = "無効にすると dGPU がランタイムサスペンド (RTD3) に移行します",
-        ["tray_bg_color"] = "背景色",
-        ["tray_text_color"] = "文字色",
-        ["tray_bg_transparent"] = "透明",
 
         ["key_bindings_header"] = "キーバインド",
         ["key_rog_m5"] = "ROG / M5 キー",
@@ -589,15 +580,6 @@ public static class Japanese
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "モニター",
-        ["monitor_title"] = "ハードウェアモニター",
-        ["monitor_temperature"] = "温度 (°C)",
-        ["monitor_fan_speed"] = "ファン速度 (RPM)",
-        ["monitor_power_load"] = "電力と負荷",
-        ["monitor_gpu_load"] = "GPU負荷 %",
-        ["monitor_gpu_power"] = "GPU電力 W",
-        ["monitor_battery_power"] = "バッテリー W",
-        ["monitor_memory"] = "メモリ使用率 (%)",
 
         // AURA MODES
         ["aura_static"] = "スタティック",

@@ -207,8 +207,6 @@ public static class Vietnamese
         ["udev_not_installed"] = "Chưa cài đặt quy tắc udev. Chạy install.sh để có đầy đủ chức năng (giới hạn pin, điều khiển quạt, v.v.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (chỉ iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Tối ưu (tự động)",
@@ -357,15 +355,8 @@ public static class Vietnamese
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Biểu tượng khay hệ thống",
-        ["cpu_temp_tray"] = "Hiển thị nhiệt độ CPU",
-        ["gpu_temp_tray"] = "Hiển thị nhiệt độ GPU",
-        ["dgpu_status_tray"] = "Hiển thị trạng thái dGPU",
-        ["dgpu_status_tray_hint"] = "Xanh = hoạt động, xám = tạm dừng, rỗng = tắt",
         ["dgpu_monitor"] = "Giám sát nhiệt độ dGPU",
         ["dgpu_monitor_hint"] = "Tắt để cho dGPU vào chế độ ngủ (RTD3)",
-        ["tray_bg_color"] = "Màu nền",
-        ["tray_text_color"] = "Màu chữ",
-        ["tray_bg_transparent"] = "Trong suốt",
 
         ["key_bindings_header"] = "Gán phím",
         ["key_rog_m5"] = "Phím ROG / M5",
@@ -586,15 +577,6 @@ public static class Vietnamese
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Giám sát",
-        ["monitor_title"] = "Giám sát phần cứng",
-        ["monitor_temperature"] = "Nhiệt độ (°C)",
-        ["monitor_fan_speed"] = "Tốc độ quạt (RPM)",
-        ["monitor_power_load"] = "Công suất và tải",
-        ["monitor_gpu_load"] = "Tải GPU %",
-        ["monitor_gpu_power"] = "Công suất GPU W",
-        ["monitor_battery_power"] = "Pin W",
-        ["monitor_memory"] = "Mức dùng bộ nhớ (%)",
 
         // AURA MODES
         ["aura_static"] = "Tĩnh",

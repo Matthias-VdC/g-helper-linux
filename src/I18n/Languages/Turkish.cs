@@ -207,8 +207,6 @@ public static class Turkish
         ["udev_not_installed"] = "udev kuralları yüklü değil. Tam işlevsellik için install.sh dosyasını çalıştırın (pil limiti, fan kontrolü vb.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (yalnızca iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimize (otomatik)",
@@ -357,15 +355,8 @@ public static class Turkish
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Sistem Tepsisi Simgeleri",
-        ["cpu_temp_tray"] = "CPU sıcaklığını göster",
-        ["gpu_temp_tray"] = "GPU sıcaklığını göster",
-        ["dgpu_status_tray"] = "dGPU durumunu göster",
-        ["dgpu_status_tray_hint"] = "Yeşil = etkin, gri = askıda, boş = kapalı",
         ["dgpu_monitor"] = "dGPU sıcaklık izleme",
         ["dgpu_monitor_hint"] = "dGPU uyku moduna (RTD3) geçebilmesi için devre dışı bırakın",
-        ["tray_bg_color"] = "Arka plan rengi",
-        ["tray_text_color"] = "Yazı rengi",
-        ["tray_bg_transparent"] = "Şeffaf",
 
         ["key_bindings_header"] = "Tuş Atamaları",
         ["key_rog_m5"] = "ROG / M5 Tuşu",
@@ -586,15 +577,6 @@ public static class Turkish
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitör",
-        ["monitor_title"] = "Donanım Monitörü",
-        ["monitor_temperature"] = "Sıcaklık (°C)",
-        ["monitor_fan_speed"] = "Fan Hızı (RPM)",
-        ["monitor_power_load"] = "Güç ve Yük",
-        ["monitor_gpu_load"] = "GPU Yükü %",
-        ["monitor_gpu_power"] = "GPU Gücü W",
-        ["monitor_battery_power"] = "Pil W",
-        ["monitor_memory"] = "Bellek Kullanımı (%)",
 
         // AURA MODES
         ["aura_static"] = "Statik",

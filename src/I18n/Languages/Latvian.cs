@@ -210,8 +210,6 @@ public static class Latvian
         ["udev_not_installed"] = "udev noteikumi nav instalēti. Pilnai funkcionalitātei palaidiet install.sh (akumulatora ierobežojums, ventilatoru vadība utt.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (tikai iGPU)",
         ["tray_gpu_standard"] = "GPU: Standarta (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimizēts (automātiski)",
@@ -422,15 +420,8 @@ public static class Latvian
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Sistēmas paplātes ikonas",
-        ["cpu_temp_tray"] = "Rādīt CPU temperatūru",
-        ["gpu_temp_tray"] = "Rādīt GPU temperatūru",
-        ["dgpu_status_tray"] = "Rādīt dGPU statusu",
-        ["dgpu_status_tray_hint"] = "Zaļš = aktīvs, pelēks = apturēts, tukšs = izslēgts",
         ["dgpu_monitor"] = "dGPU temperatūras uzraudzība",
         ["dgpu_monitor_hint"] = "Atspējot, lai dGPU varētu pāriet miega režīmā (RTD3)",
-        ["tray_bg_color"] = "Fona krāsa",
-        ["tray_text_color"] = "Teksta krāsa",
-        ["tray_bg_transparent"] = "Caurspīdīgs",
 
         ["key_bindings_header"] = "Taustiņu sasaistes",
         ["key_rog_m5"] = "ROG / M5 taustiņš",
@@ -651,15 +642,6 @@ public static class Latvian
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Pārraugs",
-        ["monitor_title"] = "Aparatūras pārraugs",
-        ["monitor_temperature"] = "Temperatūra (°C)",
-        ["monitor_fan_speed"] = "Ventilatora ātrums (RPM)",
-        ["monitor_power_load"] = "Jauda un slodze",
-        ["monitor_gpu_load"] = "GPU slodze %",
-        ["monitor_gpu_power"] = "GPU jauda W",
-        ["monitor_battery_power"] = "Akumulators W",
-        ["monitor_memory"] = "Atmiņas lietojums (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisks",

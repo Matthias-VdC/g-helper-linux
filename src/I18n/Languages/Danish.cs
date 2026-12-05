@@ -210,8 +210,6 @@ public static class Danish
         ["udev_not_installed"] = "udev-regler er ikke installeret. Kør install.sh for fuld funktionalitet (batterigrænse, blæserstyring osv.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (kun iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimeret (auto)",
@@ -360,15 +358,8 @@ public static class Danish
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Systembakke-ikoner",
-        ["cpu_temp_tray"] = "Vis CPU-temperatur",
-        ["gpu_temp_tray"] = "Vis GPU-temperatur",
-        ["dgpu_status_tray"] = "Vis dGPU-status",
-        ["dgpu_status_tray_hint"] = "Grøn = aktiv, grå = suspenderet, hul = slukket",
         ["dgpu_monitor"] = "dGPU-temperaturovervågning",
         ["dgpu_monitor_hint"] = "Deaktiver for at lade dGPU gå i dvale (RTD3)",
-        ["tray_bg_color"] = "Baggrundsfarve",
-        ["tray_text_color"] = "Tekstfarve",
-        ["tray_bg_transparent"] = "Gennemsigtig",
 
         ["key_bindings_header"] = "Tastebindinger",
         ["key_rog_m5"] = "ROG / M5-tast",
@@ -589,15 +580,6 @@ public static class Danish
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Overvågning",
-        ["monitor_title"] = "Hardwareovervågning",
-        ["monitor_temperature"] = "Temperatur (°C)",
-        ["monitor_fan_speed"] = "Blæserhastighed (RPM)",
-        ["monitor_power_load"] = "Effekt og belastning",
-        ["monitor_gpu_load"] = "GPU-belastning %",
-        ["monitor_gpu_power"] = "GPU-effekt W",
-        ["monitor_battery_power"] = "Batteri W",
-        ["monitor_memory"] = "Hukommelsesforbrug (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisk",

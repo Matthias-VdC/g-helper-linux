@@ -210,8 +210,6 @@ public static class Finnish
         ["udev_not_installed"] = "udev-sääntöjä ei ole asennettu. Suorita install.sh täyden toiminnallisuuden saamiseksi (akun raja, tuuletinhallinta jne.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (vain iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimoitu (auto)",
@@ -360,15 +358,8 @@ public static class Finnish
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Ilmaisinalueen kuvakkeet",
-        ["cpu_temp_tray"] = "Näytä CPU-lämpötila",
-        ["gpu_temp_tray"] = "Näytä GPU-lämpötila",
-        ["dgpu_status_tray"] = "Näytä dGPU-tila",
-        ["dgpu_status_tray_hint"] = "Vihreä = aktiivinen, harmaa = lepotilassa, ontto = pois",
         ["dgpu_monitor"] = "dGPU:n lämpötilavalvonta",
         ["dgpu_monitor_hint"] = "Poista käytöstä, jotta dGPU voi siirtyä lepotilaan (RTD3)",
-        ["tray_bg_color"] = "Taustaväri",
-        ["tray_text_color"] = "Tekstin väri",
-        ["tray_bg_transparent"] = "Läpinäkyvä",
 
         ["key_bindings_header"] = "Näppäinsidokset",
         ["key_rog_m5"] = "ROG / M5 -näppäin",
@@ -589,15 +580,6 @@ public static class Finnish
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Seuranta",
-        ["monitor_title"] = "Laitteiston seuranta",
-        ["monitor_temperature"] = "Lämpötila (°C)",
-        ["monitor_fan_speed"] = "Tuulettimen nopeus (RPM)",
-        ["monitor_power_load"] = "Teho ja kuorma",
-        ["monitor_gpu_load"] = "GPU-kuorma %",
-        ["monitor_gpu_power"] = "GPU-teho W",
-        ["monitor_battery_power"] = "Akku W",
-        ["monitor_memory"] = "Muistin käyttö (%)",
 
         // AURA MODES
         ["aura_static"] = "Staattinen",

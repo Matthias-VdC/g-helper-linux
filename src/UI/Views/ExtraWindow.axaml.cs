@@ -52,7 +52,6 @@ public partial class ExtraWindow : Window
             RefreshGpuBackend();
             RefreshOther();
             RefreshLenovo();
-            RefreshTrayIcons();
             RefreshPower();
             RefreshSystemInfo();
             RefreshAdvanced();
@@ -177,10 +176,6 @@ public partial class ExtraWindow : Window
         checkSkipUpdatePrompt.IsVisible = Helpers.AppUpdate.Enabled;
 
         // System Tray Icons
-        ToolTip.SetTip(btnCpuTrayBg, Labels.Get("tray_bg_color"));
-        ToolTip.SetTip(btnCpuTrayText, Labels.Get("tray_text_color"));
-        ToolTip.SetTip(btnGpuTrayBg, Labels.Get("tray_bg_color"));
-        ToolTip.SetTip(btnGpuTrayText, Labels.Get("tray_text_color"));
 
         // Key Bindings
         labelKeyM4.Text = Labels.Get("key_rog_m5");
@@ -1722,130 +1717,6 @@ public partial class ExtraWindow : Window
         App.UpdateTrayIcon();
     }
 
-    // The GPU row is hidden on iGPU-only systems (no discrete GPU detected).
-
-    /// <summary>Default colors when the user has never set one. CPU=blue, GPU=green.</summary>
-    private const string DefaultCpuBg = "#3AAEEF";
-    private const string DefaultGpuBg = "#06B48A";
-    private const string DefaultTextColor = "#FFFFFF";
-
-    /// <summary>
-    /// Initialize tray-icon panel state from saved config: checkboxes,
-    /// color-swatch button backgrounds, and dGPU-gated row visibility.
-    /// Called once on window load, after <c>InitOther</c> (does not need
-    /// to re-fire on language change since only <see cref="ApplyLabels"/>
-    /// touches text strings).
-    /// </summary>
-    private void RefreshTrayIcons()
-    {
-        // Master toggles
-        checkCpuTrayIcon.IsChecked = Helpers.AppConfig.Is("cpu_tray_enabled");
-        checkCpuTrayTransparent.IsChecked = Helpers.AppConfig.Is("cpu_tray_bg_transparent");
-        checkGpuTrayIcon.IsChecked = Helpers.AppConfig.Is("gpu_tray_enabled");
-        checkGpuTrayTransparent.IsChecked = Helpers.AppConfig.Is("gpu_tray_bg_transparent");
-        checkDgpuTrayIcon.IsChecked = Helpers.AppConfig.Is("dgpu_tray_enabled");
-
-        // Color swatches: button background reflects the saved color so the
-        // user sees the current state at a glance.
-        UpdateSwatch(btnCpuTrayBg, Helpers.AppConfig.GetString("cpu_tray_bg") ?? DefaultCpuBg);
-        UpdateSwatch(btnCpuTrayText, Helpers.AppConfig.GetString("cpu_tray_text") ?? DefaultTextColor);
-        UpdateSwatch(btnGpuTrayBg, Helpers.AppConfig.GetString("gpu_tray_bg") ?? DefaultGpuBg);
-        UpdateSwatch(btnGpuTrayText, Helpers.AppConfig.GetString("gpu_tray_text") ?? DefaultTextColor);
-
-        rowGpuTray.IsVisible = App.GpuModeCtrl?.GetCurrentMode() != Gpu.GpuMode.Eco;
-
-        // dGPU status dot: only where a discrete GPU exists.
-        bool hasDgpu = Gpu.GPUModeControl.HasSecondGpu();
-        rowDgpuTray.IsVisible = hasDgpu;
-
-        // dGPU monitoring toggle
-        checkDgpuMonitor.IsChecked = Helpers.AppConfig.IsNotFalse("dgpu_monitor");
-        rowDgpuMonitor.IsVisible = hasDgpu;
-        labelDgpuTrayHint.IsVisible = hasDgpu;
-    }
-
-    /// <summary>
-    /// Paint a color swatch on a <see cref="Button"/>. Catches malformed
-    /// hex (e.g. config tampering) and falls back to grey rather than
-    /// throwing; the user can re-pick to fix.
-    /// </summary>
-    private static void UpdateSwatch(Button btn, string hex)
-    {
-        try
-        {
-            btn.Background = new SolidColorBrush(Color.Parse(hex));
-        }
-        catch
-        {
-            btn.Background = new SolidColorBrush(Color.Parse("#808080"));
-        }
-    }
-
-    //  CPU temp icon handlers 
-
-    private void CheckCpuTrayIcon_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkCpuTrayIcon.IsChecked ?? false;
-        Helpers.AppConfig.Set("cpu_tray_enabled", on ? 1 : 0);
-        Helpers.TraySystemMonitor.SetCpuIconEnabled(on);
-        Helpers.Logger.WriteLine($"CPU temp tray icon → {on}");
-    }
-
-    private void CheckCpuTrayTransparent_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("cpu_tray_bg_transparent",
-            (checkCpuTrayTransparent.IsChecked ?? false) ? 1 : 0);
-        Helpers.TraySystemMonitor.RefreshIconAppearance();
-    }
-
-    private void BtnCpuTrayBg_Click(object? sender, RoutedEventArgs e)
-    {
-        string current = Helpers.AppConfig.GetString("cpu_tray_bg") ?? DefaultCpuBg;
-        Helpers.ColorPicker.Show(this, current, hex =>
-        {
-            Helpers.AppConfig.Set("cpu_tray_bg", hex);
-            UpdateSwatch(btnCpuTrayBg, hex);
-            Helpers.TraySystemMonitor.RefreshIconAppearance();
-        });
-    }
-
-    private void BtnCpuTrayText_Click(object? sender, RoutedEventArgs e)
-    {
-        string current = Helpers.AppConfig.GetString("cpu_tray_text") ?? DefaultTextColor;
-        Helpers.ColorPicker.Show(this, current, hex =>
-        {
-            Helpers.AppConfig.Set("cpu_tray_text", hex);
-            UpdateSwatch(btnCpuTrayText, hex);
-            Helpers.TraySystemMonitor.RefreshIconAppearance();
-        });
-    }
-
-    //  GPU temp icon handlers (mirrors of CPU) 
-
-    private void CheckGpuTrayIcon_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkGpuTrayIcon.IsChecked ?? false;
-        Helpers.AppConfig.Set("gpu_tray_enabled", on ? 1 : 0);
-        Helpers.TraySystemMonitor.SetGpuIconEnabled(on);
-        Helpers.Logger.WriteLine($"GPU temp tray icon → {on}");
-    }
-
-    private void CheckDgpuTrayIcon_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        bool on = checkDgpuTrayIcon.IsChecked ?? false;
-        Helpers.AppConfig.Set("dgpu_tray_enabled", on ? 1 : 0);
-        Helpers.TraySystemMonitor.SetDgpuIconEnabled(on);
-        Helpers.Logger.WriteLine($"dGPU status tray icon → {on}");
-    }
-
     private void CheckDgpuMonitor_Changed(object? sender, RoutedEventArgs e)
     {
         if (_suppressEvents)
@@ -1853,37 +1724,6 @@ public partial class ExtraWindow : Window
         bool on = checkDgpuMonitor.IsChecked ?? true;
         Helpers.AppConfig.Set("dgpu_monitor", on ? 1 : 0);
         Helpers.Logger.WriteLine($"dGPU monitoring -> {on}");
-    }
-
-    private void CheckGpuTrayTransparent_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents)
-            return;
-        Helpers.AppConfig.Set("gpu_tray_bg_transparent",
-            (checkGpuTrayTransparent.IsChecked ?? false) ? 1 : 0);
-        Helpers.TraySystemMonitor.RefreshIconAppearance();
-    }
-
-    private void BtnGpuTrayBg_Click(object? sender, RoutedEventArgs e)
-    {
-        string current = Helpers.AppConfig.GetString("gpu_tray_bg") ?? DefaultGpuBg;
-        Helpers.ColorPicker.Show(this, current, hex =>
-        {
-            Helpers.AppConfig.Set("gpu_tray_bg", hex);
-            UpdateSwatch(btnGpuTrayBg, hex);
-            Helpers.TraySystemMonitor.RefreshIconAppearance();
-        });
-    }
-
-    private void BtnGpuTrayText_Click(object? sender, RoutedEventArgs e)
-    {
-        string current = Helpers.AppConfig.GetString("gpu_tray_text") ?? DefaultTextColor;
-        Helpers.ColorPicker.Show(this, current, hex =>
-        {
-            Helpers.AppConfig.Set("gpu_tray_text", hex);
-            UpdateSwatch(btnGpuTrayText, hex);
-            Helpers.TraySystemMonitor.RefreshIconAppearance();
-        });
     }
 
     private void CheckClamshell_Changed(object? sender, RoutedEventArgs e)

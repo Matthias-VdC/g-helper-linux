@@ -210,8 +210,6 @@ public static class Thai
         ["udev_not_installed"] = "ยังไม่ได้ติดตั้งกฎ udev เรียกใช้ install.sh เพื่อใช้งานฟีเจอร์ทั้งหมด (จำกัดแบตเตอรี่, ควบคุมพัดลม, ฯลฯ)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU เท่านั้น)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: ปรับแต่งอัตโนมัติ (อัตโนมัติ)",
@@ -360,15 +358,8 @@ public static class Thai
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "ไอคอนซิสเต็มเทรย์",
-        ["cpu_temp_tray"] = "แสดงอุณหภูมิ CPU",
-        ["gpu_temp_tray"] = "แสดงอุณหภูมิ GPU",
-        ["dgpu_status_tray"] = "แสดงสถานะ dGPU",
-        ["dgpu_status_tray_hint"] = "เขียว = ทำงาน, เทา = พัก, กลวง = ปิด",
         ["dgpu_monitor"] = "การตรวจสอบอุณหภูมิ dGPU",
         ["dgpu_monitor_hint"] = "ปิดเพื่อให้ dGPU เข้าสู่โหมดพักการทำงาน (RTD3)",
-        ["tray_bg_color"] = "สีพื้นหลัง",
-        ["tray_text_color"] = "สีข้อความ",
-        ["tray_bg_transparent"] = "โปร่งใส",
 
         ["key_bindings_header"] = "การผูกปุ่ม",
         ["key_rog_m5"] = "ปุ่ม ROG / M5",
@@ -589,15 +580,6 @@ public static class Thai
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "มอนิเตอร์",
-        ["monitor_title"] = "ตรวจสอบฮาร์ดแวร์",
-        ["monitor_temperature"] = "อุณหภูมิ (°C)",
-        ["monitor_fan_speed"] = "ความเร็วพัดลม (RPM)",
-        ["monitor_power_load"] = "พลังงานและโหลด",
-        ["monitor_gpu_load"] = "โหลด GPU %",
-        ["monitor_gpu_power"] = "พลังงาน GPU W",
-        ["monitor_battery_power"] = "แบตเตอรี่ W",
-        ["monitor_memory"] = "การใช้หน่วยความจำ (%)",
 
         // AURA MODES
         ["aura_static"] = "คงที่",

@@ -210,8 +210,6 @@ public static class Malay
         ["udev_not_installed"] = "Peraturan udev tidak dipasang. Jalankan install.sh untuk fungsi penuh (had bateri, kawalan kipas, dll.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU sahaja)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Dioptimumkan (auto)",
@@ -422,15 +420,8 @@ public static class Malay
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Ikon dulang sistem",
-        ["cpu_temp_tray"] = "Tunjuk suhu CPU",
-        ["gpu_temp_tray"] = "Tunjuk suhu GPU",
-        ["dgpu_status_tray"] = "Tunjuk status dGPU",
-        ["dgpu_status_tray_hint"] = "Hijau = aktif, kelabu = digantung, kosong = mati",
         ["dgpu_monitor"] = "Pemantauan suhu dGPU",
         ["dgpu_monitor_hint"] = "Nyahaktifkan untuk membenarkan dGPU masuk mod tidur (RTD3)",
-        ["tray_bg_color"] = "Warna latar belakang",
-        ["tray_text_color"] = "Warna teks",
-        ["tray_bg_transparent"] = "Lutsinar",
 
         ["key_bindings_header"] = "Pengikatan kekunci",
         ["key_rog_m5"] = "Kekunci ROG / M5",
@@ -651,15 +642,6 @@ public static class Malay
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Pemantau",
-        ["monitor_title"] = "Pemantau perkakasan",
-        ["monitor_temperature"] = "Suhu (°C)",
-        ["monitor_fan_speed"] = "Kelajuan kipas (RPM)",
-        ["monitor_power_load"] = "Kuasa & Beban",
-        ["monitor_gpu_load"] = "Beban GPU %",
-        ["monitor_gpu_power"] = "Kuasa GPU W",
-        ["monitor_battery_power"] = "Bateri W",
-        ["monitor_memory"] = "Penggunaan Memori (%)",
 
         // AURA MODES
         ["aura_static"] = "Statik",

@@ -210,8 +210,6 @@ public static class Filipino
         ["udev_not_installed"] = "Hindi naka-install ang mga udev rule. Patakbuhin ang install.sh para sa buong functionality (limitasyon ng baterya, kontrol ng fan, atbp.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU lang)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimized (auto)",
@@ -422,15 +420,8 @@ public static class Filipino
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Mga System Tray Icon",
-        ["cpu_temp_tray"] = "Ipakita ang temperatura ng CPU",
-        ["gpu_temp_tray"] = "Ipakita ang temperatura ng GPU",
-        ["dgpu_status_tray"] = "Ipakita ang status ng dGPU",
-        ["dgpu_status_tray_hint"] = "Berde = aktibo, gray = naka-suspend, hungkag = off",
         ["dgpu_monitor"] = "Pagsubaybay sa temperatura ng dGPU",
         ["dgpu_monitor_hint"] = "I-disable para hayaan ang dGPU na mag-suspend (RTD3)",
-        ["tray_bg_color"] = "Kulay ng background",
-        ["tray_text_color"] = "Kulay ng teksto",
-        ["tray_bg_transparent"] = "Transparent",
 
         ["key_bindings_header"] = "Mga Key Binding",
         ["key_rog_m5"] = "ROG / M5 Key",
@@ -651,15 +642,6 @@ public static class Filipino
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Hardware Monitor",
-        ["monitor_temperature"] = "Temperatura (°C)",
-        ["monitor_fan_speed"] = "Bilis ng Fan (RPM)",
-        ["monitor_power_load"] = "Power at Load",
-        ["monitor_gpu_load"] = "GPU Load %",
-        ["monitor_gpu_power"] = "GPU Power W",
-        ["monitor_battery_power"] = "Baterya W",
-        ["monitor_memory"] = "Paggamit ng Memory (%)",
 
         // AURA MODES
         ["aura_static"] = "Static",

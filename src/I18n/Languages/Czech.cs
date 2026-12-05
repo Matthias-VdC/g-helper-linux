@@ -207,8 +207,6 @@ public static class Czech
         ["udev_not_installed"] = "Pravidla udev nejsou nainstalována. Spusťte install.sh pro plnou funkčnost (limit baterie, ovládání ventilátorů atd.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (pouze iGPU)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimalizovaný (auto)",
@@ -357,15 +355,8 @@ public static class Czech
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "Ikony v systémové liště",
-        ["cpu_temp_tray"] = "Zobrazit teplotu CPU",
-        ["gpu_temp_tray"] = "Zobrazit teplotu GPU",
-        ["dgpu_status_tray"] = "Zobrazit stav dGPU",
-        ["dgpu_status_tray_hint"] = "Zelená = aktivní, šedá = pozastavena, obrys = vypnuto",
         ["dgpu_monitor"] = "Sledování teploty dGPU",
         ["dgpu_monitor_hint"] = "Vypnout pro přechod dGPU do režimu spánku (RTD3)",
-        ["tray_bg_color"] = "Barva pozadí",
-        ["tray_text_color"] = "Barva textu",
-        ["tray_bg_transparent"] = "Průhledné",
 
         ["key_bindings_header"] = "Přiřazení kláves",
         ["key_rog_m5"] = "Klávesa ROG / M5",
@@ -586,15 +577,6 @@ public static class Czech
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Monitor hardwaru",
-        ["monitor_temperature"] = "Teplota (°C)",
-        ["monitor_fan_speed"] = "Otáčky ventilátorů (RPM)",
-        ["monitor_power_load"] = "Výkon a zátěž",
-        ["monitor_gpu_load"] = "Zátěž GPU %",
-        ["monitor_gpu_power"] = "Výkon GPU W",
-        ["monitor_battery_power"] = "Baterie W",
-        ["monitor_memory"] = "Využití paměti (%)",
 
         // AURA MODES
         ["aura_static"] = "Statický",

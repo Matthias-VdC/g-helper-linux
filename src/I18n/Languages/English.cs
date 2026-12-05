@@ -212,8 +212,6 @@ public static class English
         ["udev_not_installed"] = "udev rules not installed. Run install.sh for full functionality (battery limit, fan control, etc.)",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU: Eco (iGPU only)",
         ["tray_gpu_standard"] = "GPU: Standard (dGPU)",
         ["tray_gpu_optimized"] = "GPU: Optimized (auto)",
@@ -425,15 +423,8 @@ public static class English
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "System Tray Icons",
-        ["cpu_temp_tray"] = "Show CPU temperature",
-        ["gpu_temp_tray"] = "Show GPU temperature",
-        ["dgpu_status_tray"] = "Show dGPU status",
-        ["dgpu_status_tray_hint"] = "Green = active, gray = suspended, hollow = off",
         ["dgpu_monitor"] = "dGPU temperature monitoring",
         ["dgpu_monitor_hint"] = "Disable to let dGPU enter runtime suspend (RTD3)",
-        ["tray_bg_color"] = "Background color",
-        ["tray_text_color"] = "Text color",
-        ["tray_bg_transparent"] = "Transparent",
 
         ["key_bindings_header"] = "Key Bindings",
         ["key_rog_m5"] = "ROG / M5 Key",
@@ -654,15 +645,6 @@ public static class English
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "Monitor",
-        ["monitor_title"] = "Hardware Monitor",
-        ["monitor_temperature"] = "Temperature (°C)",
-        ["monitor_fan_speed"] = "Fan Speed (RPM)",
-        ["monitor_power_load"] = "Power & Load",
-        ["monitor_gpu_load"] = "GPU Load %",
-        ["monitor_gpu_power"] = "GPU Power W",
-        ["monitor_battery_power"] = "Battery W",
-        ["monitor_memory"] = "Memory Usage (%)",
 
         // AURA MODES
         ["aura_static"] = "Static",

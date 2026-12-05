@@ -210,8 +210,6 @@ public static class ChineseSimplified
         ["udev_not_installed"] = "udev 规则未安装。请运行 install.sh 以获得完整功能（电池限制、风扇控制等）",
 
         // SYSTEM TRAY
-        ["tray_tooltip_cpu"] = "CPU: {0}",
-        ["tray_tooltip_gpu"] = "GPU: {0}",
         ["tray_gpu_eco"] = "GPU：Eco（仅 iGPU）",
         ["tray_gpu_standard"] = "GPU：Standard（dGPU）",
         ["tray_gpu_optimized"] = "GPU：优化（自动）",
@@ -360,15 +358,8 @@ public static class ChineseSimplified
 
         // System Tray Icons (CPU / GPU temp panel in Extra window)
         ["tray_icons_header"] = "系统托盘图标",
-        ["cpu_temp_tray"] = "显示 CPU 温度",
-        ["gpu_temp_tray"] = "显示 GPU 温度",
-        ["dgpu_status_tray"] = "显示 dGPU 状态",
-        ["dgpu_status_tray_hint"] = "绿色 = 活动，灰色 = 挂起，空心 = 关闭",
         ["dgpu_monitor"] = "dGPU 温度监控",
         ["dgpu_monitor_hint"] = "禁用以允许 dGPU 进入运行时挂起 (RTD3)",
-        ["tray_bg_color"] = "背景颜色",
-        ["tray_text_color"] = "文字颜色",
-        ["tray_bg_transparent"] = "透明",
 
         ["key_bindings_header"] = "按键绑定",
         ["key_rog_m5"] = "ROG / M5 键",
@@ -589,15 +580,6 @@ public static class ChineseSimplified
         // ARCADE GAME
 
         // HARDWARE MONITOR
-        ["monitor_button"] = "监控",
-        ["monitor_title"] = "硬件监控",
-        ["monitor_temperature"] = "温度 (°C)",
-        ["monitor_fan_speed"] = "风扇转速 (RPM)",
-        ["monitor_power_load"] = "功率与负载",
-        ["monitor_gpu_load"] = "GPU 负载 %",
-        ["monitor_gpu_power"] = "GPU 功率 W",
-        ["monitor_battery_power"] = "电池 W",
-        ["monitor_memory"] = "内存占用 (%)",
 
         // AURA MODES
         ["aura_static"] = "静态",
