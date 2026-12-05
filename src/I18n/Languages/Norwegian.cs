@@ -50,7 +50,7 @@ public static class Norwegian
 
         // SCREEN
         ["screen_prefix"] = "Bærbar skjerm: {0}Hz",
-        ["screen_prefix_auto"] = "Bærbar skjerm: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Bærbart tastatur",
@@ -70,7 +70,6 @@ public static class Norwegian
 
         // BATTERY
         ["battery_limit_prefix"] = "Ladegrense: {0}%",
-        ["battery_full_once"] = "Lad til 100% én gang",
         ["battery_full_once_hint"] = "Lader til 100% én gang. Grensen på {0}% kommer tilbake ved 100% eller når du kobler fra laderen.",
         ["discharging_watts"] = "Utlading: {0}W",
         ["charging_watts"] = "Lading: {0}W",

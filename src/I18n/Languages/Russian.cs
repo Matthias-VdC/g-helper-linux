@@ -47,7 +47,7 @@ public static class Russian
 
         // SCREEN
         ["screen_prefix"] = "Экран ноутбука: {0}Hz",
-        ["screen_prefix_auto"] = "Экран ноутбука: {0}Hz (Авто)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Клавиатура ноутбука",
@@ -67,7 +67,6 @@ public static class Russian
 
         // BATTERY
         ["battery_limit_prefix"] = "Лимит заряда: {0}%",
-        ["battery_full_once"] = "Зарядить до 100% один раз",
         ["battery_full_once_hint"] = "Разовая зарядка до 100%. Лимит {0}% вернется при 100% или после отключения зарядного устройства.",
         ["discharging_watts"] = "Разряд: {0}W",
         ["charging_watts"] = "Зарядка: {0}W",

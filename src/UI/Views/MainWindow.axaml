@@ -15,6 +15,20 @@
         Icon="avares://ghelper/UI/Assets/favicon.ico">
 
     <Window.Styles>
+        <!-- Windows G-Helper's main window has flat sections on the form
+             background, not cards: drop the panel fill here only. -->
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="6,6,6,10" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
+        <!-- Small header buttons (FN-Lock, one-time 100% charge) -->
+        <Style Selector="Button.ghelper-small">
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="MinWidth" Value="52" />
+        </Style>
         <!-- Active button gets accent border (perf, GPU, screen modes) -->
         <Style Selector="Button.mode-active">
             <Setter Property="BorderBrush" Value="#4CC2FF" />
@@ -172,13 +186,13 @@
                                    Width="18" Height="18"
                                    VerticalAlignment="Center" Margin="0,0,8,0" />
                         <TextBlock Grid.Column="1" x:Name="labelScreen" Classes="header"
-                                   Text="Laptop Screen: 60Hz" VerticalAlignment="Center" />
+                                   Text="Screen: 60Hz" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="2" x:Name="labelMidFan" Classes="label-dim"
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
 
-                    <!-- Screen buttons, equal width -->
-                    <UniformGrid Rows="1" Columns="3" Margin="0,0">
+                    <!-- Screen buttons in Windows' 4-column grid; MiniLED takes the 4th -->
+                    <UniformGrid Rows="1" Columns="4" Margin="0,0">
                         <Button x:Name="buttonScreenAuto" Classes="ghelper"
                                 Margin="0,0,3,0" Click="ButtonScreenAuto_Click"
                                 Height="36">
@@ -190,18 +204,18 @@
                             <TextBlock Text="60Hz" HorizontalAlignment="Center" FontSize="11" />
                         </Button>
                         <Button x:Name="button120Hz" Classes="ghelper"
-                                Margin="3,0,0,0" Click="Button120Hz_Click"
+                                Margin="3,0" Click="Button120Hz_Click"
                                 Height="36">
                             <TextBlock x:Name="labelHighRefresh" Text="120Hz"
                                        HorizontalAlignment="Center" FontSize="11" />
                         </Button>
+                        <!-- MiniLED button, only visible on supported models -->
+                        <Button x:Name="buttonMiniled" Classes="ghelper"
+                                Margin="3,0,0,0" Click="ButtonMiniled_Click"
+                                Height="36" IsVisible="False">
+                            <TextBlock Text="MiniLED" HorizontalAlignment="Center" FontSize="11" />
+                        </Button>
                     </UniformGrid>
-                    <!-- MiniLED button, only visible on supported models -->
-                    <Button x:Name="buttonMiniled" Classes="ghelper"
-                            Margin="0,4,0,0" Click="ButtonMiniled_Click"
-                            Height="36" IsVisible="False">
-                        <TextBlock Text="MiniLED" HorizontalAlignment="Center" FontSize="11" />
-                    </Button>
                 </StackPanel>
             </Border>
 
@@ -259,29 +273,53 @@
                         <TextBlock Grid.Column="2" x:Name="labelBacklight" Classes="label-dim"
                                    Text="" VerticalAlignment="Center"
                                    HorizontalAlignment="Center" />
-                        <Button Grid.Column="4" x:Name="buttonFnLock" Classes="ghelper"
+                        <Button Grid.Column="4" x:Name="buttonFnLock" Classes="ghelper ghelper-small"
                                 Click="ButtonFnLock_Click"
-                                Height="26" Padding="10,0"
-                                MinWidth="78"
                                 VerticalAlignment="Center">
                             <TextBlock x:Name="labelFnLockButton"
                                        Text="FN-Lock"
                                        HorizontalAlignment="Center"
-                                       FontSize="13" FontWeight="SemiBold"
+                                       FontSize="11" FontWeight="SemiBold"
                                        VerticalAlignment="Center" />
                         </Button>
                     </Grid>
 
-                    <!-- Row 1: Backlight cycle + Extra settings. -->
-                    <Grid ColumnDefinitions="*,*" Margin="0,0,0,4">
+                    <!-- Windows row: lighting mode + colours, then Extra. The
+                         Backlight cycle button stands in for the mode combo on
+                         keyboards without Aura RGB. -->
+                    <Grid ColumnDefinitions="2*,*" ColumnSpacing="6">
                         <Button Grid.Column="0" x:Name="buttonKeyboard" Classes="ghelper"
-                                Margin="0,0,3,0" Click="ButtonKeyboard_Click"
+                                Click="ButtonKeyboard_Click"
                                 HorizontalAlignment="Stretch"
                                 Height="36">
                             <TextBlock Text="Backlight" HorizontalAlignment="Center" FontSize="11" />
                         </Button>
+                        <Grid Grid.Column="0" ColumnDefinitions="*,Auto,Auto,Auto" x:Name="panelAura">
+                            <ComboBox x:Name="comboAuraMode" Grid.Column="0"
+                                      Height="36" Margin="0,0,4,0"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="300"
+                                      SelectionChanged="ComboAuraMode_Changed" />
+                            <ComboBox x:Name="comboAuraSpeed" Grid.Column="1"
+                                      Height="36" Width="86" Margin="0,0,4,0"
+                                      MaxDropDownHeight="200"
+                                      SelectionChanged="ComboAuraSpeed_Changed" />
+                            <Button x:Name="buttonColor1" Grid.Column="2"
+                                    Height="36" Width="36" Margin="0,0,4,0"
+                                    Click="ButtonColor1_Click"
+                                    ToolTip.Tip="Primary color"
+                                    Background="#FFFFFF"
+                                    CornerRadius="5" />
+                            <Button x:Name="buttonColor2" Grid.Column="3"
+                                    Height="36" Width="36" Margin="0,0,4,0"
+                                    Click="ButtonColor2_Click"
+                                    ToolTip.Tip="Secondary color"
+                                    Background="#000000"
+                                    IsVisible="False"
+                                    CornerRadius="5" />
+                        </Grid>
                         <Button Grid.Column="1" x:Name="buttonExtra" Classes="ghelper"
-                                Margin="3,0,0,0" Click="ButtonExtra_Click"
+                                Click="ButtonExtra_Click"
                                 HorizontalAlignment="Stretch"
                                 Height="36">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
@@ -289,33 +327,6 @@
                                 <TextBlock Text="Extra" FontSize="11" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                    </Grid>
-
-                    <!-- Row 2: AURA Mode + Speed + Color1 + Color2 -->
-                    <Grid ColumnDefinitions="*,90,44,44" Margin="0,0" x:Name="panelAura">
-                        <ComboBox x:Name="comboAuraMode" Grid.Column="0"
-                                  Height="36" Margin="0,0,4,0"
-                                  HorizontalAlignment="Stretch"
-                                  MaxDropDownHeight="300"
-                                  SelectionChanged="ComboAuraMode_Changed" />
-                        <ComboBox x:Name="comboAuraSpeed" Grid.Column="1"
-                                  Height="36" Margin="2,0"
-                                  HorizontalAlignment="Stretch"
-                                  MaxDropDownHeight="200"
-                                  SelectionChanged="ComboAuraSpeed_Changed" />
-                        <Button x:Name="buttonColor1" Grid.Column="2"
-                                Height="36" Width="36" Margin="2,0"
-                                Click="ButtonColor1_Click"
-                                ToolTip.Tip="Primary color"
-                                Background="#FFFFFF"
-                                CornerRadius="5" />
-                        <Button x:Name="buttonColor2" Grid.Column="3"
-                                Height="36" Width="36" Margin="2,0,0,0"
-                                Click="ButtonColor2_Click"
-                                ToolTip.Tip="Secondary color"
-                                Background="#000000"
-                                IsVisible="False"
-                                CornerRadius="5" />
                     </Grid>
                 </StackPanel>
             </Border>
@@ -370,45 +381,26 @@
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
 
-                    <!-- Battery charge limit slider -->
-                    <Grid ColumnDefinitions="*,50" Margin="2,0,2,4">
+                    <!-- Windows: limit slider with the one-time 100% charge button beside it -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="2,0,2,0">
                         <Slider x:Name="sliderBattery" Grid.Column="0"
                                 Minimum="40" Maximum="100"
                                 Value="100"
                                 TickFrequency="10"
                                 IsSnapToTickEnabled="False"
                                 ValueChanged="SliderBattery_ValueChanged" />
-                        <TextBlock x:Name="labelBatteryLimit" Grid.Column="1"
-                                   Classes="value" Text="100%"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center" />
+                        <Button x:Name="buttonBatteryFull" Grid.Column="1" Classes="ghelper ghelper-small"
+                                VerticalAlignment="Center"
+                                Click="ButtonBatteryFull_Click">
+                            <TextBlock Text="100%" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
                     </Grid>
 
-                    <!-- Quick presets -->
-                    <UniformGrid Rows="1" Columns="3" Margin="0,0">
-                        <Button x:Name="buttonBattery60" Classes="ghelper"
-                                Margin="0,0,3,0" Click="ButtonBattery60_Click"
-                                Height="32">
-                            <TextBlock Text="60%" HorizontalAlignment="Center" FontSize="11" />
-                        </Button>
-                        <Button x:Name="buttonBattery80" Classes="ghelper"
-                                Margin="3,0" Click="ButtonBattery80_Click"
-                                Height="32">
-                            <TextBlock Text="80%" HorizontalAlignment="Center" FontSize="11" />
-                        </Button>
-                        <Button x:Name="buttonBattery100" Classes="ghelper"
-                                Margin="3,0,0,0" Click="ButtonBattery100_Click"
-                                Height="32">
-                            <TextBlock Text="100%" HorizontalAlignment="Center" FontSize="11" />
-                        </Button>
-                    </UniformGrid>
-
-                    <CheckBox x:Name="checkBatteryFull" Content="{i18n:Label battery_full_once}"
-                              Margin="2,6,0,0"
+                    <!-- Kept for code-behind: the button above drives the one-time charge -->
+                    <TextBlock x:Name="labelBatteryLimit" IsVisible="False" Text="" />
+                    <CheckBox x:Name="checkBatteryFull" IsVisible="False"
                               IsCheckedChanged="CheckBatteryFull_Changed" />
-                    <TextBlock x:Name="labelBatteryFullHint" Classes="label-dim"
-                               FontSize="11" TextWrapping="Wrap"
-                               Margin="2,6,2,0" IsVisible="False" />
+                    <TextBlock x:Name="labelBatteryFullHint" IsVisible="False" Text="" />
                 </StackPanel>
             </Border>
 
@@ -447,56 +439,54 @@
                 </Grid>
             </Border>
 
-            <!-- FOOTER -->
-            <Border Classes="panel" Margin="3,4,3,3">
-                <StackPanel Spacing="6">
-                    <!-- Run on Startup + dev launchers + Charge info -->
-                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+            <!-- FOOTER (Windows: Run on Startup + charge, version link, three equal buttons) -->
+            <Border Classes="panel">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
                         <CheckBox Grid.Column="0" x:Name="checkStartup" Content="{i18n:Label run_on_startup}"
                                   IsCheckedChanged="CheckStartup_Changed" />
-                        <Button Grid.Column="1" x:Name="buttonDevPanels" Classes="ghelper"
-                                Content="Dev Panels" FontSize="11" Height="26"
-                                HorizontalAlignment="Left" IsVisible="False"
-                                Click="ButtonDevPanels_Click" />
-                        <Button Grid.Column="2" x:Name="buttonDevWindows" Classes="ghelper"
-                                Content="Dev Windows" FontSize="11" Height="26"
-                                HorizontalAlignment="Left" IsVisible="False"
-                                Click="ButtonDevWindows_Click" />
-                        <TextBlock Grid.Column="3" x:Name="labelChargeFooter" Classes="label-dim"
+                        <TextBlock Grid.Column="1" x:Name="labelChargeFooter" Classes="label-dim"
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
 
-                    <!-- System Info -->
-                    <StackPanel Spacing="2" Margin="0,2,0,4">
-                        <TextBlock x:Name="labelSysModel" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysBios" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysKernel" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysWmi" Classes="label-dim" Text="" />
-                        <TextBlock x:Name="labelSysFeatures" Classes="label-dim" Text=""
-                                   TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="buttonDevPanels" Classes="ghelper"
+                                Content="Dev Panels" FontSize="11" Height="26"
+                                IsVisible="False" Click="ButtonDevPanels_Click" />
+                        <Button x:Name="buttonDevWindows" Classes="ghelper"
+                                Content="Dev Windows" FontSize="11" Height="26"
+                                IsVisible="False" Click="ButtonDevWindows_Click" />
                     </StackPanel>
 
-                    <!-- Version -->
-                    <TextBlock x:Name="labelVersion" Classes="label-dim" Cursor="Hand"
-                               Text="G-Helper Linux v1.0.0" FontSize="12" Margin="0,0,0,6" />
+                    <!-- System info: shown in Extra, kept here for code-behind -->
+                    <StackPanel IsVisible="False">
+                        <TextBlock x:Name="labelSysModel" Text="" />
+                        <TextBlock x:Name="labelSysBios" Text="" />
+                        <TextBlock x:Name="labelSysKernel" Text="" />
+                        <TextBlock x:Name="labelSysWmi" Text="" />
+                        <TextBlock x:Name="labelSysFeatures" Text="" />
+                    </StackPanel>
 
-                    <!-- Donate + Updates + Quit -->
-                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                        <Button Grid.Column="0" x:Name="buttonDonate" Classes="ghelper"
-                                Margin="0,0,6,0" Height="32"
+                    <TextBlock x:Name="labelVersion" Classes="label-dim" Cursor="Hand"
+                               TextDecorations="Underline"
+                               Text="Version: 1.0.0" FontSize="12" />
+
+                    <UniformGrid Rows="1" Columns="3" ColumnSpacing="6">
+                        <Button x:Name="buttonDonate" Classes="ghelper"
+                                Height="32"
                                 Click="ButtonDonate_Click">
                             <TextBlock Text="{i18n:Label donate}" FontSize="11"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Button>
-                        <Button Grid.Column="2" x:Name="buttonUpdates" Classes="ghelper"
-                                Margin="0,0,4,0" Height="32"
+                        <Button x:Name="buttonUpdates" Classes="ghelper"
+                                Height="32"
                                 Click="ButtonUpdates_Click">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
                                 <ctrl:Icon IconName="package" Width="14" Height="14" VerticalAlignment="Center" />
                                 <TextBlock Text="Updates" FontSize="11" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Column="3" x:Name="buttonQuit" Classes="ghelper"
+                        <Button x:Name="buttonQuit" Classes="ghelper"
                                 Height="32"
                                 Click="ButtonQuit_Click">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
@@ -504,7 +494,7 @@
                                 <TextBlock Text="Quit" FontSize="11" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                    </Grid>
+                    </UniformGrid>
                 </StackPanel>
             </Border>
 

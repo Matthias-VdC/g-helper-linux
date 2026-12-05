@@ -47,7 +47,7 @@ public static class Hungarian
 
         // SCREEN
         ["screen_prefix"] = "Laptop képernyő: {0}Hz",
-        ["screen_prefix_auto"] = "Laptop képernyő: {0}Hz (Auto)",
+        ["overdrive"] = "Túlhajtás",
 
         // KEYBOARD
         ["keyboard_header"] = "Laptop billentyűzet",
@@ -67,7 +67,6 @@ public static class Hungarian
 
         // BATTERY
         ["battery_limit_prefix"] = "Akkumulátor töltési korlát: {0}%",
-        ["battery_full_once"] = "Egyszeri töltés 100%-ra",
         ["battery_full_once_hint"] = "Egyszeri töltés 100%-ra. A(z) {0}%-os korlát 100%-nál vagy a töltő kihúzásakor visszaáll.",
         ["discharging_watts"] = "Merülés: {0}W",
         ["charging_watts"] = "Töltés: {0}W",

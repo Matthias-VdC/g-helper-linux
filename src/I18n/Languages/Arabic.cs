@@ -50,7 +50,7 @@ public static class Arabic
 
         // SCREEN
         ["screen_prefix"] = "شاشة الحاسوب المحمول: {0}Hz",
-        ["screen_prefix_auto"] = "شاشة الحاسوب المحمول: {0}Hz (تلقائي)",
+        ["overdrive"] = "تسريع",
 
         // KEYBOARD
         ["keyboard_header"] = "لوحة مفاتيح الحاسوب المحمول",
@@ -70,7 +70,6 @@ public static class Arabic
 
         // BATTERY
         ["battery_limit_prefix"] = "حد شحن البطارية: {0}%",
-        ["battery_full_once"] = "الشحن حتى 100% مرة واحدة",
         ["battery_full_once_hint"] = "يتم الشحن حتى 100% مرة واحدة. يعود حد {0}% عند 100% أو عند فصل الشاحن.",
         ["discharging_watts"] = "تفريغ: {0}W",
         ["charging_watts"] = "شحن: {0}W",

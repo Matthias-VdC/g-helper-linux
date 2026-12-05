@@ -50,7 +50,7 @@ public static class Thai
 
         // SCREEN
         ["screen_prefix"] = "หน้าจอแล็ปท็อป: {0}Hz",
-        ["screen_prefix_auto"] = "หน้าจอแล็ปท็อป: {0}Hz (อัตโนมัติ)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "แป้นพิมพ์แล็ปท็อป",
@@ -70,7 +70,6 @@ public static class Thai
 
         // BATTERY
         ["battery_limit_prefix"] = "ขีดจำกัดการชาร์จแบตเตอรี่: {0}%",
-        ["battery_full_once"] = "ชาร์จถึง 100% หนึ่งครั้ง",
         ["battery_full_once_hint"] = "กำลังชาร์จถึง 100% หนึ่งครั้ง ขีดจำกัด {0}% จะกลับมาเมื่อถึง 100% หรือเมื่อถอดที่ชาร์จ",
         ["discharging_watts"] = "กำลังคายประจุ: {0}W",
         ["charging_watts"] = "กำลังชาร์จ: {0}W",

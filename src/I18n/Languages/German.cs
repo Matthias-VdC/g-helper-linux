@@ -47,7 +47,7 @@ public static class German
 
         // SCREEN
         ["screen_prefix"] = "Laptop-Bildschirm: {0}Hz",
-        ["screen_prefix_auto"] = "Laptop-Bildschirm: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Laptop-Tastatur",
@@ -67,7 +67,6 @@ public static class German
 
         // BATTERY
         ["battery_limit_prefix"] = "Akku-Ladelimit: {0}%",
-        ["battery_full_once"] = "Einmal auf 100% laden",
         ["battery_full_once_hint"] = "Lädt einmal auf 100%. Das {0}%-Limit gilt wieder bei 100% oder wenn du das Ladegerät trennst.",
         ["discharging_watts"] = "Entladung: {0}W",
         ["charging_watts"] = "Laden: {0}W",

@@ -47,7 +47,7 @@ public static class Czech
 
         // SCREEN
         ["screen_prefix"] = "Displej notebooku: {0}Hz",
-        ["screen_prefix_auto"] = "Displej notebooku: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Klávesnice notebooku",
@@ -67,7 +67,6 @@ public static class Czech
 
         // BATTERY
         ["battery_limit_prefix"] = "Limit nabíjení baterie: {0}%",
-        ["battery_full_once"] = "Jednou nabít na 100%",
         ["battery_full_once_hint"] = "Jednorázové nabíjení na 100%. Limit {0}% se vrátí při 100% nebo po odpojení nabíječky.",
         ["discharging_watts"] = "Vybíjení: {0}W",
         ["charging_watts"] = "Nabíjení: {0}W",

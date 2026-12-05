@@ -47,7 +47,7 @@ public static class French
 
         // SCREEN
         ["screen_prefix"] = "Écran du portable : {0}Hz",
-        ["screen_prefix_auto"] = "Écran du portable : {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Clavier du portable",
@@ -67,7 +67,6 @@ public static class French
 
         // BATTERY
         ["battery_limit_prefix"] = "Limite de charge : {0}%",
-        ["battery_full_once"] = "Charger à 100% une fois",
         ["battery_full_once_hint"] = "Charge à 100% une seule fois. La limite de {0}% revient à 100% ou quand vous débranchez le chargeur.",
         ["discharging_watts"] = "Décharge : {0}W",
         ["charging_watts"] = "Charge : {0}W",

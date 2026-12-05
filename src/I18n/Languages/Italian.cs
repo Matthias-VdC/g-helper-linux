@@ -47,7 +47,7 @@ public static class Italian
 
         // SCREEN
         ["screen_prefix"] = "Schermo portatile: {0}Hz",
-        ["screen_prefix_auto"] = "Schermo portatile: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Tastiera del portatile",
@@ -67,7 +67,6 @@ public static class Italian
 
         // BATTERY
         ["battery_limit_prefix"] = "Limite di carica: {0}%",
-        ["battery_full_once"] = "Carica al 100% una volta",
         ["battery_full_once_hint"] = "Carica al 100% una sola volta. Il limite del {0}% torna al 100% o quando scolleghi il caricatore.",
         ["discharging_watts"] = "Scaricamento: {0}W",
         ["charging_watts"] = "In carica: {0}W",

@@ -50,7 +50,7 @@ public static class Slovenian
 
         // SCREEN
         ["screen_prefix"] = "Zaslon prenosnika: {0} Hz",
-        ["screen_prefix_auto"] = "Zaslon prenosnika: {0} Hz (Samodejno)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Tipkovnica prenosnika",
@@ -70,7 +70,6 @@ public static class Slovenian
 
         // BATTERY
         ["battery_limit_prefix"] = "Omejitev polnjenja baterije: {0} %",
-        ["battery_full_once"] = "Enkrat napolni do 100%",
         ["battery_full_once_hint"] = "Enkratno polnjenje do 100%. Omejitev {0} % se vrne pri 100% ali ko izklopite polnilnik.",
         ["discharging_watts"] = "Praznjenje: {0} W",
         ["charging_watts"] = "Polnjenje: {0} W",

@@ -50,7 +50,7 @@ public static class Finnish
 
         // SCREEN
         ["screen_prefix"] = "Kannettavan näyttö: {0}Hz",
-        ["screen_prefix_auto"] = "Kannettavan näyttö: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Kannettavan näppäimistö",
@@ -70,7 +70,6 @@ public static class Finnish
 
         // BATTERY
         ["battery_limit_prefix"] = "Akun latausraja: {0}%",
-        ["battery_full_once"] = "Lataa kerran 100 %:iin",
         ["battery_full_once_hint"] = "Ladataan kerran 100 %:iin. {0} %:n raja palaa 100 %:ssa tai kun irrotat laturin.",
         ["discharging_watts"] = "Purkaa: {0}W",
         ["charging_watts"] = "Lataa: {0}W",

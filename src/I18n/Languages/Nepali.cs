@@ -50,7 +50,7 @@ public static class Nepali
 
         // SCREEN
         ["screen_prefix"] = "ल्यापटप स्क्रिन: {0} Hz",
-        ["screen_prefix_auto"] = "ल्यापटप स्क्रिन: {0} Hz (स्वतः)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "ल्यापटप किबोर्ड",
@@ -70,7 +70,6 @@ public static class Nepali
 
         // BATTERY
         ["battery_limit_prefix"] = "ब्याट्री चार्ज सीमा: {0} %",
-        ["battery_full_once"] = "एक पटक 100% सम्म चार्ज गर्नुहोस्",
         ["battery_full_once_hint"] = "एक पटक 100% सम्म चार्ज हुँदैछ। 100% पुगेपछि वा चार्जर निकालेपछि {0}% सीमा फर्किन्छ।",
         ["discharging_watts"] = "डिस्चार्ज हुँदै: {0} W",
         ["charging_watts"] = "चार्ज हुँदै: {0} W",

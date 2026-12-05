@@ -47,7 +47,7 @@ public static class Polish
 
         // SCREEN
         ["screen_prefix"] = "Ekran laptopa: {0}Hz",
-        ["screen_prefix_auto"] = "Ekran laptopa: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Klawiatura laptopa",
@@ -67,7 +67,6 @@ public static class Polish
 
         // BATTERY
         ["battery_limit_prefix"] = "Limit ładowania baterii: {0}%",
-        ["battery_full_once"] = "Naładuj do 100% jeden raz",
         ["battery_full_once_hint"] = "Jednorazowe ładowanie do 100%. Limit {0}% wraca przy 100% lub po odłączeniu ładowarki.",
         ["discharging_watts"] = "Rozładowywanie: {0}W",
         ["charging_watts"] = "Ładowanie: {0}W",

@@ -50,7 +50,7 @@ public static class Hindi
 
         // SCREEN
         ["screen_prefix"] = "लैपटॉप स्क्रीन: {0} Hz",
-        ["screen_prefix_auto"] = "लैपटॉप स्क्रीन: {0} Hz (ऑटो)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "लैपटॉप कीबोर्ड",
@@ -70,7 +70,6 @@ public static class Hindi
 
         // BATTERY
         ["battery_limit_prefix"] = "बैटरी चार्ज सीमा: {0} %",
-        ["battery_full_once"] = "एक बार 100% तक चार्ज करें",
         ["battery_full_once_hint"] = "एक बार 100% तक चार्ज हो रहा है। 100% पर या चार्जर निकालने पर {0}% सीमा वापस आ जाएगी।",
         ["discharging_watts"] = "डिस्चार्ज हो रहा है: {0} W",
         ["charging_watts"] = "चार्ज हो रहा है: {0} W",

@@ -47,7 +47,7 @@ public static class PortugueseBR
 
         // SCREEN
         ["screen_prefix"] = "Tela do notebook: {0}Hz",
-        ["screen_prefix_auto"] = "Tela do notebook: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Teclado do notebook",
@@ -67,7 +67,6 @@ public static class PortugueseBR
 
         // BATTERY
         ["battery_limit_prefix"] = "Limite de carga: {0}%",
-        ["battery_full_once"] = "Carregar até 100% uma vez",
         ["battery_full_once_hint"] = "Carregando até 100% uma vez. O limite de {0}% volta em 100% ou quando você desconectar o carregador.",
         ["discharging_watts"] = "Descarregando: {0}W",
         ["charging_watts"] = "Carregando: {0}W",

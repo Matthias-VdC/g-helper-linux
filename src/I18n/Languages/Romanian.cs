@@ -47,7 +47,7 @@ public static class Romanian
 
         // SCREEN
         ["screen_prefix"] = "Ecran laptop: {0}Hz",
-        ["screen_prefix_auto"] = "Ecran laptop: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Tastatura laptopului",
@@ -67,7 +67,6 @@ public static class Romanian
 
         // BATTERY
         ["battery_limit_prefix"] = "Limită încărcare baterie: {0}%",
-        ["battery_full_once"] = "Încarcă o dată până la 100%",
         ["battery_full_once_hint"] = "Încărcare unică până la 100%. Limita de {0}% revine la 100% sau când deconectezi încărcătorul.",
         ["discharging_watts"] = "Descărcare: {0}W",
         ["charging_watts"] = "Încărcare: {0}W",

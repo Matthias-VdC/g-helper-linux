@@ -50,7 +50,7 @@ public static class ChineseSimplified
 
         // SCREEN
         ["screen_prefix"] = "笔记本屏幕：{0}Hz",
-        ["screen_prefix_auto"] = "笔记本屏幕：{0}Hz（自动）",
+        ["overdrive"] = "超频",
 
         // KEYBOARD
         ["keyboard_header"] = "笔记本键盘",
@@ -70,7 +70,6 @@ public static class ChineseSimplified
 
         // BATTERY
         ["battery_limit_prefix"] = "电池充电限制：{0}%",
-        ["battery_full_once"] = "一次性充电到 100%",
         ["battery_full_once_hint"] = "正在一次性充电到 100%。充满或拔下充电器后，{0}% 的限制会恢复。",
         ["discharging_watts"] = "放电中：{0}W",
         ["charging_watts"] = "充电中：{0}W",

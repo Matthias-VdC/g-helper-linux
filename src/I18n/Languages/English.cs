@@ -20,7 +20,7 @@ public static class English
         ["loading"] = "Loading...",
         ["checking"] = "Checking...",
         ["n_a"] = "N/A",
-        ["donate"] = "Support",
+        ["donate"] = "Donate",
         ["updates"] = "Updates",
         ["quit"] = "Quit",
         ["settings"] = "Settings",
@@ -51,8 +51,8 @@ public static class English
         ["mid_fan_info"] = "Mid Fan: {0}",
 
         // SCREEN
-        ["screen_prefix"] = "Laptop Screen: {0}Hz",
-        ["screen_prefix_auto"] = "Laptop Screen: {0}Hz (Auto)",
+        ["screen_prefix"] = "Screen: {0}Hz",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Laptop Keyboard",
@@ -72,7 +72,6 @@ public static class English
 
         // BATTERY
         ["battery_limit_prefix"] = "Battery Charge Limit: {0}%",
-        ["battery_full_once"] = "Charge to 100% once",
         ["battery_full_once_hint"] = "Charging to 100% once. The {0}% limit comes back at 100% or when you unplug.",
         ["discharging_watts"] = "Discharging: {0}W",
         ["charging_watts"] = "Charging: {0}W",
@@ -83,7 +82,7 @@ public static class English
         ["run_on_startup"] = "Run on Startup",
         ["unknown_asus"] = "Unknown ASUS",
         ["title_prefix"] = "G-Helper - {0}",
-        ["version_prefix"] = "v{0} - {1}",
+        ["version_prefix"] = "Version: {0}",
         ["model_prefix"] = "Model: {0}",
         ["bios_prefix"] = "BIOS: {0}",
         ["kernel_prefix"] = "Kernel: {0}",

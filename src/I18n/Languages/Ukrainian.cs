@@ -47,7 +47,7 @@ public static class Ukrainian
 
         // SCREEN
         ["screen_prefix"] = "Екран ноутбука: {0}Hz",
-        ["screen_prefix_auto"] = "Екран ноутбука: {0}Hz (Авто)",
+        ["overdrive"] = "Овердрайв",
 
         // KEYBOARD
         ["keyboard_header"] = "Клавіатура ноутбука",
@@ -67,7 +67,6 @@ public static class Ukrainian
 
         // BATTERY
         ["battery_limit_prefix"] = "Ліміт заряду батареї: {0}%",
-        ["battery_full_once"] = "Зарядити до 100% один раз",
         ["battery_full_once_hint"] = "Разове заряджання до 100%. Ліміт {0}% повернеться при 100% або після відключення зарядного пристрою.",
         ["discharging_watts"] = "Розрядка: {0}W",
         ["charging_watts"] = "Зарядка: {0}W",

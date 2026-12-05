@@ -50,7 +50,7 @@ public static class Serbian
 
         // SCREEN
         ["screen_prefix"] = "Екран лаптопа: {0}Hz",
-        ["screen_prefix_auto"] = "Екран лаптопа: {0}Hz (Ауто)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Тастатура лаптопа",
@@ -70,7 +70,6 @@ public static class Serbian
 
         // BATTERY
         ["battery_limit_prefix"] = "Ограничење пуњења: {0}%",
-        ["battery_full_once"] = "Напуни до 100% једном",
         ["battery_full_once_hint"] = "Једнократно пуњење до 100%. Ограничење од {0}% се враћа на 100% или када искључите пуњач.",
         ["discharging_watts"] = "Пражњење: {0}W",
         ["charging_watts"] = "Пуњење: {0}W",

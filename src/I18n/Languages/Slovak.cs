@@ -50,7 +50,7 @@ public static class Slovak
 
         // SCREEN
         ["screen_prefix"] = "Obrazovka notebooku: {0} Hz",
-        ["screen_prefix_auto"] = "Obrazovka notebooku: {0} Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Klávesnica notebooku",
@@ -70,7 +70,6 @@ public static class Slovak
 
         // BATTERY
         ["battery_limit_prefix"] = "Limit nabíjania batérie: {0} %",
-        ["battery_full_once"] = "Raz nabiť na 100%",
         ["battery_full_once_hint"] = "Jednorazové nabíjanie na 100%. Limit {0} % sa vráti pri 100% alebo po odpojení nabíjačky.",
         ["discharging_watts"] = "Vybíjanie: {0} W",
         ["charging_watts"] = "Nabíjanie: {0} W",

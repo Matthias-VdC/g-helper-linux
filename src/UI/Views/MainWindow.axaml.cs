@@ -1265,14 +1265,19 @@ public partial class MainWindow : Window
         int maxHz = rates.Count > 0 ? rates[0] : 120;
         bool isAuto = Helpers.AppConfig.Is("screen_auto");
 
+        // Windows: "Screen: 240Hz + Overdrive", and "240Hz + OD" on the
+        // max-rate button when the panel supports overdrive.
+        bool odSupported = App.Wmi?.IsFeatureSupported(AsusAttributes.PanelOd) ?? false;
+        bool odOn = odSupported && (App.Wmi?.GetPanelOverdrive() ?? false);
         if (hz > 0)
         {
-            labelScreen.Text = Labels.Format(isAuto ? "screen_prefix_auto" : "screen_prefix", hz);
+            labelScreen.Text = Labels.Format("screen_prefix", hz)
+                + (odOn ? " + " + Labels.Get("overdrive") : "");
             labelScreenHz.Text = $"{hz} Hz";
         }
 
         // Update max refresh button label
-        labelHighRefresh.Text = $"{maxHz}Hz";
+        labelHighRefresh.Text = $"{maxHz}Hz" + (odSupported ? " + OD" : "");
 
         // Highlight active button
         SetButtonActive(buttonScreenAuto, isAuto);
@@ -1415,12 +1420,14 @@ public partial class MainWindow : Window
         if (!_auraHardwareInitialized)
         {
             panelAura.IsVisible = Helpers.AppConfig.Is("show_aura_dev");
+            buttonKeyboard.IsVisible = !panelAura.IsVisible;
             return;
         }
 
         // Hardware init already ran; this is a cache-hit availability check.
         bool hasAura = InitAuraHardware();
         panelAura.IsVisible = hasAura || Helpers.AppConfig.Is("show_aura_dev");
+        buttonKeyboard.IsVisible = !panelAura.IsVisible;
         if (!hasAura)
             return;
 
@@ -1721,8 +1728,12 @@ public partial class MainWindow : Window
         _updatingBatteryFull = true;
         checkBatteryFull.IsChecked = full;
         _updatingBatteryFull = false;
-        labelBatteryFullHint.IsVisible = full;
+        labelBatteryFullHint.IsVisible = false;
         labelBatteryFullHint.Text = Labels.Format("battery_full_once_hint", limit);
+        // Windows: the "100%" button next to the slider lights up while a
+        // one-time full charge is active.
+        buttonBatteryFull.Classes.Set("fnlock-on", full);
+        ToolTip.SetTip(buttonBatteryFull, Labels.Format("battery_full_once_hint", limit));
 
         // Show discharge/charge rate in battery section header (right side)
         // and charge percentage in footer ("Charge: 71.5%").
@@ -1800,31 +1811,6 @@ public partial class MainWindow : Window
         });
     }
 
-    private void SetBatteryLimit(int percent)
-    {
-        _batteryDebounce?.Stop();
-        int actual = Battery.BatteryControl.SetBatteryChargeLimit(percent);
-        _updatingBatterySlider = true;
-        sliderBattery.Value = actual;
-        _updatingBatterySlider = false;
-        RefreshBattery();
-    }
-
-    private void ButtonBattery60_Click(object? sender, RoutedEventArgs e)
-    {
-        SetBatteryLimit(60);
-    }
-
-    private void ButtonBattery80_Click(object? sender, RoutedEventArgs e)
-    {
-        SetBatteryLimit(80);
-    }
-
-    private void ButtonBattery100_Click(object? sender, RoutedEventArgs e)
-    {
-        SetBatteryLimit(100);
-    }
-
     private bool _updatingBatteryFull;
 
     private void CheckBatteryFull_Changed(object? sender, RoutedEventArgs e)
@@ -1832,6 +1818,12 @@ public partial class MainWindow : Window
         if (_updatingBatteryFull)
             return;
 
+        Battery.BatteryControl.ToggleBatteryLimitFull();
+        RefreshBattery();
+    }
+
+    private void ButtonBatteryFull_Click(object? sender, RoutedEventArgs e)
+    {
         Battery.BatteryControl.ToggleBatteryLimitFull();
         RefreshBattery();
     }

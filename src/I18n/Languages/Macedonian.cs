@@ -50,7 +50,7 @@ public static class Macedonian
 
         // SCREEN
         ["screen_prefix"] = "Екран на лаптоп: {0}Hz",
-        ["screen_prefix_auto"] = "Екран на лаптоп: {0}Hz (Авто)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Тастатура на лаптоп",
@@ -70,7 +70,6 @@ public static class Macedonian
 
         // BATTERY
         ["battery_limit_prefix"] = "Ограничување на полнење: {0}%",
-        ["battery_full_once"] = "Полни до 100% еднаш",
         ["battery_full_once_hint"] = "Еднократно полнење до 100%. Ограничувањето од {0}% се враќа на 100% или кога ќе го исклучите полначот.",
         ["discharging_watts"] = "Празнење: {0}W",
         ["charging_watts"] = "Полнење: {0}W",

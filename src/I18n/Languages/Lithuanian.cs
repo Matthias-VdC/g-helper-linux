@@ -50,7 +50,7 @@ public static class Lithuanian
 
         // SCREEN
         ["screen_prefix"] = "Nešiojamojo kompiuterio ekranas: {0} Hz",
-        ["screen_prefix_auto"] = "Nešiojamojo kompiuterio ekranas: {0} Hz (Automatinis)",
+        ["overdrive"] = "Pikselių spartinimas",
 
         // KEYBOARD
         ["keyboard_header"] = "Nešiojamojo kompiuterio klaviatūra",
@@ -70,7 +70,6 @@ public static class Lithuanian
 
         // BATTERY
         ["battery_limit_prefix"] = "Baterijos įkrovimo riba: {0} %",
-        ["battery_full_once"] = "Vieną kartą įkrauti iki 100%",
         ["battery_full_once_hint"] = "Vienkartinis įkrovimas iki 100%. {0} % riba grįžta pasiekus 100% arba atjungus įkroviklį.",
         ["discharging_watts"] = "Iškrovimas: {0} W",
         ["charging_watts"] = "Įkrovimas: {0} W",

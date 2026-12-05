@@ -50,7 +50,7 @@ public static class Greek
 
         // SCREEN
         ["screen_prefix"] = "Οθόνη φορητού: {0}Hz",
-        ["screen_prefix_auto"] = "Οθόνη φορητού: {0}Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Πληκτρολόγιο φορητού",
@@ -70,7 +70,6 @@ public static class Greek
 
         // BATTERY
         ["battery_limit_prefix"] = "Όριο φόρτισης μπαταρίας: {0}%",
-        ["battery_full_once"] = "Φόρτιση έως 100% μία φορά",
         ["battery_full_once_hint"] = "Φόρτιση έως 100% μία φορά. Το όριο {0}% επανέρχεται στο 100% ή όταν αποσυνδέσετε τον φορτιστή.",
         ["discharging_watts"] = "Εκφόρτιση: {0}W",
         ["charging_watts"] = "Φόρτιση: {0}W",

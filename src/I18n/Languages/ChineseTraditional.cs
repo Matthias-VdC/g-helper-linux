@@ -50,7 +50,7 @@ public static class ChineseTraditional
 
         // SCREEN
         ["screen_prefix"] = "筆電螢幕：{0}Hz",
-        ["screen_prefix_auto"] = "筆電螢幕：{0}Hz（自動）",
+        ["overdrive"] = "OD",
 
         // KEYBOARD
         ["keyboard_header"] = "筆電鍵盤",
@@ -70,7 +70,6 @@ public static class ChineseTraditional
 
         // BATTERY
         ["battery_limit_prefix"] = "電池充電限制：{0}%",
-        ["battery_full_once"] = "一次性充電到 100%",
         ["battery_full_once_hint"] = "正在一次性充電到 100%。充滿或拔除充電器後，{0}% 的限制會恢復。",
         ["discharging_watts"] = "放電中：{0}W",
         ["charging_watts"] = "充電中：{0}W",

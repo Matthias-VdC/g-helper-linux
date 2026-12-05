@@ -50,7 +50,7 @@ public static class Malay
 
         // SCREEN
         ["screen_prefix"] = "Skrin komputer riba: {0} Hz",
-        ["screen_prefix_auto"] = "Skrin komputer riba: {0} Hz (Auto)",
+        ["overdrive"] = "Overdrive",
 
         // KEYBOARD
         ["keyboard_header"] = "Papan kekunci komputer riba",
@@ -70,7 +70,6 @@ public static class Malay
 
         // BATTERY
         ["battery_limit_prefix"] = "Had cas bateri: {0} %",
-        ["battery_full_once"] = "Cas hingga 100% sekali",
         ["battery_full_once_hint"] = "Mengecas hingga 100% sekali. Had {0}% kembali pada 100% atau apabila anda mencabut pengecas.",
         ["discharging_watts"] = "Menyahcas: {0} W",
         ["charging_watts"] = "Mengecas: {0} W",

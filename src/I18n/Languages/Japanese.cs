@@ -50,7 +50,7 @@ public static class Japanese
 
         // SCREEN
         ["screen_prefix"] = "ノートPC画面: {0}Hz",
-        ["screen_prefix_auto"] = "ノートPC画面: {0}Hz (自動)",
+        ["overdrive"] = "オーバードライブ",
 
         // KEYBOARD
         ["keyboard_header"] = "ノートPCキーボード",
@@ -70,7 +70,6 @@ public static class Japanese
 
         // BATTERY
         ["battery_limit_prefix"] = "バッテリー充電制限: {0}%",
-        ["battery_full_once"] = "一度だけ 100% まで充電",
         ["battery_full_once_hint"] = "一度だけ 100% まで充電中です。100% に達するか充電器を外すと、{0}% の制限に戻ります。",
         ["discharging_watts"] = "放電中: {0}W",
         ["charging_watts"] = "充電中: {0}W",
