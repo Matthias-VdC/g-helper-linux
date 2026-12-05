@@ -58,6 +58,12 @@ public static class AppUpdateTests
         Console.WriteLine();
         Console.WriteLine("--- AppUpdate ---");
 
+        Harness.Scenario("AppUpdate_DisabledInFork", _ =>
+        {
+            // The fork must never offer upstream's binary as an update.
+            Harness.Assert(!AppUpdate.Enabled, "self-update is off in the fork");
+        });
+
         Harness.Scenario("AppUpdate_BetaChannel_OffByDefault", _ =>
         {
             Harness.Assert(!AppUpdate.BetaChannel, "off on a config without the key");

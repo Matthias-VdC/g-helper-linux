@@ -569,10 +569,12 @@ public partial class UpdatesWindow : Window
 
         // Check for G-Helper Linux self-update
         panelSelfUpdate.Children.Clear();
+        labelGHelperSection.IsVisible = borderSelfUpdate.IsVisible = Helpers.AppUpdate.Enabled;
         panelSelfUpdate.Children.Add(labelSelfUpdateStatus);
         labelSelfUpdateStatus.Text = Labels.Get("checking_updates");
         labelSelfUpdateStatus.Foreground = ColorDim;
-        Task.Run(async () => await CheckSelfUpdateAsync());
+        if (Helpers.AppUpdate.Enabled)
+            Task.Run(async () => await CheckSelfUpdateAsync());
 
         if (isLenovo)
         {
@@ -1421,7 +1423,7 @@ public partial class UpdatesWindow : Window
 
     public static void CheckForUpdateAtStartup(Window owner)
     {
-        if (Helpers.AppConfig.Is("skip_update_prompt"))
+        if (!Helpers.AppUpdate.Enabled || Helpers.AppConfig.Is("skip_update_prompt"))
             return;
 
         Task.Run(async () =>

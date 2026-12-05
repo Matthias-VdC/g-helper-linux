@@ -70,6 +70,7 @@ jobs:
           grep "# Version:" install/90-ghelper.rules
 
       - name: Stamp report endpoint
+        if: github.repository == 'utajum/g-helper-linux'
         env:
           REPORT_URL: https://g-helper-linux.elevatech.xyz/api/report
         run: |

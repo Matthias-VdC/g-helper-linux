@@ -10,7 +10,9 @@ namespace GHelper.Linux.Helpers;
 public static class BugReport
 {
     public const int TitleMin = 4, TitleMax = 120, DescriptionMin = 20, DescriptionMax = 8000;
-    // Empty in source; release and PR CI write the live URL here.
+    // Empty in source; upstream's release and PR CI write the live URL here.
+    // Fork: keep it empty. That endpoint files reports as issues on upstream's
+    // repo, and every CI stamp step is limited to utajum/g-helper-linux.
     private const string DefaultEndpoint = "";
     private const int MaxDiagnostics = 1_000_000;
     private const int MaxLinks = 10;

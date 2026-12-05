@@ -9,6 +9,12 @@ public static class AppUpdate
 
     public readonly record struct Release(string Version, string DownloadUrl, string PageUrl);
 
+    /// <summary>
+    /// Fork: off. Repo above is upstream, so an update would replace this build
+    /// with upstream's binary. The fork is updated through its package instead.
+    /// </summary>
+    public static bool Enabled => false;
+
     /// <summary>Off by default. NixOS updates through nixos-rebuild, which installs the latest release.</summary>
     public static bool BetaChannel => AppConfig.Is("beta_channel") && !Platform.Linux.NixOS.IsNixOS;
 

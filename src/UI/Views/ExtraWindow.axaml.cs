@@ -174,7 +174,8 @@ public partial class ExtraWindow : Window
         InitNvidiaPowerdBattery();
         InitRenderModeCombo();
         // NixOS updates through nixos-rebuild, which installs the latest release.
-        rowBetaChannel.IsVisible = !NixOS.IsNixOS;
+        rowBetaChannel.IsVisible = Helpers.AppUpdate.Enabled && !NixOS.IsNixOS;
+        checkSkipUpdatePrompt.IsVisible = Helpers.AppUpdate.Enabled;
         checkHoverHelp.Content = HoverHelp.ToggleLabel;
 
         // System Tray Icons
