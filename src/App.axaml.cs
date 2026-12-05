@@ -677,7 +677,7 @@ public class App : Application
                 Logger.WriteLine("Could not load tray icon image", ex);
             }
 
-            trayIcon.Clicked += (_, _) => ToggleMainWindow();
+            trayIcon.Clicked += (_, _) => ToggleMainWindow(checkForFocus: true, trayClick: true);
             TrayIconInstance = trayIcon;
             TrayIcon.SetIcons(this, new TrayIcons { trayIcon });
 
@@ -909,30 +909,64 @@ public class App : Application
         return menu;
     }
 
-    public static void ToggleMainWindow()
+    public static void ToggleMainWindow() => ToggleMainWindow(checkForFocus: true, trayClick: false);
+
+    /// <summary>
+    /// Windows SettingsToggle: a visible main window that lost focus comes back to
+    /// the front; a focused one (or one that lost focus to the tray click itself)
+    /// hides together with its child windows. A hidden one opens bottom-right.
+    /// </summary>
+    public static void ToggleMainWindow(bool checkForFocus, bool trayClick)
+    {
+        if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+            return;
+
+        var main = MainWindowInstance;
+        if (main != null && main.PlatformImpl != null && main.IsVisible)
+        {
+            if (checkForFocus && !HasAnyFocus(desktop, trayClick) && !AppConfig.Is("topmost"))
+                ShowAll(main);
+            else
+                HideAll();
+            return;
+        }
+
+        ShowMainWindow();
+    }
+
+    // Windows allows 300 ms; a tray click over D-Bus (StatusNotifierItem) can take longer to arrive.
+    private const long LostFocusGraceMs = 500;
+    private static long _mainLostFocusAt;
+
+    /// <summary>Main window lost focus (Windows SettingsForm_LostFocus).</summary>
+    public static void NoteMainWindowDeactivated() => _mainLostFocusAt = Environment.TickCount64;
+
+    private static bool HasAnyFocus(IClassicDesktopStyleApplicationLifetime desktop, bool lostFocusCheck)
+        => desktop.Windows.Any(w => w.IsVisible && w.IsActive)
+           || (lostFocusCheck && Environment.TickCount64 - _mainLostFocusAt < LostFocusGraceMs);
+
+    /// <summary>Bring the main window to the front (Windows ShowAll).</summary>
+    private static void ShowAll(Window main)
+    {
+        main.Activate();
+        main.Topmost = true;
+        main.Topmost = AppConfig.Is("topmost");
+    }
+
+    /// <summary>Close every child window and hide the main one (Windows HideAll).</summary>
+    public static void HideAll()
     {
         if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
             return;
 
         // Snapshot: Close() modifies the Windows collection during iteration.
-        var visibleWindows = desktop.Windows
-            .Where(w => w.IsVisible)
-            .ToList();
-
-        // Any window visible → close them all (child windows get recreated on demand)
-        if (visibleWindows.Count > 0)
+        foreach (var w in desktop.Windows.Where(w => w.IsVisible && w != MainWindowInstance).ToList())
         {
-            foreach (var w in visibleWindows)
-            {
-                try
-                { w.Close(); }
-                catch { }
-            }
-            return;
+            try
+            { w.Close(); }
+            catch { }
         }
-
-        // Nothing visible → show main window only
-        ShowMainWindow();
+        MainWindowInstance?.Hide();
     }
 
     /// <summary>Show and focus the main window (tray click, second launch).</summary>

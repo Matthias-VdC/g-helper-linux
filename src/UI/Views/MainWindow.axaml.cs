@@ -78,8 +78,9 @@ public partial class MainWindow : Window
         {
             if (!App.IsShuttingDown)
             {
+                // Windows: closing the main window hides it with all its child windows.
                 e.Cancel = true;
-                Hide();
+                App.HideAll();
                 _refreshTimer.Stop();
                 return;
             }
@@ -91,6 +92,7 @@ public partial class MainWindow : Window
         // refresh battery readings whenever the window regains focus.
         Peripherals.PeripheralsProvider.DeviceChanged += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Deactivated += (_, _) => App.NoteMainWindowDeactivated();
         Activated += (_, _) => Task.Run(() =>
         {
             Peripherals.PeripheralsProvider.RefreshBatteryForAllDevices();
