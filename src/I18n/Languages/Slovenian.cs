@@ -360,8 +360,6 @@ public static class Slovenian
         ["extra_tab_input"] = "Vnos",
         ["extra_tab_devices"] = "Naprave",
         ["extra_section_startup"] = "Zagon",
-        ["extra_search_placeholder"] = "Iskanje nastavitev",
-        ["extra_search_empty"] = "Ni najdenih nastavitev",
         ["boot_sound"] = "Zvok ob zagonu",
         ["deep_sleep"] = "Način spanja",
         ["deep_sleep_tooltip"] = "Kako prenosnik spi. s2idle = programsko pripravljenost: takojšnje prebujanje, a baterija se lahko med spanjem opazno prazni. deep = polno mirovanje S3: prebujanje traja trenutek dlje, praznjenje je minimalno. Uveljavi se takoj in obnovi ob vsakem zagonu.",
@@ -515,7 +513,6 @@ public static class Slovenian
 
         // APPEARANCE
         ["appearance_header"] = "Videz",
-        ["icon_set_label"] = "Nabor ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilatorji in napajanje",

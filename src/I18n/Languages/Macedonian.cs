@@ -342,8 +342,6 @@ public static class Macedonian
         ["extra_tab_input"] = "Влез",
         ["extra_tab_devices"] = "Уреди",
         ["extra_section_startup"] = "Стартување",
-        ["extra_search_placeholder"] = "Пребарај поставки",
-        ["extra_search_empty"] = "Не се пронајдени поставки",
         ["boot_sound"] = "Звук при подигање",
         ["deep_sleep"] = "Режим на спиење",
         ["deep_sleep_tooltip"] = "Како лаптопот спие. s2idle = софтверско мирување: моментално будење, но батеријата може забележливо да се празни додека спие. deep = целосно S3 мирување: будењето трае момент подолго, празнењето е минимално. Се применува веднаш и се враќа при секое подигање.",
@@ -453,7 +451,6 @@ public static class Macedonian
 
         // APPEARANCE
         ["appearance_header"] = "Изглед",
-        ["icon_set_label"] = "Сет на икони",
 
         // FANS WINDOW
         ["fans_title"] = "Вентилатори и напојување",

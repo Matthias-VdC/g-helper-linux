@@ -342,8 +342,6 @@ public static class Finnish
         ["extra_tab_input"] = "Syöte",
         ["extra_tab_devices"] = "Laitteet",
         ["extra_section_startup"] = "Käynnistys",
-        ["extra_search_placeholder"] = "Hae asetuksista",
-        ["extra_search_empty"] = "Asetuksia ei löytynyt",
         ["boot_sound"] = "Käynnistysääni",
         ["deep_sleep"] = "Lepotila",
         ["deep_sleep_tooltip"] = "Miten kannettava nukkuu. s2idle = ohjelmistopohjainen valmiustila: herää heti, mutta akku voi tyhjentyä huomattavasti lepotilassa. deep = täysi S3-lepotila: herääminen kestää hetken pidempään, kulutus on minimaalinen. Otetaan käyttöön heti ja palautetaan jokaisella käynnistyksellä.",
@@ -453,7 +451,6 @@ public static class Finnish
 
         // APPEARANCE
         ["appearance_header"] = "Ulkoasu",
-        ["icon_set_label"] = "Kuvakesarja",
 
         // FANS WINDOW
         ["fans_title"] = "Tuulettimet ja teho",

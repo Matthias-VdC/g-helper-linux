@@ -339,8 +339,6 @@ public static class Russian
         ["extra_tab_input"] = "Ввод",
         ["extra_tab_devices"] = "Устройства",
         ["extra_section_startup"] = "Запуск",
-        ["extra_search_placeholder"] = "Поиск настроек",
-        ["extra_search_empty"] = "Настройки не найдены",
         ["boot_sound"] = "Звук загрузки",
         ["deep_sleep"] = "Режим сна",
         ["deep_sleep_tooltip"] = "Как ноутбук засыпает. s2idle = программный сон: мгновенное пробуждение, но батарея может заметно разряжаться во сне. deep = полный S3-сон: пробуждение чуть дольше, разряд минимален. Применяется сразу и восстанавливается при каждой загрузке.",
@@ -450,7 +448,6 @@ public static class Russian
 
         // APPEARANCE
         ["appearance_header"] = "Внешний вид",
-        ["icon_set_label"] = "Набор значков",
 
         // FANS WINDOW
         ["fans_title"] = "Вентиляторы и питание",

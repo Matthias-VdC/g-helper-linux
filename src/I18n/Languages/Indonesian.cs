@@ -342,8 +342,6 @@ public static class Indonesian
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Perangkat",
         ["extra_section_startup"] = "Startup",
-        ["extra_search_placeholder"] = "Cari pengaturan",
-        ["extra_search_empty"] = "Pengaturan tidak ditemukan",
         ["boot_sound"] = "Suara Boot",
         ["deep_sleep"] = "Mode tidur",
         ["deep_sleep_tooltip"] = "Cara laptop tidur. s2idle = siaga perangkat lunak: bangun seketika, tetapi baterai bisa terkuras cukup banyak saat tidur. deep = suspensi S3 penuh: bangun sedikit lebih lama, pengurasan minimal. Diterapkan segera dan dipulihkan di setiap boot.",
@@ -453,7 +451,6 @@ public static class Indonesian
 
         // APPEARANCE
         ["appearance_header"] = "Tampilan",
-        ["icon_set_label"] = "Set Ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Kipas & Daya",

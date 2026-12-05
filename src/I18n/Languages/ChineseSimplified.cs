@@ -342,8 +342,6 @@ public static class ChineseSimplified
         ["extra_tab_input"] = "输入",
         ["extra_tab_devices"] = "设备",
         ["extra_section_startup"] = "启动",
-        ["extra_search_placeholder"] = "搜索设置",
-        ["extra_search_empty"] = "未找到设置",
         ["boot_sound"] = "启动声音",
         ["deep_sleep"] = "睡眠模式",
         ["deep_sleep_tooltip"] = "笔记本的睡眠方式。s2idle = 软件待机:即时唤醒,但睡眠期间电池可能明显耗电。deep = 完整 S3 挂起:唤醒稍慢,耗电极少。立即生效,并在每次开机时恢复。",
@@ -453,7 +451,6 @@ public static class ChineseSimplified
 
         // APPEARANCE
         ["appearance_header"] = "外观",
-        ["icon_set_label"] = "图标集",
 
         // FANS WINDOW
         ["fans_title"] = "风扇与功率",

@@ -342,8 +342,6 @@ public static class Arabic
         ["extra_tab_input"] = "الإدخال",
         ["extra_tab_devices"] = "الأجهزة",
         ["extra_section_startup"] = "بدء التشغيل",
-        ["extra_search_placeholder"] = "البحث في الإعدادات",
-        ["extra_search_empty"] = "لم يتم العثور على إعدادات",
         ["boot_sound"] = "صوت الإقلاع",
         ["deep_sleep"] = "وضع السكون",
         ["deep_sleep_tooltip"] = "كيفية سكون الحاسوب. s2idle = استعداد برمجي: استيقاظ فوري لكن البطارية قد تستنزف بشكل ملحوظ أثناء السكون. deep = تعليق S3 كامل: الاستيقاظ يستغرق لحظة أطول والاستنزاف ضئيل. يطبق فورا ويستعاد عند كل إقلاع.",
@@ -453,7 +451,6 @@ public static class Arabic
 
         // APPEARANCE
         ["appearance_header"] = "المظهر",
-        ["icon_set_label"] = "مجموعة الرموز",
 
         // FANS WINDOW
         ["fans_title"] = "المراوح والطاقة",

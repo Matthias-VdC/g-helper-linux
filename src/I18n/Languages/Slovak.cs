@@ -360,8 +360,6 @@ public static class Slovak
         ["extra_tab_input"] = "Vstup",
         ["extra_tab_devices"] = "Zariadenia",
         ["extra_section_startup"] = "Spustenie",
-        ["extra_search_placeholder"] = "Hľadať v nastaveniach",
-        ["extra_search_empty"] = "Nenašli sa žiadne nastavenia",
         ["boot_sound"] = "Zvuk pri štarte",
         ["deep_sleep"] = "Režim spánku",
         ["deep_sleep_tooltip"] = "Ako notebook spí. s2idle = softvérový spánok: okamžité prebudenie, ale batéria sa môže počas spánku citeľne vybíjať. deep = plné uspanie S3: prebudenie trvá o chvíľu dlhšie, vybíjanie je minimálne. Použije sa ihneď a obnoví sa pri každom spustení.",
@@ -515,7 +513,6 @@ public static class Slovak
 
         // APPEARANCE
         ["appearance_header"] = "Vzhľad",
-        ["icon_set_label"] = "Sada ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilátory a napájanie",

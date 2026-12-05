@@ -342,8 +342,6 @@ public static class ChineseTraditional
         ["extra_tab_input"] = "輸入",
         ["extra_tab_devices"] = "裝置",
         ["extra_section_startup"] = "啟動",
-        ["extra_search_placeholder"] = "搜尋設定",
-        ["extra_search_empty"] = "找不到設定",
         ["boot_sound"] = "開機音效",
         ["deep_sleep"] = "睡眠模式",
         ["deep_sleep_tooltip"] = "筆電的睡眠方式。s2idle = 軟體待機:即時喚醒,但睡眠期間電池可能明顯耗電。deep = 完整 S3 暫停:喚醒稍慢,耗電極少。立即生效,並在每次開機時還原。",
@@ -453,7 +451,6 @@ public static class ChineseTraditional
 
         // APPEARANCE
         ["appearance_header"] = "外觀",
-        ["icon_set_label"] = "圖示集",
 
         // FANS WINDOW
         ["fans_title"] = "風扇與功率",

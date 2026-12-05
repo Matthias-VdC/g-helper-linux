@@ -360,8 +360,6 @@ public static class Latvian
         ["extra_tab_input"] = "Ievade",
         ["extra_tab_devices"] = "Ierīces",
         ["extra_section_startup"] = "Startēšana",
-        ["extra_search_placeholder"] = "Meklēt iestatījumus",
-        ["extra_search_empty"] = "Iestatījumi nav atrasti",
         ["boot_sound"] = "Startēšanas skaņa",
         ["deep_sleep"] = "Miega režīms",
         ["deep_sleep_tooltip"] = "Kā dators guļ. s2idle = programmatūras gaidstāve: tūlītēja pamošanās, bet akumulators miegā var manāmi izlādēties. deep = pilna S3 iemidzināšana: pamošanās aizņem mirkli ilgāk, izlāde ir minimāla. Tiek lietots uzreiz un atjaunots katrā palaišanā.",
@@ -515,7 +513,6 @@ public static class Latvian
 
         // APPEARANCE
         ["appearance_header"] = "Izskats",
-        ["icon_set_label"] = "Ikonu komplekts",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilatori un jauda",

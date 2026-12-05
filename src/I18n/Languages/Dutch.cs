@@ -339,8 +339,6 @@ public static class Dutch
         ["extra_tab_input"] = "Invoer",
         ["extra_tab_devices"] = "Apparaten",
         ["extra_section_startup"] = "Opstarten",
-        ["extra_search_placeholder"] = "Instellingen zoeken",
-        ["extra_search_empty"] = "Geen instellingen gevonden",
         ["boot_sound"] = "Opstartgeluid",
         ["deep_sleep"] = "Slaapstand-modus",
         ["deep_sleep_tooltip"] = "Hoe de laptop slaapt. s2idle = software-standby: direct ontwaken, maar de accu kan tijdens de slaap merkbaar leeglopen. deep = volledige S3-slaapstand: ontwaken duurt iets langer, verbruik is minimaal. Direct toegepast en bij elke start hersteld.",
@@ -450,7 +448,6 @@ public static class Dutch
 
         // APPEARANCE
         ["appearance_header"] = "Uiterlijk",
-        ["icon_set_label"] = "Pictogrammenset",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilatoren & Vermogen",

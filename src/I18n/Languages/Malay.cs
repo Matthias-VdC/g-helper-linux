@@ -360,8 +360,6 @@ public static class Malay
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Peranti",
         ["extra_section_startup"] = "Permulaan",
-        ["extra_search_placeholder"] = "Cari tetapan",
-        ["extra_search_empty"] = "Tiada tetapan ditemui",
         ["boot_sound"] = "Bunyi but",
         ["deep_sleep"] = "Mod tidur",
         ["deep_sleep_tooltip"] = "Cara komputer riba tidur. s2idle = sedia perisian: bangun serta-merta, tetapi bateri boleh susut ketara semasa tidur. deep = penggantungan S3 penuh: bangun mengambil masa sedikit lebih lama, susutan minimum. Digunakan serta-merta dan dipulihkan pada setiap but.",
@@ -515,7 +513,6 @@ public static class Malay
 
         // APPEARANCE
         ["appearance_header"] = "Penampilan",
-        ["icon_set_label"] = "Set ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Kipas & Kuasa",

@@ -339,8 +339,6 @@ public static class PortugueseBR
         ["extra_tab_input"] = "Entrada",
         ["extra_tab_devices"] = "Dispositivos",
         ["extra_section_startup"] = "Inicialização",
-        ["extra_search_placeholder"] = "Pesquisar configurações",
-        ["extra_search_empty"] = "Nenhuma configuração encontrada",
         ["boot_sound"] = "Som de inicialização",
         ["deep_sleep"] = "Modo de suspensão",
         ["deep_sleep_tooltip"] = "Como o notebook dorme. s2idle = espera por software: despertar instantâneo, mas a bateria pode descarregar bastante durante o repouso. deep = suspensão S3 completa: despertar um pouco mais lento, descarga mínima. Aplicado na hora e restaurado a cada inicialização.",
@@ -450,7 +448,6 @@ public static class PortugueseBR
 
         // APPEARANCE
         ["appearance_header"] = "Aparência",
-        ["icon_set_label"] = "Conjunto de ícones",
 
         // FANS WINDOW
         ["fans_title"] = "Ventoinhas e energia",

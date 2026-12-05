@@ -339,8 +339,6 @@ public static class Romanian
         ["extra_tab_input"] = "Intrare",
         ["extra_tab_devices"] = "Dispozitive",
         ["extra_section_startup"] = "Pornire",
-        ["extra_search_placeholder"] = "Caută setări",
-        ["extra_search_empty"] = "Nu s-au găsit setări",
         ["boot_sound"] = "Sunet la pornire",
         ["deep_sleep"] = "Mod de repaus",
         ["deep_sleep_tooltip"] = "Cum doarme laptopul. s2idle = standby software: trezire instantanee, dar bateria se poate descărca vizibil în repaus. deep = suspendare S3 completă: trezirea durează puțin mai mult, descărcarea este minimă. Se aplică imediat și se restaurează la fiecare pornire.",
@@ -450,7 +448,6 @@ public static class Romanian
 
         // APPEARANCE
         ["appearance_header"] = "Aspect",
-        ["icon_set_label"] = "Set de pictograme",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilatoare și alimentare",

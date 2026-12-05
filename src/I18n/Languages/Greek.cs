@@ -342,8 +342,6 @@ public static class Greek
         ["extra_tab_input"] = "Είσοδος",
         ["extra_tab_devices"] = "Συσκευές",
         ["extra_section_startup"] = "Εκκίνηση",
-        ["extra_search_placeholder"] = "Αναζήτηση ρυθμίσεων",
-        ["extra_search_empty"] = "Δεν βρέθηκαν ρυθμίσεις",
         ["boot_sound"] = "Ήχος εκκίνησης",
         ["deep_sleep"] = "Λειτουργία αναστολής",
         ["deep_sleep_tooltip"] = "Πώς κοιμάται ο φορητός. s2idle = αναμονή λογισμικού: άμεση αφύπνιση, αλλά η μπαταρία μπορεί να αδειάζει αισθητά στον ύπνο. deep = πλήρης αναστολή S3: η αφύπνιση αργεί λίγο περισσότερο, η εκφόρτιση είναι ελάχιστη. Εφαρμόζεται αμέσως και επαναφέρεται σε κάθε εκκίνηση.",
@@ -453,7 +451,6 @@ public static class Greek
 
         // APPEARANCE
         ["appearance_header"] = "Εμφάνιση",
-        ["icon_set_label"] = "Σετ εικονιδίων",
 
         // FANS WINDOW
         ["fans_title"] = "Ανεμιστήρες και ισχύς",

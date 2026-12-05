@@ -360,8 +360,6 @@ public static class Lithuanian
         ["extra_tab_input"] = "Įvestis",
         ["extra_tab_devices"] = "Įrenginiai",
         ["extra_section_startup"] = "Paleistis",
-        ["extra_search_placeholder"] = "Ieškoti nustatymų",
-        ["extra_search_empty"] = "Nustatymų nerasta",
         ["boot_sound"] = "Paleidimo garsas",
         ["deep_sleep"] = "Miego režimas",
         ["deep_sleep_tooltip"] = "Kaip kompiuteris miega. s2idle = programinė parengtis: pabunda akimirksniu, bet miegant akumuliatorius gali pastebimai išsikrauti. deep = pilnas S3 pristabdymas: pabudimas užtrunka šiek tiek ilgiau, iškrova minimali. Pritaikoma iš karto ir atkuriama kiekvieno paleidimo metu.",
@@ -515,7 +513,6 @@ public static class Lithuanian
 
         // APPEARANCE
         ["appearance_header"] = "Išvaizda",
-        ["icon_set_label"] = "Piktogramų rinkinys",
 
         // FANS WINDOW
         ["fans_title"] = "Ventiliatoriai ir maitinimas",

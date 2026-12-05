@@ -339,8 +339,6 @@ public static class Ukrainian
         ["extra_tab_input"] = "Введення",
         ["extra_tab_devices"] = "Пристрої",
         ["extra_section_startup"] = "Запуск",
-        ["extra_search_placeholder"] = "Пошук налаштувань",
-        ["extra_search_empty"] = "Налаштування не знайдено",
         ["boot_sound"] = "Звук завантаження",
         ["deep_sleep"] = "Режим сну",
         ["deep_sleep_tooltip"] = "Як ноутбук засинає. s2idle = програмний сон: миттєве пробудження, але батарея може помітно розряджатися уві сні. deep = повний S3-сон: пробудження трохи довше, розряд мінімальний. Застосовується одразу і відновлюється при кожному завантаженні.",
@@ -450,7 +448,6 @@ public static class Ukrainian
 
         // APPEARANCE
         ["appearance_header"] = "Вигляд",
-        ["icon_set_label"] = "Набір іконок",
 
         // FANS WINDOW
         ["fans_title"] = "Вентилятори та живлення",

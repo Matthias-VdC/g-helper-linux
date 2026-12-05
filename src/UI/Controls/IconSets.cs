@@ -12,15 +12,15 @@ namespace GHelper.Linux.UI.Controls;
 /// 
 /// Adding a new set = drop a folder of SVGs under <c>UI/Assets/Icons/</c>
 /// and rebuild. The <c>ValidateIcons</c> MSBuild task enforces that every
-/// set contains the same base icons as the <c>noto</c> reference set.
+/// set contains the same base icons as the reference set.
 /// </summary>
 public static class IconSets
 {
     /// <summary>All set slugs, alphabetically sorted, fixed at compile time.</summary>
     public static IReadOnlyList<string> AvailableSlugs => IconSetsGenerated.Slugs;
 
-    /// <summary>Slug when the config has no icon set or an unknown one. New installs save blobmoji.</summary>
-    public const string Default = "noto";
+    /// <summary>The fork ships one set, Fluent System (closest to Windows G-Helper's line icons).</summary>
+    public const string Default = "fluent-system";
 
     /// <summary>True if <paramref name="slug"/> names a bundled set.</summary>
     public static bool Exists(string? slug) =>

@@ -342,8 +342,6 @@ public static class Swedish
         ["extra_tab_input"] = "Inmatning",
         ["extra_tab_devices"] = "Enheter",
         ["extra_section_startup"] = "Uppstart",
-        ["extra_search_placeholder"] = "Sök inställningar",
-        ["extra_search_empty"] = "Inga inställningar hittades",
         ["boot_sound"] = "Uppstartsljud",
         ["deep_sleep"] = "Viloläge",
         ["deep_sleep_tooltip"] = "Hur datorn sover. s2idle = mjukvaru-standby: omedelbar väckning, men batteriet kan laddas ur märkbart under vila. deep = fullt S3-vänteläge: väckning tar en stund längre, urladdningen är minimal. Tillämpas direkt och återställs vid varje start.",
@@ -453,7 +451,6 @@ public static class Swedish
 
         // APPEARANCE
         ["appearance_header"] = "Utseende",
-        ["icon_set_label"] = "Ikonuppsättning",
 
         // FANS WINDOW
         ["fans_title"] = "Fläktar & Kraft",

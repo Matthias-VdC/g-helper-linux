@@ -342,8 +342,6 @@ public static class Norwegian
         ["extra_tab_input"] = "Inndata",
         ["extra_tab_devices"] = "Enheter",
         ["extra_section_startup"] = "Oppstart",
-        ["extra_search_placeholder"] = "Søk i innstillinger",
-        ["extra_search_empty"] = "Fant ingen innstillinger",
         ["boot_sound"] = "Oppstartslyd",
         ["deep_sleep"] = "Hvilemodus",
         ["deep_sleep_tooltip"] = "Hvordan laptopen sover. s2idle = programvare-standby: øyeblikkelig oppvåkning, men batteriet kan lades merkbart ut under søvn. deep = full S3-hvile: oppvåkning tar et øyeblikk lenger, utladning er minimal. Brukes umiddelbart og gjenopprettes ved hver oppstart.",
@@ -453,7 +451,6 @@ public static class Norwegian
 
         // APPEARANCE
         ["appearance_header"] = "Utseende",
-        ["icon_set_label"] = "Ikonsett",
 
         // FANS WINDOW
         ["fans_title"] = "Vifter og strøm",

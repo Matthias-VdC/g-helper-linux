@@ -339,8 +339,6 @@ public static class Hungarian
         ["extra_tab_input"] = "Bevitel",
         ["extra_tab_devices"] = "Eszközök",
         ["extra_section_startup"] = "Indítás",
-        ["extra_search_placeholder"] = "Beállítások keresése",
-        ["extra_search_empty"] = "Nincs ilyen beállítás",
         ["boot_sound"] = "Indítási hang",
         ["deep_sleep"] = "Alvó mód",
         ["deep_sleep_tooltip"] = "Hogyan alszik a laptop. s2idle = szoftveres készenlét: azonnali ébredés, de az akkumulátor alvás közben észrevehetően merülhet. deep = teljes S3 felfüggesztés: az ébredés kicsit tovább tart, a merülés minimális. Azonnal érvénybe lép és minden indításkor helyreáll.",
@@ -450,7 +448,6 @@ public static class Hungarian
 
         // APPEARANCE
         ["appearance_header"] = "Megjelenés",
-        ["icon_set_label"] = "Ikonkészlet",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilátorok és teljesítmény",

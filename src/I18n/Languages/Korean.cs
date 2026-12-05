@@ -342,8 +342,6 @@ public static class Korean
         ["extra_tab_input"] = "입력",
         ["extra_tab_devices"] = "장치",
         ["extra_section_startup"] = "시작",
-        ["extra_search_placeholder"] = "설정 검색",
-        ["extra_search_empty"] = "설정을 찾을 수 없음",
         ["boot_sound"] = "부팅 소리",
         ["deep_sleep"] = "절전 모드",
         ["deep_sleep_tooltip"] = "노트북의 절전 방식. s2idle = 소프트웨어 대기: 즉시 깨어나지만 절전 중 배터리가 눈에 띄게 소모될 수 있음. deep = 완전한 S3 절전: 깨어나는 데 조금 더 걸리지만 소모가 최소화됨. 즉시 적용되며 부팅할 때마다 복원됨.",
@@ -453,7 +451,6 @@ public static class Korean
 
         // APPEARANCE
         ["appearance_header"] = "모양",
-        ["icon_set_label"] = "아이콘 세트",
 
         // FANS WINDOW
         ["fans_title"] = "팬 & 전력",

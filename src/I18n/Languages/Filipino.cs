@@ -360,8 +360,6 @@ public static class Filipino
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Mga device",
         ["extra_section_startup"] = "Startup",
-        ["extra_search_placeholder"] = "Maghanap ng setting",
-        ["extra_search_empty"] = "Walang nahanap na setting",
         ["boot_sound"] = "Boot Sound",
         ["deep_sleep"] = "Suspend mode",
         ["deep_sleep_tooltip"] = "Paano natutulog ang laptop. s2idle = software standby: agad na gising, pero maaaring kapansin-pansing maubos ang baterya habang tulog. deep = buong S3 suspend: bahagyang mas matagal gumising, minimal ang ubos. Agad na inilalapat at naibabalik sa bawat boot.",
@@ -515,7 +513,6 @@ public static class Filipino
 
         // APPEARANCE
         ["appearance_header"] = "Itsura",
-        ["icon_set_label"] = "Icon Set",
 
         // FANS WINDOW
         ["fans_title"] = "Mga Fan at Power",

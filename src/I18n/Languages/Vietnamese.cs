@@ -339,8 +339,6 @@ public static class Vietnamese
         ["extra_tab_input"] = "Nhập liệu",
         ["extra_tab_devices"] = "Thiết bị",
         ["extra_section_startup"] = "Khởi động",
-        ["extra_search_placeholder"] = "Tìm kiếm cài đặt",
-        ["extra_search_empty"] = "Không tìm thấy cài đặt",
         ["boot_sound"] = "Âm thanh khởi động",
         ["deep_sleep"] = "Chế độ ngủ",
         ["deep_sleep_tooltip"] = "Cách máy ngủ. s2idle = chờ bằng phần mềm: thức dậy tức thì nhưng pin có thể hao đáng kể khi ngủ. deep = ngưng S3 hoàn toàn: thức dậy lâu hơn một chút, hao pin tối thiểu. Áp dụng ngay và được khôi phục mỗi lần khởi động.",
@@ -450,7 +448,6 @@ public static class Vietnamese
 
         // APPEARANCE
         ["appearance_header"] = "Giao diện",
-        ["icon_set_label"] = "Bộ biểu tượng",
 
         // FANS WINDOW
         ["fans_title"] = "Quạt & Nguồn",

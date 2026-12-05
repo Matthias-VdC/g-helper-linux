@@ -98,9 +98,9 @@
   <!--
     Build-time validator for icon sets. Fails the build on:
       (1) Set symmetry  - any Icons/<set>/ folder missing an SVG that exists
-                          in the reference set (noto). Bold variants exempt.
+                          in the reference set. Bold variants exempt.
       (2) Reference use - any IconName="..." literal in .axaml/.cs that has
-                          no matching noto/<name>.svg (typo protection).
+                          no matching <reference set>/<name>.svg (typo protection).
 
     Dynamic assignments (IconName = variable) are not checked - regex-only.
     Runs before CoreCompile, costs <100 ms.
@@ -179,7 +179,7 @@
   </UsingTask>
 
   <Target Name="ValidateIconsTarget" BeforeTargets="CoreCompile">
-    <ValidateIcons IconsDir="$(MSBuildProjectDirectory)/UI/Assets/Icons" ReferenceSet="noto" SourceDir="$(MSBuildProjectDirectory)" />
+    <ValidateIcons IconsDir="$(MSBuildProjectDirectory)/UI/Assets/Icons" ReferenceSet="fluent-system" SourceDir="$(MSBuildProjectDirectory)" />
   </Target>
 
   <!--

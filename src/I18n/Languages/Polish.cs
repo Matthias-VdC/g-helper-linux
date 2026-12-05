@@ -339,8 +339,6 @@ public static class Polish
         ["extra_tab_input"] = "Wejście",
         ["extra_tab_devices"] = "Urządzenia",
         ["extra_section_startup"] = "Uruchamianie",
-        ["extra_search_placeholder"] = "Szukaj ustawień",
-        ["extra_search_empty"] = "Nie znaleziono ustawień",
         ["boot_sound"] = "Dźwięk rozruchu",
         ["deep_sleep"] = "Tryb uśpienia",
         ["deep_sleep_tooltip"] = "Jak laptop zasypia. s2idle = uśpienie programowe: natychmiastowe wybudzenie, ale bateria może się wyraźnie rozładowywać podczas snu. deep = pełne uśpienie S3: wybudzenie trwa chwilę dłużej, rozładowanie jest minimalne. Stosowane od razu i przywracane przy każdym uruchomieniu.",
@@ -450,7 +448,6 @@ public static class Polish
 
         // APPEARANCE
         ["appearance_header"] = "Wygląd",
-        ["icon_set_label"] = "Zestaw ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Wentylatory i zasilanie",

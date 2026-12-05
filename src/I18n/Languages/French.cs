@@ -339,8 +339,6 @@ public static class French
         ["extra_tab_input"] = "Saisie",
         ["extra_tab_devices"] = "Périphériques",
         ["extra_section_startup"] = "Démarrage",
-        ["extra_search_placeholder"] = "Rechercher un paramètre",
-        ["extra_search_empty"] = "Aucun paramètre trouvé",
         ["boot_sound"] = "Son de démarrage",
         ["deep_sleep"] = "Mode de veille",
         ["deep_sleep_tooltip"] = "Comment l'ordinateur se met en veille. s2idle = veille logicielle : réveil instantané, mais la batterie peut se décharger sensiblement pendant la veille. deep = suspension S3 complète : le réveil prend un peu plus de temps, la décharge est minime. Appliqué immédiatement et restauré à chaque démarrage.",
@@ -450,7 +448,6 @@ public static class French
 
         // APPEARANCE
         ["appearance_header"] = "Apparence",
-        ["icon_set_label"] = "Jeu d'icônes",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilateurs & Alimentation",

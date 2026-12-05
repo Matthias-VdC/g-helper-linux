@@ -2259,10 +2259,10 @@ public static class Scenarios
     static void NewInstall_IconSet_IsBundled()
         => Scenario(nameof(NewInstall_IconSet_IsBundled), sb =>
         {
-            // An unknown slug quietly falls back to noto, so a renamed set folder would go unnoticed.
+            // The fork ships one icon set: the default must be that bundled folder.
             string root = TestPaths.RepoRoot();
-            string slug = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(root, "src/Helpers/AppConfig.cs")),
-                @"Set\(""icon_set"", ""([^""]+)""\)").Groups[1].Value;
+            string slug = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(root, "src/UI/Controls/IconSets.cs")),
+                @"const string Default = ""([^""]+)""").Groups[1].Value;
             Assert(slug.Length > 0 && Directory.Exists(Path.Combine(root, "src/UI/Assets/Icons", slug)), $"icon set '{slug}' is bundled");
         });
 

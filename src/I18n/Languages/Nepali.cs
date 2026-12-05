@@ -360,8 +360,6 @@ public static class Nepali
         ["extra_tab_input"] = "इनपुट",
         ["extra_tab_devices"] = "उपकरणहरू",
         ["extra_section_startup"] = "स्टार्टअप",
-        ["extra_search_placeholder"] = "सेटिङहरू खोज्नुहोस्",
-        ["extra_search_empty"] = "कुनै सेटिङ फेला परेन",
         ["boot_sound"] = "बुट ध्वनि",
         ["deep_sleep"] = "निलम्बन मोड",
         ["deep_sleep_tooltip"] = "ल्यापटप कसरी सुत्छ। s2idle = सफ्टवेयर स्ट्यान्डबाई: तुरुन्तै ब्युँझिन्छ, तर निद्रामा ब्याट्री उल्लेखनीय रूपमा खर्च हुन सक्छ। deep = पूर्ण S3 निलम्बन: ब्युँझिन अलि बढी समय लाग्छ, खर्च न्यून हुन्छ। तुरुन्तै लागू हुन्छ र हरेक बुटमा पुनर्स्थापित हुन्छ।",
@@ -515,7 +513,6 @@ public static class Nepali
 
         // APPEARANCE
         ["appearance_header"] = "रूप",
-        ["icon_set_label"] = "आइकन सेट",
 
         // FANS WINDOW
         ["fans_title"] = "पङ्खा र पावर",

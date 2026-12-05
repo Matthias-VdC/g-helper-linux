@@ -342,8 +342,6 @@ public static class Danish
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Enheder",
         ["extra_section_startup"] = "Opstart",
-        ["extra_search_placeholder"] = "Søg i indstillinger",
-        ["extra_search_empty"] = "Ingen indstillinger fundet",
         ["boot_sound"] = "Opstartslyd",
         ["deep_sleep"] = "Dvaletilstand",
         ["deep_sleep_tooltip"] = "Hvordan laptoppen sover. s2idle = software-standby: øjeblikkelig opvågning, men batteriet kan aflades mærkbart under søvn. deep = fuld S3-dvale: opvågning tager et øjeblik længere, afladning er minimal. Anvendes straks og gendannes ved hver opstart.",
@@ -453,7 +451,6 @@ public static class Danish
 
         // APPEARANCE
         ["appearance_header"] = "Udseende",
-        ["icon_set_label"] = "Ikonsæt",
 
         // FANS WINDOW
         ["fans_title"] = "Blæsere og strøm",

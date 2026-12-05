@@ -342,8 +342,6 @@ public static class Thai
         ["extra_tab_input"] = "อินพุต",
         ["extra_tab_devices"] = "อุปกรณ์",
         ["extra_section_startup"] = "การเริ่มต้น",
-        ["extra_search_placeholder"] = "ค้นหาการตั้งค่า",
-        ["extra_search_empty"] = "ไม่พบการตั้งค่า",
         ["boot_sound"] = "เสียงบูต",
         ["deep_sleep"] = "โหมดพักเครื่อง",
         ["deep_sleep_tooltip"] = "วิธีที่แล็ปท็อปพักเครื่อง s2idle = สแตนด์บายซอฟต์แวร์: ตื่นทันที แต่แบตเตอรี่อาจลดลงอย่างเห็นได้ชัดระหว่างพัก deep = พักแบบ S3 เต็มรูปแบบ: ตื่นช้ากว่าเล็กน้อย แบตลดน้อยมาก มีผลทันทีและคืนค่าทุกครั้งที่บูต",
@@ -453,7 +451,6 @@ public static class Thai
 
         // APPEARANCE
         ["appearance_header"] = "รูปลักษณ์",
-        ["icon_set_label"] = "ชุดไอคอน",
 
         // FANS WINDOW
         ["fans_title"] = "พัดลมและพลังงาน",

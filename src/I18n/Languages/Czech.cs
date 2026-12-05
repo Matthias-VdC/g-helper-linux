@@ -339,8 +339,6 @@ public static class Czech
         ["extra_tab_input"] = "Vstup",
         ["extra_tab_devices"] = "Zařízení",
         ["extra_section_startup"] = "Spuštění",
-        ["extra_search_placeholder"] = "Hledat v nastavení",
-        ["extra_search_empty"] = "Žádná nastavení nenalezena",
         ["boot_sound"] = "Zvuk při spuštění",
         ["deep_sleep"] = "Režim spánku",
         ["deep_sleep_tooltip"] = "Jak notebook spí. s2idle = softwarový spánek: okamžité probuzení, ale baterie se může během spánku znatelně vybíjet. deep = plné uspání S3: probuzení trvá o chvíli déle, vybíjení je minimální. Použije se ihned a obnoví se při každém spuštění.",
@@ -450,7 +448,6 @@ public static class Czech
 
         // APPEARANCE
         ["appearance_header"] = "Vzhled",
-        ["icon_set_label"] = "Sada ikon",
 
         // FANS WINDOW
         ["fans_title"] = "Ventilátory a napájení",

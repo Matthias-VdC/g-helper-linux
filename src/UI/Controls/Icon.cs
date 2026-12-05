@@ -90,7 +90,7 @@ public class Icon : ContentControl
         var set = App.IconSet;
 
         // Preferred path (with -bold suffix if requested) then plain fallback.
-        // Sets without bold variants (e.g. noto) always resolve to the plain file.
+        // Sets without bold variants  always resolve to the plain file.
         var candidates = Bold
             ? new[] { $"{IconName}-bold", IconName }
             : new[] { IconName };

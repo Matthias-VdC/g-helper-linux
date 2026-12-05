@@ -363,8 +363,6 @@ public static class English
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Devices",
         ["extra_section_startup"] = "Startup",
-        ["extra_search_placeholder"] = "Search settings",
-        ["extra_search_empty"] = "No settings found",
         ["boot_sound"] = "Boot Sound",
         ["deep_sleep"] = "Suspend mode",
         ["deep_sleep_tooltip"] = "How the laptop sleeps. s2idle = software standby: instant wake, but battery can drain noticeably while sleeping. deep = full S3 suspend: wake takes a moment longer, drain is minimal. Applied immediately and restored on every boot.",
@@ -518,7 +516,6 @@ public static class English
 
         // APPEARANCE
         ["appearance_header"] = "Appearance",
-        ["icon_set_label"] = "Icon Set",
 
         // FANS WINDOW
         ["fans_title"] = "Fans & Power",

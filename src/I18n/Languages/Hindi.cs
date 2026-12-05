@@ -360,8 +360,6 @@ public static class Hindi
         ["extra_tab_input"] = "इनपुट",
         ["extra_tab_devices"] = "डिवाइस",
         ["extra_section_startup"] = "स्टार्टअप",
-        ["extra_search_placeholder"] = "सेटिंग्स खोजें",
-        ["extra_search_empty"] = "कोई सेटिंग नहीं मिली",
         ["boot_sound"] = "बूट ध्वनि",
         ["deep_sleep"] = "सस्पेंड मोड",
         ["deep_sleep_tooltip"] = "लैपटॉप कैसे सोता है। s2idle = सॉफ़्टवेयर स्टैंडबाय: तुरंत जागता है, लेकिन नींद के दौरान बैटरी काफ़ी खर्च हो सकती है। deep = पूर्ण S3 सस्पेंड: जागने में थोड़ा अधिक समय लगता है, खपत न्यूनतम होती है। तुरंत लागू होता है और हर बूट पर बहाल होता है।",
@@ -515,7 +513,6 @@ public static class Hindi
 
         // APPEARANCE
         ["appearance_header"] = "स्वरूप",
-        ["icon_set_label"] = "आइकन सेट",
 
         // FANS WINDOW
         ["fans_title"] = "पंखे और पावर",

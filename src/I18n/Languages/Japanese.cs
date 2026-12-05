@@ -342,8 +342,6 @@ public static class Japanese
         ["extra_tab_input"] = "入力",
         ["extra_tab_devices"] = "デバイス",
         ["extra_section_startup"] = "スタートアップ",
-        ["extra_search_placeholder"] = "設定を検索",
-        ["extra_search_empty"] = "設定が見つかりません",
         ["boot_sound"] = "起動音",
         ["deep_sleep"] = "サスペンドモード",
         ["deep_sleep_tooltip"] = "ノートPCのスリープ方式。s2idle = ソフトウェアスタンバイ: 即時復帰だがスリープ中にバッテリーが目に見えて消耗することがある。deep = 完全な S3 サスペンド: 復帰はやや遅いが消耗は最小限。即座に適用され、起動のたびに復元される。",
@@ -453,7 +451,6 @@ public static class Japanese
 
         // APPEARANCE
         ["appearance_header"] = "外観",
-        ["icon_set_label"] = "アイコンセット",
 
         // FANS WINDOW
         ["fans_title"] = "ファン & 電力",

@@ -360,8 +360,6 @@ public static class Bengali
         ["extra_tab_input"] = "ইনপুট",
         ["extra_tab_devices"] = "ডিভাইস",
         ["extra_section_startup"] = "স্টার্টআপ",
-        ["extra_search_placeholder"] = "সেটিংস খুঁজুন",
-        ["extra_search_empty"] = "কোনো সেটিং পাওয়া যায়নি",
         ["boot_sound"] = "বুট শব্দ",
         ["deep_sleep"] = "সাসপেন্ড মোড",
         ["deep_sleep_tooltip"] = "ল্যাপটপ কীভাবে ঘুমায়। s2idle = সফটওয়্যার স্ট্যান্ডবাই: তাৎক্ষণিক জাগরণ, তবে ঘুমের সময় ব্যাটারি লক্ষণীয়ভাবে খরচ হতে পারে। deep = পূর্ণ S3 সাসপেন্ড: জাগতে একটু বেশি সময় লাগে, খরচ ন্যূনতম। সাথে সাথে প্রযোজ্য হয় এবং প্রতিটি বুটে পুনরুদ্ধার হয়।",
@@ -515,7 +513,6 @@ public static class Bengali
 
         // APPEARANCE
         ["appearance_header"] = "অবয়ব",
-        ["icon_set_label"] = "আইকন সেট",
 
         // FANS WINDOW
         ["fans_title"] = "ফ্যান ও পাওয়ার",

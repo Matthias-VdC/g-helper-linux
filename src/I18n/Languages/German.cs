@@ -339,8 +339,6 @@ public static class German
         ["extra_tab_input"] = "Eingabe",
         ["extra_tab_devices"] = "Geräte",
         ["extra_section_startup"] = "Systemstart",
-        ["extra_search_placeholder"] = "Einstellungen durchsuchen",
-        ["extra_search_empty"] = "Keine Einstellungen gefunden",
         ["boot_sound"] = "Startsound",
         ["deep_sleep"] = "Standby-Modus",
         ["deep_sleep_tooltip"] = "Wie das Notebook schläft. s2idle = Software-Standby: sofortiges Aufwachen, aber der Akku kann sich im Schlaf spürbar entladen. deep = echtes S3-Suspend: Aufwachen dauert etwas länger, Entladung ist minimal. Wird sofort angewendet und bei jedem Start wiederhergestellt.",
@@ -450,7 +448,6 @@ public static class German
 
         // APPEARANCE
         ["appearance_header"] = "Darstellung",
-        ["icon_set_label"] = "Symbolsatz",
 
         // FANS WINDOW
         ["fans_title"] = "Lüfter & Leistung",

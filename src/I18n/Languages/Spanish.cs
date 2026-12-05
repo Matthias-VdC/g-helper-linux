@@ -339,8 +339,6 @@ public static class Spanish
         ["extra_tab_input"] = "Entrada",
         ["extra_tab_devices"] = "Dispositivos",
         ["extra_section_startup"] = "Inicio",
-        ["extra_search_placeholder"] = "Buscar ajustes",
-        ["extra_search_empty"] = "No se encontraron ajustes",
         ["boot_sound"] = "Sonido de arranque",
         ["deep_sleep"] = "Modo de suspensión",
         ["deep_sleep_tooltip"] = "Cómo duerme el portátil. s2idle = suspensión por software: despertar instantáneo, pero la batería puede descargarse notablemente durante el reposo. deep = suspensión S3 completa: despertar algo más lento, descarga mínima. Se aplica de inmediato y se restaura en cada arranque.",
@@ -450,7 +448,6 @@ public static class Spanish
 
         // APPEARANCE
         ["appearance_header"] = "Apariencia",
-        ["icon_set_label"] = "Conjunto de iconos",
 
         // FANS WINDOW
         ["fans_title"] = "Ventiladores y energía",

@@ -339,8 +339,6 @@ public static class Italian
         ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Dispositivi",
         ["extra_section_startup"] = "Avvio",
-        ["extra_search_placeholder"] = "Cerca impostazioni",
-        ["extra_search_empty"] = "Nessuna impostazione trovata",
         ["boot_sound"] = "Suono di avvio",
         ["deep_sleep"] = "Modalità di sospensione",
         ["deep_sleep_tooltip"] = "Come dorme il portatile. s2idle = standby software: risveglio istantaneo, ma la batteria può scaricarsi sensibilmente durante il riposo. deep = sospensione S3 completa: risveglio leggermente più lento, consumo minimo. Applicato subito e ripristinato a ogni avvio.",
@@ -450,7 +448,6 @@ public static class Italian
 
         // APPEARANCE
         ["appearance_header"] = "Aspetto",
-        ["icon_set_label"] = "Set di icone",
 
         // FANS WINDOW
         ["fans_title"] = "Ventole e alimentazione",

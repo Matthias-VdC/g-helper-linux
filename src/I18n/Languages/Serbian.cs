@@ -342,8 +342,6 @@ public static class Serbian
         ["extra_tab_input"] = "Унос",
         ["extra_tab_devices"] = "Уређаји",
         ["extra_section_startup"] = "Покретање",
-        ["extra_search_placeholder"] = "Претражи подешавања",
-        ["extra_search_empty"] = "Нема пронађених подешавања",
         ["boot_sound"] = "Звук при покретању",
         ["deep_sleep"] = "Режим спавања",
         ["deep_sleep_tooltip"] = "Како лаптоп спава. s2idle = софтверско спавање: тренутно буђење, али се батерија може приметно празнити током спавања. deep = пуно S3 спавање: буђење траје тренутак дуже, пражњење је минимално. Примењује се одмах и враћа при сваком покретању.",
@@ -453,7 +451,6 @@ public static class Serbian
 
         // APPEARANCE
         ["appearance_header"] = "Изглед",
-        ["icon_set_label"] = "Сет икона",
 
         // FANS WINDOW
         ["fans_title"] = "Вентилатори и напајање",

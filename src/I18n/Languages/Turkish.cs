@@ -339,8 +339,6 @@ public static class Turkish
         ["extra_tab_input"] = "Giriş",
         ["extra_tab_devices"] = "Cihazlar",
         ["extra_section_startup"] = "Başlangıç",
-        ["extra_search_placeholder"] = "Ayarlarda ara",
-        ["extra_search_empty"] = "Ayar bulunamadı",
         ["boot_sound"] = "Açılış Sesi",
         ["deep_sleep"] = "Uyku modu",
         ["deep_sleep_tooltip"] = "Dizüstünün nasıl uyuduğu. s2idle = yazılım beklemesi: anında uyanma, ancak pil uyku sırasında belirgin şekilde boşalabilir. deep = tam S3 askıya alma: uyanma biraz daha uzun sürer, boşalma minimumdur. Hemen uygulanır ve her açılışta geri yüklenir.",
@@ -450,7 +448,6 @@ public static class Turkish
 
         // APPEARANCE
         ["appearance_header"] = "Görünüm",
-        ["icon_set_label"] = "Simge Seti",
 
         // FANS WINDOW
         ["fans_title"] = "Fanlar ve Güç",
