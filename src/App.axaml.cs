@@ -1293,10 +1293,13 @@ public class App : Application
 
     /// <summary>
     /// Re-apply settings after system suspend resume. Some firmware resets
-    /// the battery charge limit and some HID device modes drop across suspend.
+    /// the performance mode and the battery charge limit, and some HID device
+    /// modes drop across suspend.
     /// </summary>
     private void OnSystemResumed()
     {
+        Mode?.ReapplyAfterResume();
+
         try
         {
             Battery.BatteryControl.AutoBattery();

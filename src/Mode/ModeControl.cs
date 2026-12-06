@@ -712,6 +712,24 @@ public class ModeControl
         }
     }
 
+    /// <summary>
+    /// Re-apply the current mode after suspend: firmware can wake on its default
+    /// thermal policy, fan curves, power limits and undervolt.
+    /// </summary>
+    public void ReapplyAfterResume()
+    {
+        try
+        {
+            (App.Wmi as Platform.Linux.LinuxAsusWmi)?.ForgetThermalPolicyWrite();
+            // persist: false keeps an app profile's mode out of the AC/battery memory.
+            SetPerformanceMode(Modes.GetCurrent(), persist: false);
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("ReapplyAfterResume failed", ex);
+        }
+    }
+
     // CPU undervolt - vendor dispatch. AMD uses the Ryzen Curve Optimizer
     // (RyzenSmu, CO steps); Intel uses the OC voltage-offset mailbox
     // (IntelUndervolt, millivolts). Exactly one backend is available per machine.

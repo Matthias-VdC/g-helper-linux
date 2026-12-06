@@ -272,6 +272,16 @@ public class LinuxAsusWmi : IHardwareControl
         _lastThrottlePolicy = mode;
     }
 
+    /// <summary>
+    /// Drop the SetThrottleThermalPolicy dedupe cache. Firmware can wake from
+    /// suspend on its default policy, so the next write of the same mode must
+    /// not be skipped.
+    /// </summary>
+    public void ForgetThermalPolicyWrite()
+    {
+        _lastThrottlePolicy = int.MinValue;
+    }
+
     // Fan control
 
     public int GetFanRpm(int fanIndex)
