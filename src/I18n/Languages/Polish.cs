@@ -239,7 +239,7 @@ public static class Polish
 
         // EXTRA WINDOW
         ["extra_title"] = "Dodatkowe ustawienia",
-        ["kbd_backlight_header"] = "Podświetlenie klawiatury",
+        ["kbd_backlight_header"] = "Podświetlenie",
         ["brightness"] = "Jasność",
         ["animation_speed"] = "Prędkość animacji",
         ["power_zones"] = "Strefy zasilania",
@@ -346,9 +346,6 @@ public static class Polish
         ["dgpu_monitor_hint"] = "Wyłącz, aby dGPU mogło przejść w stan uśpienia (RTD3)",
 
         ["key_bindings_header"] = "Przypisania klawiszy",
-        ["key_rog_m5"] = "Klawisz ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Zarządzanie zasilaniem",
         ["platform_profile_unavailable"] = "Nieudostępniany przez firmware",
@@ -697,7 +694,6 @@ public static class Polish
         ["ally_triggercal_apply"] = "Zastosuj spusty",
         ["ally_stickcal_capture"] = "Auto-przechwyt (poruszaj gałkami i spustami, 3s)",
         ["ally_stickcal_capture_running"] = "Przechwytywanie... poruszaj gałkami i spustami (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Tylne łopatki",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Pamięć APU",

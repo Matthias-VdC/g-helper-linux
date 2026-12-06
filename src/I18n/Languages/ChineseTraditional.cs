@@ -242,7 +242,7 @@ public static class ChineseTraditional
 
         // EXTRA WINDOW
         ["extra_title"] = "更多設定",
-        ["kbd_backlight_header"] = "鍵盤背光",
+        ["kbd_backlight_header"] = "背光",
         ["brightness"] = "亮度",
         ["animation_speed"] = "動畫速度",
         ["power_zones"] = "電源區域",
@@ -349,9 +349,6 @@ public static class ChineseTraditional
         ["dgpu_monitor_hint"] = "停用以允許 dGPU 進入執行階段暫停 (RTD3)",
 
         ["key_bindings_header"] = "按鍵繫結",
-        ["key_rog_m5"] = "ROG / M5 鍵",
-        ["key_fnf4_aura"] = "Fn+F4（Aura）",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "電源管理",
         ["platform_profile_unavailable"] = "韌體未公開此項",
@@ -700,7 +697,6 @@ public static class ChineseTraditional
         ["ally_triggercal_apply"] = "套用扳機",
         ["ally_stickcal_capture"] = "自動擷取（移動搖桿和扳機，3秒）",
         ["ally_stickcal_capture_running"] = "擷取中... 移動搖桿和扳機（3秒）",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "背部撥片",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU 記憶體",

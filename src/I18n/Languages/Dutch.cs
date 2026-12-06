@@ -346,9 +346,6 @@ public static class Dutch
         ["dgpu_monitor_hint"] = "Uitschakelen om dGPU in slaapstand (RTD3) te laten gaan",
 
         ["key_bindings_header"] = "Toetsbindingen",
-        ["key_rog_m5"] = "ROG / M5-toets",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Energiebeheer",
         ["platform_profile_unavailable"] = "Niet beschikbaar via firmware",
@@ -697,7 +694,6 @@ public static class Dutch
         ["ally_triggercal_apply"] = "Triggers toepassen",
         ["ally_stickcal_capture"] = "Automatische opname (beweeg sticks & triggers, 3s)",
         ["ally_stickcal_capture_running"] = "Opnemen... beweeg sticks & triggers (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Achterste paddles",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-geheugen",

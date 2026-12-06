@@ -411,9 +411,6 @@ public static class Nepali
         ["dgpu_monitor_hint"] = "dGPU लाई रनटाइम सस्पेन्ड (RTD3) मा जान दिन अक्षम गर्नुहोस्",
 
         ["key_bindings_header"] = "कुञ्जी बाइन्डिङहरू",
-        ["key_rog_m5"] = "ROG / M5 कुञ्जी",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "पावर व्यवस्थापन",
         ["platform_profile_unavailable"] = "फर्मवेयरमा उपलब्ध छैन",
@@ -747,7 +744,6 @@ public static class Nepali
         ["ally_stickcal_capture_running"] = "क्याप्चर हुँदै... स्टिक र ट्रिगर सार्नुहोस् (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "पछाडिका प्याडल",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

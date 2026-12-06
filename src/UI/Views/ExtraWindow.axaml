@@ -12,74 +12,32 @@
         Background="#1C1C1C"
         Icon="avares://ghelper/UI/Assets/standard.ico">
 
-    <Window.Resources>
-        <x:Double x:Key="TabStripItemPipeThickness">3</x:Double>
-    </Window.Resources>
-
     <Window.Styles>
-
-        <!-- Segmented tab strip: icon above label, accent pipe on the active tab -->
-        <Style Selector="TabStrip#tabStrip">
-            <Setter Property="Background" Value="#262626" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Padding" Value="3" />
-        </Style>
-        <Style Selector="TabStripItem">
-            <Setter Property="FontSize" Value="11" />
-            <Setter Property="FontWeight" Value="Normal" />
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="4,7,4,2" />
-            <Setter Property="Margin" Value="1,0" />
-            <Setter Property="CornerRadius" Value="5" />
+        <!-- Windows Extra Settings: flat sections, each under a full-width
+             header strip with a bold title. No cards. -->
+        <Style Selector="Border.panel">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
-        <Style Selector="TabStripItem:selected">
-            <Setter Property="Background" Value="#373737" />
+        <Style Selector="Border.panel > StackPanel">
+            <Setter Property="Margin" Value="14,0,14,10" />
         </Style>
-        <Style Selector="TabStripItem:pointerover /template/ Border#PART_LayoutRoot">
-            <Setter Property="Background" Value="#303030" />
-        </Style>
-        <Style Selector="TabStripItem:selected:pointerover /template/ Border#PART_LayoutRoot">
-            <Setter Property="Background" Value="#404040" />
-        </Style>
-        <Style Selector="TabStripItem:pressed /template/ Border#PART_LayoutRoot">
+        <Style Selector="Border.panel-header">
             <Setter Property="Background" Value="#2A2A2A" />
+            <Setter Property="Padding" Value="14,7" />
         </Style>
-        <Style Selector="TabStripItem:selected:pressed /template/ Border#PART_LayoutRoot">
-            <Setter Property="Background" Value="#353535" />
+        <Style Selector="Border.panel > StackPanel > Border.panel-header">
+            <Setter Property="Margin" Value="-14,0,-14,8" />
         </Style>
-        <Style Selector="TabStripItem /template/ Border#PART_SelectedPipe">
-            <Setter Property="Background" Value="#4CC2FF" />
-            <Setter Property="Width" Value="18" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
+        <Style Selector="Border.panel-header TextBlock.header">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <!-- Room under the label for the pipe (the template pins its margin) -->
-        <Style Selector="TabStripItem > StackPanel">
-            <Setter Property="Margin" Value="0,0,0,7" />
-        </Style>
-        <Style Selector="TabStripItem TextBlock">
-            <Setter Property="Foreground" Value="#9A9A9A" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-        </Style>
-        <Style Selector="TabStripItem:pointerover TextBlock">
-            <Setter Property="Foreground" Value="#DADADA" />
-        </Style>
-        <Style Selector="TabStripItem:selected TextBlock">
+        <Style Selector="TextBlock.label-dim">
             <Setter Property="Foreground" Value="#F0F0F0" />
         </Style>
-        <Style Selector="TabStripItem ctrl|Icon">
-            <Setter Property="Width" Value="18" />
-            <Setter Property="Height" Value="18" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="Opacity" Value="0.55" />
-        </Style>
-        <Style Selector="TabStripItem:selected ctrl|Icon, TabStripItem:pointerover ctrl|Icon">
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-
     </Window.Styles>
 
     <DockPanel>
@@ -88,43 +46,73 @@
              Laptop Backlight, then the other sections. Each section is a
              Border.panel whose StackPanel starts with the header. -->
         <ScrollViewer x:Name="scrollContent" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="10,0,10,10" Spacing="5">
+            <StackPanel Margin="0" Spacing="0">
 
 
                 <!-- INPUT -->
-                <StackPanel x:Name="tabInput" Spacing="5">
+                <StackPanel x:Name="tabInput" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerKeyBindings" Classes="header" Text="{i18n:Label key_bindings_header}" />
+                            <Border Classes="panel-header">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <ctrl:Icon Grid.Column="0" IconName="keyboard" Bold="True" Width="18" Height="18"
+                                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBlock Grid.Column="1" x:Name="headerKeyBindings" Classes="header" Text="{i18n:Label key_bindings_header}" />
+                                    <Button Grid.Column="2" x:Name="buttonResetBindings" Classes="ghelper" Height="26" MinWidth="100"
+                                            Padding="10,0" Content="{i18n:Label reset}" Click="ButtonResetBindings_Click" />
+                                </Grid>
                             </Border>
 
-                            <!-- ROG / M5 Key -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyM4" Text="ROG / M5 Key"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyM4"
-                                          Width="220" Height="28"
-                                          SelectionChanged="ComboKeyBinding_Changed" />
+                            <!-- Strix M1/M2/M3/M5 firmware bindings (MKeyControl); shown
+                                 when the keyboard controller reports a remap block. -->
+                            <StackPanel x:Name="panelMKeys" IsVisible="False">
+                                <TextBlock x:Name="headerMKeys" IsVisible="False" />
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowMKeyM1">
+                                <TextBlock Grid.Column="0" Text="M1:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM1" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboMKey_Changed" />
                             </Grid>
-
-                            <!-- Fn+F4 (Aura) -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF4" Text="Fn+F4 (Aura)"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF4"
-                                          Width="220" Height="28"
-                                          SelectionChanged="ComboKeyBinding_Changed" />
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowMKeyM2">
+                                <TextBlock Grid.Column="0" Text="M2:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM2" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboMKey_Changed" />
                             </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowMKeyM3">
+                                <TextBlock Grid.Column="0" Text="M3:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM3" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboMKey_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowMKeyM5">
+                                <TextBlock Grid.Column="0" Text="M5:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM5" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboMKey_Changed" />
+                            </Grid>
+                                <Button x:Name="buttonMKeyReset" IsVisible="False" Click="ButtonMKeyReset_Click">
+                                    <TextBlock x:Name="labelMKeyReset" />
+                                </Button>
+                            </StackPanel>
 
-                            <!-- Fn+F5 / M4 (Performance) -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF5" Text="Fn+F5 / M4"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF5"
-                                          Width="220" Height="28"
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF5" Text="M4:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF5" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
+                                <TextBox Grid.Column="2" x:Name="textKeyFnF5" Watermark="action" Height="28" Margin="6,0,0,0"
+                                         VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyM4" Text="M5/ROG:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyM4" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                                <TextBox Grid.Column="2" x:Name="textKeyM4" Watermark="action" Height="28" Margin="6,0,0,0"
+                                         VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF4" Text="FN+F4:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF4" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                                <TextBox Grid.Column="2" x:Name="textKeyFnF4" Watermark="action" Height="28" Margin="6,0,0,0"
+                                         VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
 
                             <CheckBox x:Name="checkTabletMode" Content="{i18n:Label tablet_mode_switch}"
@@ -132,15 +120,13 @@
                                       IsCheckedChanged="CheckTabletMode_Changed" />
 
                             <!-- Function Key Remap (software fn-lock) -->
-                            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock x:Name="labelFnLockTeaser" Classes="label-dim"
-                                               Text="{i18n:Label fnlock_header}" />
-                                    <TextBlock x:Name="labelFnLockTeaserSub" Classes="label-dim"
-                                               Text="{i18n:Label fnlock_teaser_sub}"
-                                               FontSize="10" Margin="0,2,0,0" />
-                                </StackPanel>
-                                <Button Grid.Column="1" x:Name="buttonFnLockDetails" Classes="ghelper"
+                            <Grid ColumnDefinitions="130,*,Auto" Margin="0,3">
+                                <TextBlock Grid.Column="0" x:Name="labelFnLockTeaser" VerticalAlignment="Center"
+                                           Text="{i18n:Label fnlock_header}" />
+                                <TextBlock Grid.Column="1" x:Name="labelFnLockTeaserSub" Classes="label-dim"
+                                           Text="{i18n:Label fnlock_teaser_sub}" Opacity="0.6"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <Button Grid.Column="2" x:Name="buttonFnLockDetails" Classes="ghelper"
                                         Height="28" VerticalAlignment="Center"
                                         Click="ButtonFnLockDetails_Click">
                                     <TextBlock x:Name="labelFnLockDetails" Text="{i18n:Label details}" FontSize="11" />
@@ -148,75 +134,89 @@
                             </Grid>
                         </StackPanel>
                     </Border>
-
-                    <!-- M-KEY FIRMWARE BINDINGS (Strix macro keys M1/M2/M3/M5).
-                         Writes an EC opcode so the physical key emits the chosen
-                         hardware function at the firmware level. Hidden unless the
-                         keyboard controller reports a remap block (MKeyControl). -->
-                    <Border x:Name="panelMKeys" Classes="panel" IsVisible="False">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerMKeys" Classes="header" Text="M-Key Bindings" />
-                            </Border>
-
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM1">
-                                <TextBlock Grid.Column="0" Text="M1" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM1" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM2">
-                                <TextBlock Grid.Column="0" Text="M2" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM2" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM3">
-                                <TextBlock Grid.Column="0" Text="M3" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM3" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM5">
-                                <TextBlock Grid.Column="0" Text="M5" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM5" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-
-                            <Button x:Name="buttonMKeyReset" Classes="ghelper" Height="28"
-                                    HorizontalAlignment="Left" Margin="0,8,0,0"
-                                    Click="ButtonMKeyReset_Click">
-                                <TextBlock x:Name="labelMKeyReset" Text="Reset" FontSize="11" />
-                            </Button>
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
 
                 <!-- LIGHTING -->
-                <StackPanel x:Name="tabLighting" Spacing="5">
+                <StackPanel x:Name="tabLighting" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerKbdBacklight" Classes="header" Text="{i18n:Label kbd_backlight_header}" />
+                            <Border Classes="panel-header">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                                    <ctrl:Icon Grid.Column="0" IconName="bulb" Bold="True" Width="18" Height="18"
+                                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBlock Grid.Column="1" x:Name="headerKbdBacklight" Classes="header" Text="{i18n:Label kbd_backlight_header}" />
+                                    <!-- Windows: the brightness slider sits in the header -->
+                                    <Slider Grid.Column="2" x:Name="sliderKbdBrightness" Margin="60,-8,0,-8"
+                                            Minimum="0" Maximum="3" Value="3"
+                                            TickFrequency="1" IsSnapToTickEnabled="True"
+                                            ValueChanged="SliderKbdBrightness_ValueChanged" />
+                                    <TextBlock Grid.Column="3" x:Name="labelKbdBrightness" IsVisible="False" Text="3" />
+                                    <TextBlock Grid.Column="3" x:Name="labelKbdBrightnessLabel" IsVisible="False" />
+                                </Grid>
                             </Border>
 
-                            <!-- Brightness slider (0-3) -->
-                            <Grid ColumnDefinitions="120,*,40" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKbdBrightnessLabel" Text="{i18n:Label brightness}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" x:Name="sliderKbdBrightness"
-                                        Minimum="0" Maximum="3" Value="3"
-                                        TickFrequency="1" IsSnapToTickEnabled="True"
-                                        ValueChanged="SliderKbdBrightness_ValueChanged" />
-                                <TextBlock Grid.Column="2" x:Name="labelKbdBrightness"
-                                           Classes="value" Text="3"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Grid>
+                            <!-- Power Zone Checkboxes -->
+                            <StackPanel>
+                                <TextBlock x:Name="labelPowerZones" Text="{i18n:Label power_zones}" IsVisible="False" />
+
+                                <!-- Header row -->
+                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,2" IsVisible="False">
+                                    <TextBlock Grid.Column="0" Text="" />
+                                    <TextBlock Grid.Column="1" x:Name="labelColAwake" Text="{i18n:Label awake}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" x:Name="labelColBoot" Text="{i18n:Label boot}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" x:Name="labelColSleep" Text="{i18n:Label sleep}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" x:Name="labelColShutdown" Text="{i18n:Label shutdown}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
+                                    <TextBlock Grid.Column="5" x:Name="labelColBattery" Text="{i18n:Label battery}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
+                                </Grid>
+
+                                <!-- Keyboard row -->
+                                <Grid ColumnDefinitions="110,Auto,Auto,Auto,Auto,Auto" Margin="0,2" x:Name="rowPowerKeyboard">
+                                    <TextBlock Grid.Column="0" x:Name="labelRowKeyboard" Text="{i18n:Label kbd_keyboard}" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <CheckBox Grid.Column="1" x:Name="checkAwake" Content="{i18n:Label awake}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="2" x:Name="checkBoot" Content="{i18n:Label boot}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="3" x:Name="checkSleep" Content="{i18n:Label sleep}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="4" x:Name="checkShutdown" Content="{i18n:Label shutdown}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="5" x:Name="checkBattery" Content="{i18n:Label battery}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                </Grid>
+
+                                <!-- Logo row -->
+                                <Grid ColumnDefinitions="110,Auto,Auto,Auto,Auto,Auto" Margin="0,2" x:Name="rowPowerLogo">
+                                    <TextBlock Grid.Column="0" x:Name="labelRowLogo" Text="{i18n:Label kbd_logo}" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <CheckBox Grid.Column="1" x:Name="checkAwakeLogo" Content="{i18n:Label awake}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="2" x:Name="checkBootLogo" Content="{i18n:Label boot}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="3" x:Name="checkSleepLogo" Content="{i18n:Label sleep}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="4" x:Name="checkShutdownLogo" Content="{i18n:Label shutdown}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="5" x:Name="checkBatteryLogo" Content="{i18n:Label battery}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                </Grid>
+
+                                <!-- Lightbar row -->
+                                <Grid ColumnDefinitions="110,Auto,Auto,Auto,Auto,Auto" Margin="0,2" x:Name="rowPowerBar">
+                                    <TextBlock Grid.Column="0" x:Name="labelRowLightbar" Text="{i18n:Label kbd_lightbar}" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <CheckBox Grid.Column="1" x:Name="checkAwakeBar" Content="{i18n:Label awake}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="2" x:Name="checkBootBar" Content="{i18n:Label boot}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="3" x:Name="checkSleepBar" Content="{i18n:Label sleep}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="4" x:Name="checkShutdownBar" Content="{i18n:Label shutdown}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="5" x:Name="checkBatteryBar" Content="{i18n:Label battery}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                </Grid>
+
+                                <!-- Lid row -->
+                                <Grid ColumnDefinitions="110,Auto,Auto,Auto,Auto,Auto" Margin="0,2" x:Name="rowPowerLid">
+                                    <TextBlock Grid.Column="0" x:Name="labelRowLid" Text="{i18n:Label kbd_lid}" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <CheckBox Grid.Column="1" x:Name="checkAwakeLid" Content="{i18n:Label awake}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="2" x:Name="checkBootLid" Content="{i18n:Label boot}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="3" x:Name="checkSleepLid" Content="{i18n:Label sleep}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="4" x:Name="checkShutdownLid" Content="{i18n:Label shutdown}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                    <CheckBox Grid.Column="5" x:Name="checkBatteryLid" Content="{i18n:Label battery}" Margin="0,0,18,0" IsCheckedChanged="CheckPower_Changed" />
+                                </Grid>
+                            </StackPanel>
 
                             <!-- Animation Speed -->
-                            <Grid ColumnDefinitions="120,*" Margin="0,4">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,4">
                                 <TextBlock Grid.Column="0" x:Name="labelAnimSpeed" Text="{i18n:Label animation_speed}"
                                            Classes="label-dim" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKbdSpeed"
-                                          Width="120" Height="28"
+                                          Width="180" Height="28"
                                           SelectionChanged="ComboKbdSpeed_Changed" />
                             </Grid>
 
@@ -227,61 +227,6 @@
                             <CheckBox x:Name="checkStatusLed" Content="LED status indicators"
                                       Margin="0,4" IsVisible="False"
                                       IsCheckedChanged="CheckStatusLed_Changed" />
-
-                            <!-- Power Zone Checkboxes -->
-                            <StackPanel>
-                                <TextBlock x:Name="labelPowerZones" Text="{i18n:Label power_zones}" Classes="label-dim" Margin="0,8,0,4" FontWeight="SemiBold" />
-
-                                <!-- Header row -->
-                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,2">
-                                    <TextBlock Grid.Column="0" Text="" />
-                                    <TextBlock Grid.Column="1" x:Name="labelColAwake" Text="{i18n:Label awake}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="2" x:Name="labelColBoot" Text="{i18n:Label boot}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="3" x:Name="labelColSleep" Text="{i18n:Label sleep}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="4" x:Name="labelColShutdown" Text="{i18n:Label shutdown}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="5" x:Name="labelColBattery" Text="{i18n:Label battery}" Classes="label-dim" FontSize="10" HorizontalAlignment="Center" />
-                                </Grid>
-
-                                <!-- Keyboard row -->
-                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,1" x:Name="rowPowerKeyboard">
-                                    <TextBlock Grid.Column="0" x:Name="labelRowKeyboard" Text="{i18n:Label kbd_keyboard}" Classes="label-dim" FontSize="11" VerticalAlignment="Center" />
-                                    <CheckBox Grid.Column="1" x:Name="checkAwake" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="2" x:Name="checkBoot" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="3" x:Name="checkSleep" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="4" x:Name="checkShutdown" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="5" x:Name="checkBattery" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                </Grid>
-
-                                <!-- Logo row -->
-                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,1" x:Name="rowPowerLogo">
-                                    <TextBlock Grid.Column="0" x:Name="labelRowLogo" Text="{i18n:Label kbd_logo}" Classes="label-dim" FontSize="11" VerticalAlignment="Center" />
-                                    <CheckBox Grid.Column="1" x:Name="checkAwakeLogo" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="2" x:Name="checkBootLogo" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="3" x:Name="checkSleepLogo" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="4" x:Name="checkShutdownLogo" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="5" x:Name="checkBatteryLogo" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                </Grid>
-
-                                <!-- Lightbar row -->
-                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,1" x:Name="rowPowerBar">
-                                    <TextBlock Grid.Column="0" x:Name="labelRowLightbar" Text="{i18n:Label kbd_lightbar}" Classes="label-dim" FontSize="11" VerticalAlignment="Center" />
-                                    <CheckBox Grid.Column="1" x:Name="checkAwakeBar" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="2" x:Name="checkBootBar" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="3" x:Name="checkSleepBar" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="4" x:Name="checkShutdownBar" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="5" x:Name="checkBatteryBar" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                </Grid>
-
-                                <!-- Lid row -->
-                                <Grid ColumnDefinitions="80,60,60,60,60,60" Margin="0,1" x:Name="rowPowerLid">
-                                    <TextBlock Grid.Column="0" x:Name="labelRowLid" Text="{i18n:Label kbd_lid}" Classes="label-dim" FontSize="11" VerticalAlignment="Center" />
-                                    <CheckBox Grid.Column="1" x:Name="checkAwakeLid" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="2" x:Name="checkBootLid" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="3" x:Name="checkSleepLid" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="4" x:Name="checkShutdownLid" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                    <CheckBox Grid.Column="5" x:Name="checkBatteryLid" HorizontalAlignment="Center" IsCheckedChanged="CheckPower_Changed" />
-                                </Grid>
-                            </StackPanel>
 
                             <!-- Rear Light (Z13 only) - independent rear-glow zone with own mode + color -->
                             <StackPanel x:Name="panelRearLight" IsVisible="False" Margin="0,12,0,0">
@@ -305,7 +250,7 @@
                     <!-- Slash LED Bar (A-cover lighting on Zephyrus/Strix models) -->
                     <Border x:Name="panelSlash" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="labelSlashHeader" Classes="header" Text="{i18n:Label slash_header}" />
                             </Border>
 
@@ -370,11 +315,11 @@
                 </StackPanel>
 
                 <!-- POWER -->
-                <StackPanel x:Name="tabPower" Spacing="5">
+                <StackPanel x:Name="tabPower" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerPowerMgmt" Classes="header" Text="{i18n:Label power_mgmt_header}" />
                             </Border>
 
@@ -460,7 +405,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerBattery" Classes="header" Text="{i18n:Label sysinfo_battery_header}" />
                             </Border>
 
@@ -493,7 +438,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerSleep" Classes="header" Text="{i18n:Label sleep}" />
                             </Border>
 
@@ -513,11 +458,11 @@
                 </StackPanel>
 
                 <!-- GPU -->
-                <StackPanel x:Name="tabGpu" Spacing="5">
+                <StackPanel x:Name="tabGpu" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerGpu" Classes="header" Text="{i18n:Label tab_gpu}" />
                             </Border>
 
@@ -551,7 +496,7 @@
                          GPUModeControl.HasSecondGpu(). -->
                     <Border Classes="panel" x:Name="panelGpuBackend" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerGpuBackend" Classes="header" Text="{i18n:Label gpu_backend_header}" />
                             </Border>
 
@@ -618,7 +563,7 @@
                          asus-armoury kernel attribute is present) -->
                     <Border x:Name="panelApuMem" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="labelApuMemHeader" Classes="header" Text="{i18n:Label ally_apu_mem_header}" />
                             </Border>
                             <StackPanel>
@@ -643,7 +588,7 @@
                          0x5E. State persists in xmg_light / xmg_brightness. -->
                     <Border x:Name="panelXGM" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="labelXgmHeader" Classes="header" Text="{i18n:Label xgm_extra_header}" />
                             </Border>
                             <CheckBox x:Name="checkXGMLights" Content="{i18n:Label xgm_extra_lights_label}"
@@ -672,11 +617,11 @@
                 </StackPanel>
 
                 <!-- DISPLAY -->
-                <StackPanel x:Name="tabDisplay" Spacing="5">
+                <StackPanel x:Name="tabDisplay" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerDisplay" Classes="header" Text="{i18n:Label display_header}" />
                             </Border>
 
@@ -747,7 +692,7 @@
                     <!-- ScreenPad (Duo models): visible when the asus_screenpad backlight exists -->
                     <Border x:Name="panelScreenpad" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerScreenpad" Classes="header" Text="{i18n:Label screenpad}" />
                             </Border>
 
@@ -774,11 +719,11 @@
                 </StackPanel>
 
                 <!-- DEVICES -->
-                <StackPanel x:Name="tabDevices" Spacing="5">
+                <StackPanel x:Name="tabDevices" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerDevices" Classes="header" Text="{i18n:Label extra_tab_devices}" />
                             </Border>
 
@@ -807,7 +752,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerPeripherals" Classes="header" Text="{i18n:Label peripherals_header}" />
                             </Border>
 
@@ -825,11 +770,11 @@
                 </StackPanel>
 
                 <!-- GENERAL -->
-                <StackPanel x:Name="tabGeneral" Spacing="5">
+                <StackPanel x:Name="tabGeneral" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="labelAppearanceHeader" Classes="header" Text="{i18n:Label appearance_header}" />
                             </Border>
                             <Grid ColumnDefinitions="120,*" Margin="0,4">
@@ -853,7 +798,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerStartup" Classes="header" Text="{i18n:Label extra_section_startup}" />
                             </Border>
                             <CheckBox x:Name="checkSilentStart" Content="{i18n:Label start_minimized}"
@@ -864,7 +809,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerTrayIcons" Classes="header" Text="{i18n:Label tray_icons_header}" />
                             </Border>
 
@@ -877,7 +822,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" />
                             </Border>
 
@@ -898,7 +843,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
+                            <Border Classes="panel-header">
                                 <TextBlock x:Name="headerSystemInfo" Classes="header" Text="{i18n:Label system_info_header}" />
                             </Border>
 

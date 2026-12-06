@@ -259,8 +259,8 @@ public static class Lithuanian
         ["key_fnf5"] = "Fn+F5 / M4 (Našumas)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "Papildomi nustatymai",
-        ["kbd_backlight_header"] = "Klaviatūros foninis apšvietimas",
+        ["extra_title"] = "Išplėstiniai nustatymai",
+        ["kbd_backlight_header"] = "Apšvietimas",
         ["brightness"] = "Ryškumas",
         ["animation_speed"] = "Animacijos greitis",
         ["power_zones"] = "Maitinimo zonos",
@@ -411,9 +411,6 @@ public static class Lithuanian
         ["dgpu_monitor_hint"] = "Išjunkite, kad dGPU galėtų pereiti į miego režimą (RTD3)",
 
         ["key_bindings_header"] = "Klavišų susiejimai",
-        ["key_rog_m5"] = "ROG / M5 klavišas",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Maitinimo valdymas",
         ["platform_profile_unavailable"] = "Programinė aparatinė įranga to nepateikia",
@@ -747,7 +744,6 @@ public static class Lithuanian
         ["ally_stickcal_capture_running"] = "Fiksuojama... judinkite svirtis ir gaidukus (3 s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Galinės mentelės",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

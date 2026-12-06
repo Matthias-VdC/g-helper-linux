@@ -349,9 +349,6 @@ public static class Thai
         ["dgpu_monitor_hint"] = "ปิดเพื่อให้ dGPU เข้าสู่โหมดพักการทำงาน (RTD3)",
 
         ["key_bindings_header"] = "การผูกปุ่ม",
-        ["key_rog_m5"] = "ปุ่ม ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "การจัดการพลังงาน",
         ["platform_profile_unavailable"] = "เฟิร์มแวร์ไม่ได้แสดงข้อมูลนี้",
@@ -700,7 +697,6 @@ public static class Thai
         ["ally_triggercal_apply"] = "ใช้ทริกเกอร์",
         ["ally_stickcal_capture"] = "จับอัตโนมัติ (ขยับสติ๊กและทริกเกอร์ 3 วินาที)",
         ["ally_stickcal_capture_running"] = "กำลังจับ... ขยับสติ๊กและทริกเกอร์ (3 วินาที)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "แพดเดิ้ลด้านหลัง",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "หน่วยความจำ APU",

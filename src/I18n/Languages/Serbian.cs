@@ -349,9 +349,6 @@ public static class Serbian
         ["dgpu_monitor_hint"] = "Искључите да дозволите dGPU да уђе у стање мировања (RTD3)",
 
         ["key_bindings_header"] = "Пречице тастера",
-        ["key_rog_m5"] = "ROG / M5 тастер",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Управљање напајањем",
         ["platform_profile_unavailable"] = "Фирмвер не пружа ову опцију",
@@ -700,7 +697,6 @@ public static class Serbian
         ["ally_triggercal_apply"] = "Примени окидаче",
         ["ally_stickcal_capture"] = "Ауто-снимање (померајте стикове и окидаче, 3с)",
         ["ally_stickcal_capture_running"] = "Снимање... померајте стикове и окидаче (3с)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Задње пегле",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU меморија",

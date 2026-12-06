@@ -349,9 +349,6 @@ public static class Swedish
         ["dgpu_monitor_hint"] = "Inaktivera för att låta dGPU gå i viloläge (RTD3)",
 
         ["key_bindings_header"] = "Tangentbindningar",
-        ["key_rog_m5"] = "ROG / M5-tangent",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Strömhantering",
         ["platform_profile_unavailable"] = "Tillhandahålls inte av firmware",
@@ -700,7 +697,6 @@ public static class Swedish
         ["ally_triggercal_apply"] = "Tillämpa triggers",
         ["ally_stickcal_capture"] = "Auto-fånga (rör sticks & triggers, 3s)",
         ["ally_stickcal_capture_running"] = "Fångar... rör sticks & triggers (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Bakre paddel",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-minne",

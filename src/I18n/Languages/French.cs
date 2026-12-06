@@ -346,9 +346,6 @@ public static class French
         ["dgpu_monitor_hint"] = "Désactiver pour permettre la mise en veille du dGPU (RTD3)",
 
         ["key_bindings_header"] = "Raccourcis clavier",
-        ["key_rog_m5"] = "Touche ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Gestion de l'alimentation",
         ["platform_profile_unavailable"] = "Non exposé par le firmware",
@@ -697,7 +694,6 @@ public static class French
         ["ally_triggercal_apply"] = "Appliquer gâchettes",
         ["ally_stickcal_capture"] = "Capture auto (bouger sticks & gâchettes, 3s)",
         ["ally_stickcal_capture_running"] = "Capture... bouger sticks & gâchettes (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Palettes arrière",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Mémoire APU",

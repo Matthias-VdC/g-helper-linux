@@ -346,9 +346,6 @@ public static class Czech
         ["dgpu_monitor_hint"] = "Vypnout pro přechod dGPU do režimu spánku (RTD3)",
 
         ["key_bindings_header"] = "Přiřazení kláves",
-        ["key_rog_m5"] = "Klávesa ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Správa napájení",
         ["platform_profile_unavailable"] = "Firmwarem neposkytováno",
@@ -697,7 +694,6 @@ public static class Czech
         ["ally_triggercal_apply"] = "Použít spouště",
         ["ally_stickcal_capture"] = "Auto-zachycení (pohybujte páčkami a spouštěmi, 3s)",
         ["ally_stickcal_capture_running"] = "Zachycuji... pohybujte páčkami a spouštěmi (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Zadní pádla",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Paměť APU",

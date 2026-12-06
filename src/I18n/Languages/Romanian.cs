@@ -239,7 +239,7 @@ public static class Romanian
 
         // EXTRA WINDOW
         ["extra_title"] = "Setări suplimentare",
-        ["kbd_backlight_header"] = "Iluminare tastatură",
+        ["kbd_backlight_header"] = "Lumina de fundal",
         ["brightness"] = "Luminozitate",
         ["animation_speed"] = "Viteză animație",
         ["power_zones"] = "Zone de alimentare",
@@ -346,9 +346,6 @@ public static class Romanian
         ["dgpu_monitor_hint"] = "Dezactivați pentru a permite dGPU să intre în suspendare (RTD3)",
 
         ["key_bindings_header"] = "Asocieri taste",
-        ["key_rog_m5"] = "Tasta ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Gestionare alimentare",
         ["platform_profile_unavailable"] = "Nu este expus de firmware",
@@ -697,7 +694,6 @@ public static class Romanian
         ["ally_triggercal_apply"] = "Aplică triggere",
         ["ally_stickcal_capture"] = "Captură auto (mișcă stickuri și triggere, 3s)",
         ["ally_stickcal_capture_running"] = "Captură... mișcă stickuri și triggere (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Padele spate",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Memorie APU",

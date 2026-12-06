@@ -242,7 +242,7 @@ public static class ChineseSimplified
 
         // EXTRA WINDOW
         ["extra_title"] = "更多设置",
-        ["kbd_backlight_header"] = "键盘背光",
+        ["kbd_backlight_header"] = "背光",
         ["brightness"] = "亮度",
         ["animation_speed"] = "动画速度",
         ["power_zones"] = "电源区域",
@@ -349,9 +349,6 @@ public static class ChineseSimplified
         ["dgpu_monitor_hint"] = "禁用以允许 dGPU 进入运行时挂起 (RTD3)",
 
         ["key_bindings_header"] = "按键绑定",
-        ["key_rog_m5"] = "ROG / M5 键",
-        ["key_fnf4_aura"] = "Fn+F4（Aura）",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "电源管理",
         ["platform_profile_unavailable"] = "固件未公开此项",
@@ -700,7 +697,6 @@ public static class ChineseSimplified
         ["ally_triggercal_apply"] = "应用扳机",
         ["ally_stickcal_capture"] = "自动捕捉（移动摇杆和扳机，3秒）",
         ["ally_stickcal_capture_running"] = "捕捉中... 移动摇杆和扳机（3秒）",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "背部拨片",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU 内存",

@@ -241,8 +241,8 @@ public static class Japanese
         ["key_fnf5"] = "Fn+F5 / M4 (パフォーマンス)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "詳細設定",
-        ["kbd_backlight_header"] = "キーボードバックライト",
+        ["extra_title"] = "その他の設定",
+        ["kbd_backlight_header"] = "ラップトップのバックライト",
         ["brightness"] = "輝度",
         ["animation_speed"] = "アニメーション速度",
         ["power_zones"] = "電源ゾーン",
@@ -349,9 +349,6 @@ public static class Japanese
         ["dgpu_monitor_hint"] = "無効にすると dGPU がランタイムサスペンド (RTD3) に移行します",
 
         ["key_bindings_header"] = "キーバインド",
-        ["key_rog_m5"] = "ROG / M5 キー",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "電源管理",
         ["platform_profile_unavailable"] = "ファームウェアが公開していません",
@@ -700,7 +697,6 @@ public static class Japanese
         ["ally_triggercal_apply"] = "トリガーを適用",
         ["ally_stickcal_capture"] = "自動キャプチャ (スティックとトリガーを動かす、3秒)",
         ["ally_stickcal_capture_running"] = "キャプチャ中... スティックとトリガーを動かしてください (3秒)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "背面パドル",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU メモリ",

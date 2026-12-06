@@ -47,6 +47,9 @@ public static class InputDispatcher
         // BIOS revision and aren't standard XInput - Ally users will need to
         // discover them with `evtest` and map via the existing key-binding UI.
         { "ally_toggle_mode",  "Ally: Toggle Controller Mode" },
+        // Windows "Custom": runs the command typed in the row's action box
+        // (config "<key>_custom").
+        { "custom",            "Custom" },
     };
 
     /// <summary>Default actions for each configurable key (matches Windows G-Helper).</summary>
@@ -90,6 +93,7 @@ public static class InputDispatcher
             "screenpad_up" => Labels.Get("action_screenpad_up"),
             "screenpad_down" => Labels.Get("action_screenpad_down"),
             "ally_toggle_mode" => Labels.Get("action_ally_toggle_mode"),
+            "custom" => "Custom",
             _ => actionId
         };
     }
@@ -154,6 +158,11 @@ public static class InputDispatcher
     {
         string action = GetKeyAction(bindingName);
         Logger.WriteLine($"Key binding: {bindingName} → action={action}");
+        if (action == "custom")
+        {
+            RunCustomAction(bindingName);
+            return;
+        }
         ExecuteKeyAction(action);
     }
 
@@ -182,6 +191,30 @@ public static class InputDispatcher
     /// </summary>
     public static void RaiseActionFromFnLock(string action) =>
         Avalonia.Threading.Dispatcher.UIThread.Post(() => ExecuteKeyAction(action));
+
+    /// <summary>Windows InputDispatcher.CustomKey: run the command saved in
+    /// "<binding>_custom". (Windows also accepts raw key codes there; on Linux
+    /// only commands are supported.)</summary>
+    private static void RunCustomAction(string bindingName)
+    {
+        string? cmd = AppConfig.GetString(bindingName + "_custom");
+        if (string.IsNullOrWhiteSpace(cmd))
+            return;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "/bin/sh",
+                ArgumentList = { "-c", cmd },
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            });
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"Custom action for {bindingName} failed: {cmd}", ex);
+        }
+    }
 
     /// <summary>Execute a key action by its action ID.</summary>
     public static void ExecuteKeyAction(string action)

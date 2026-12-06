@@ -411,9 +411,6 @@ public static class Hindi
         ["dgpu_monitor_hint"] = "dGPU को रनटाइम सस्पेंड (RTD3) में जाने देने के लिए अक्षम करें",
 
         ["key_bindings_header"] = "कुंजी बाइंडिंग",
-        ["key_rog_m5"] = "ROG / M5 कुंजी",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "पावर प्रबंधन",
         ["platform_profile_unavailable"] = "फर्मवेयर द्वारा उजागर नहीं",
@@ -747,7 +744,6 @@ public static class Hindi
         ["ally_stickcal_capture_running"] = "कैप्चर हो रहा है... स्टिक और ट्रिगर हिलाएँ (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "बैक पैडल",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

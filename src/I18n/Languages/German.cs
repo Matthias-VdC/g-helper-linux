@@ -238,8 +238,8 @@ public static class German
         ["key_fnf5"] = "Fn+F5 / M4 (Leistung)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "Erweiterte Einstellungen",
-        ["kbd_backlight_header"] = "Tastaturbeleuchtung",
+        ["extra_title"] = "Extra-Einstellungen",
+        ["kbd_backlight_header"] = "Laptopbeleuchtung",
         ["brightness"] = "Helligkeit",
         ["animation_speed"] = "Animationsgeschwindigkeit",
         ["power_zones"] = "Stromzonen",
@@ -346,9 +346,6 @@ public static class German
         ["dgpu_monitor_hint"] = "Deaktivieren, damit die dGPU in den Ruhezustand (RTD3) wechseln kann",
 
         ["key_bindings_header"] = "Tastenbelegung",
-        ["key_rog_m5"] = "ROG / M5 Taste",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Energieverwaltung",
         ["platform_profile_unavailable"] = "Von Firmware nicht bereitgestellt",
@@ -697,7 +694,6 @@ public static class German
         ["ally_triggercal_apply"] = "Trigger anwenden",
         ["ally_stickcal_capture"] = "Auto-Erfassung (Sticks & Trigger bewegen, 3s)",
         ["ally_stickcal_capture_running"] = "Erfassung läuft... Sticks & Trigger bewegen (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Rückpaddel",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-Speicher",

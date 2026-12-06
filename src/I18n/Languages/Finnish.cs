@@ -349,9 +349,6 @@ public static class Finnish
         ["dgpu_monitor_hint"] = "Poista käytöstä, jotta dGPU voi siirtyä lepotilaan (RTD3)",
 
         ["key_bindings_header"] = "Näppäinsidokset",
-        ["key_rog_m5"] = "ROG / M5 -näppäin",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Virranhallinta",
         ["platform_profile_unavailable"] = "Laiteohjelmisto ei tarjoa tätä",
@@ -700,7 +697,6 @@ public static class Finnish
         ["ally_triggercal_apply"] = "Ota käyttöön liipaisimet",
         ["ally_stickcal_capture"] = "Auto-tallennus (liikuta tikkuja & liipaisimia, 3s)",
         ["ally_stickcal_capture_running"] = "Tallennetaan... liikuta tikkuja & liipaisimia (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Takamelat",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-muisti",

@@ -349,9 +349,6 @@ public static class Macedonian
         ["dgpu_monitor_hint"] = "Исклучете за да дозволите dGPU да премине во мирување (RTD3)",
 
         ["key_bindings_header"] = "Врзување на копчиња",
-        ["key_rog_m5"] = "ROG / M5 копче",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Управување со напојување",
         ["platform_profile_unavailable"] = "Не е изложено од фирмверот",
@@ -700,7 +697,6 @@ public static class Macedonian
         ["ally_triggercal_apply"] = "Примени окидачи",
         ["ally_stickcal_capture"] = "Авто-снимање (поместете стикови и окидачи, 3с)",
         ["ally_stickcal_capture_running"] = "Снимање... поместете стикови и окидачи (3с)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Задни лопатки",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU меморија",

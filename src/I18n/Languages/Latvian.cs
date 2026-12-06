@@ -411,9 +411,6 @@ public static class Latvian
         ["dgpu_monitor_hint"] = "Atspējot, lai dGPU varētu pāriet miega režīmā (RTD3)",
 
         ["key_bindings_header"] = "Taustiņu sasaistes",
-        ["key_rog_m5"] = "ROG / M5 taustiņš",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Barošanas pārvaldība",
         ["platform_profile_unavailable"] = "Aparātprogrammatūra to neatklāj",
@@ -747,7 +744,6 @@ public static class Latvian
         ["ally_stickcal_capture_running"] = "Notiek tveršana... kustiniet sviras un mēlītes (3 s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Aizmugurējās lāpstiņas",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

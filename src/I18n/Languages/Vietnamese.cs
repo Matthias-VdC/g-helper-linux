@@ -239,7 +239,7 @@ public static class Vietnamese
 
         // EXTRA WINDOW
         ["extra_title"] = "Cài đặt bổ sung",
-        ["kbd_backlight_header"] = "Đèn nền bàn phím",
+        ["kbd_backlight_header"] = "Độ sáng đèn nền",
         ["brightness"] = "Độ sáng",
         ["animation_speed"] = "Tốc độ hoạt ảnh",
         ["power_zones"] = "Vùng nguồn",
@@ -346,9 +346,6 @@ public static class Vietnamese
         ["dgpu_monitor_hint"] = "Tắt để cho dGPU vào chế độ ngủ (RTD3)",
 
         ["key_bindings_header"] = "Gán phím",
-        ["key_rog_m5"] = "Phím ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Quản lý nguồn",
         ["platform_profile_unavailable"] = "Firmware không cung cấp",
@@ -697,7 +694,6 @@ public static class Vietnamese
         ["ally_triggercal_apply"] = "Áp dụng cò",
         ["ally_stickcal_capture"] = "Tự động bắt (di chuyển cần và cò, 3s)",
         ["ally_stickcal_capture_running"] = "Đang bắt... di chuyển cần và cò (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Cần gạt sau",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Bộ nhớ APU",

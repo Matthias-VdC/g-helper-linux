@@ -411,9 +411,6 @@ public static class Slovak
         ["dgpu_monitor_hint"] = "Vypnúť, aby dGPU mohla prejsť do režimu spánku (RTD3)",
 
         ["key_bindings_header"] = "Priradenia klávesov",
-        ["key_rog_m5"] = "Kláves ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Správa napájania",
         ["platform_profile_unavailable"] = "Firmvér to nesprístupňuje",
@@ -747,7 +744,6 @@ public static class Slovak
         ["ally_stickcal_capture_running"] = "Zachytáva sa... hýbte páčkami a spúšťami (3 s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Zadné pádla",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

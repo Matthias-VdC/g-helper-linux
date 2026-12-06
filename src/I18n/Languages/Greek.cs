@@ -349,9 +349,6 @@ public static class Greek
         ["dgpu_monitor_hint"] = "Απενεργοποιήστε για αναστολή λειτουργίας της dGPU (RTD3)",
 
         ["key_bindings_header"] = "Αντιστοιχίσεις πλήκτρων",
-        ["key_rog_m5"] = "Πλήκτρο ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Διαχείριση ενέργειας",
         ["platform_profile_unavailable"] = "Δεν παρέχεται από το firmware",
@@ -700,7 +697,6 @@ public static class Greek
         ["ally_triggercal_apply"] = "Εφαρμογή σκανδάλων",
         ["ally_stickcal_capture"] = "Αυτο-καταγραφή (κουνήστε μοχλούς και σκανδάλες, 3s)",
         ["ally_stickcal_capture_running"] = "Καταγραφή... κουνήστε μοχλούς και σκανδάλες (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Πίσω πέταλα",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Μνήμη APU",

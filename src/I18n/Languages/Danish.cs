@@ -242,7 +242,7 @@ public static class Danish
 
         // EXTRA WINDOW
         ["extra_title"] = "Ekstra indstillinger",
-        ["kbd_backlight_header"] = "Tastaturbelysning",
+        ["kbd_backlight_header"] = "Laptop baggrundsbelysning",
         ["brightness"] = "Lysstyrke",
         ["animation_speed"] = "Animationshastighed",
         ["power_zones"] = "Strømzoner",
@@ -349,9 +349,6 @@ public static class Danish
         ["dgpu_monitor_hint"] = "Deaktiver for at lade dGPU gå i dvale (RTD3)",
 
         ["key_bindings_header"] = "Tastebindinger",
-        ["key_rog_m5"] = "ROG / M5-tast",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Strømstyring",
         ["platform_profile_unavailable"] = "Ikke eksponeret af firmwaren",
@@ -700,7 +697,6 @@ public static class Danish
         ["ally_triggercal_apply"] = "Anvend triggere",
         ["ally_stickcal_capture"] = "Auto-fang (bevæg sticks & triggere, 3s)",
         ["ally_stickcal_capture_running"] = "Fanger... bevæg sticks & triggere (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Bagpadler",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-hukommelse",

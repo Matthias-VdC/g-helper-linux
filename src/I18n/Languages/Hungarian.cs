@@ -238,8 +238,8 @@ public static class Hungarian
         ["key_fnf5"] = "Fn+F5 / M4 (Teljesítmény)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "További beállítások",
-        ["kbd_backlight_header"] = "Billentyűzet háttérvilágítás",
+        ["extra_title"] = "Extra beállítások",
+        ["kbd_backlight_header"] = "Laptop háttérvilágítás",
         ["brightness"] = "Fényerő",
         ["animation_speed"] = "Animáció sebesség",
         ["power_zones"] = "Tápellátási zónák",
@@ -346,9 +346,6 @@ public static class Hungarian
         ["dgpu_monitor_hint"] = "Kikapcsolás a dGPU alvásba lépéséhez (RTD3)",
 
         ["key_bindings_header"] = "Billentyű-kiosztás",
-        ["key_rog_m5"] = "ROG / M5 gomb",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Energiagazdálkodás",
         ["platform_profile_unavailable"] = "A firmware nem teszi elérhetővé",
@@ -697,7 +694,6 @@ public static class Hungarian
         ["ally_triggercal_apply"] = "Ravaszok alkalmazása",
         ["ally_stickcal_capture"] = "Auto-rögzítés (mozgasd a stickeket és ravaszokat, 3s)",
         ["ally_stickcal_capture_running"] = "Rögzítés... mozgasd a stickeket és ravaszokat (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Hátsó pedálok",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU memória",

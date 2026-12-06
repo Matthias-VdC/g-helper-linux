@@ -242,7 +242,7 @@ public static class Arabic
 
         // EXTRA WINDOW
         ["extra_title"] = "إعدادات إضافية",
-        ["kbd_backlight_header"] = "إضاءة لوحة المفاتيح الخلفية",
+        ["kbd_backlight_header"] = "إضاءة خلفية للحاسوب المحمول",
         ["brightness"] = "السطوع",
         ["animation_speed"] = "سرعة الرسوم المتحركة",
         ["power_zones"] = "مناطق الطاقة",
@@ -349,9 +349,6 @@ public static class Arabic
         ["dgpu_monitor_hint"] = "تعطيل للسماح لـ dGPU بالدخول في وضع السكون (RTD3)",
 
         ["key_bindings_header"] = "ارتباطات المفاتيح",
-        ["key_rog_m5"] = "مفتاح ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "إدارة الطاقة",
         ["platform_profile_unavailable"] = "غير متاح من البرامج الثابتة",
@@ -700,7 +697,6 @@ public static class Arabic
         ["ally_triggercal_apply"] = "تطبيق الزناد",
         ["ally_stickcal_capture"] = "التقاط تلقائي (حرّك العصا والزناد، 3 ثوانٍ)",
         ["ally_stickcal_capture_running"] = "جارٍ الالتقاط... حرّك العصا والزناد (3 ثوانٍ)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "مجاديف خلفية",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "ذاكرة APU",

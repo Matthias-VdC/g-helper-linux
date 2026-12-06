@@ -238,8 +238,8 @@ public static class PortugueseBR
         ["key_fnf5"] = "Fn+F5 / M4 (Desempenho)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "Configurações extras",
-        ["kbd_backlight_header"] = "Retroiluminação do teclado",
+        ["extra_title"] = "Configurações adicionais",
+        ["kbd_backlight_header"] = "Configurações de iluminação",
         ["brightness"] = "Brilho",
         ["animation_speed"] = "Velocidade de animação",
         ["power_zones"] = "Zonas de energia",
@@ -346,9 +346,6 @@ public static class PortugueseBR
         ["dgpu_monitor_hint"] = "Desative para permitir a suspensão da dGPU (RTD3)",
 
         ["key_bindings_header"] = "Atalhos de teclas",
-        ["key_rog_m5"] = "Tecla ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Gerenciamento de energia",
         ["platform_profile_unavailable"] = "Não exposto pelo firmware",
@@ -697,7 +694,6 @@ public static class PortugueseBR
         ["ally_triggercal_apply"] = "Aplicar gatilhos",
         ["ally_stickcal_capture"] = "Captura auto (mova sticks e gatilhos, 3s)",
         ["ally_stickcal_capture_running"] = "Capturando... mova sticks e gatilhos (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Paddles traseiros",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Memória APU",

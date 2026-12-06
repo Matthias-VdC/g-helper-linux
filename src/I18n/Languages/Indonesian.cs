@@ -241,8 +241,8 @@ public static class Indonesian
         ["key_fnf5"] = "Fn+F5 / M4 (Performa)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "Pengaturan Tambahan",
-        ["kbd_backlight_header"] = "Lampu Latar Keyboard",
+        ["extra_title"] = "Pengaturan Ekstra",
+        ["kbd_backlight_header"] = "Laptop Backlight",
         ["brightness"] = "Kecerahan",
         ["animation_speed"] = "Kecepatan Animasi",
         ["power_zones"] = "Zona Daya",
@@ -349,9 +349,6 @@ public static class Indonesian
         ["dgpu_monitor_hint"] = "Nonaktifkan agar dGPU dapat masuk mode tidur (RTD3)",
 
         ["key_bindings_header"] = "Pengikatan Tombol",
-        ["key_rog_m5"] = "Tombol ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Manajemen Daya",
         ["platform_profile_unavailable"] = "Tidak disediakan oleh firmware",
@@ -700,7 +697,6 @@ public static class Indonesian
         ["ally_triggercal_apply"] = "Terapkan trigger",
         ["ally_stickcal_capture"] = "Tangkap otomatis (gerakkan stick & trigger, 3d)",
         ["ally_stickcal_capture_running"] = "Menangkap... gerakkan stick & trigger (3d)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Paddle belakang",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Memori APU",

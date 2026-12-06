@@ -411,9 +411,6 @@ public static class Filipino
         ["dgpu_monitor_hint"] = "I-disable para hayaan ang dGPU na mag-suspend (RTD3)",
 
         ["key_bindings_header"] = "Mga Key Binding",
-        ["key_rog_m5"] = "ROG / M5 Key",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Pamamahala ng Power",
         ["platform_profile_unavailable"] = "Hindi ibinibigay ng firmware",
@@ -747,7 +744,6 @@ public static class Filipino
         ["ally_stickcal_capture_running"] = "Kinukuha... igalaw ang sticks at triggers (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Back Paddles",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

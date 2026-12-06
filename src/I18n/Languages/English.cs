@@ -262,7 +262,7 @@ public static class English
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra Settings",
-        ["kbd_backlight_header"] = "Keyboard Backlight",
+        ["kbd_backlight_header"] = "Laptop Backlight",
         ["brightness"] = "Brightness",
         ["animation_speed"] = "Animation Speed",
         ["power_zones"] = "Power Zones",
@@ -414,9 +414,6 @@ public static class English
         ["dgpu_monitor_hint"] = "Disable to let dGPU enter runtime suspend (RTD3)",
 
         ["key_bindings_header"] = "Key Bindings",
-        ["key_rog_m5"] = "ROG / M5 Key",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Power Management",
         ["platform_profile_unavailable"] = "Not exposed by firmware",
@@ -750,7 +747,6 @@ public static class English
         ["ally_stickcal_capture_running"] = "Capturing... move sticks & triggers (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Back Paddles",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

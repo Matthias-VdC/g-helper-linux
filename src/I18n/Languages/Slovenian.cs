@@ -411,9 +411,6 @@ public static class Slovenian
         ["dgpu_monitor_hint"] = "Onemogočite, da dGPU preide v stanje mirovanja (RTD3)",
 
         ["key_bindings_header"] = "Dodelitve tipk",
-        ["key_rog_m5"] = "Tipka ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Upravljanje napajanja",
         ["platform_profile_unavailable"] = "Vdelana programska oprema tega ne razkriva",
@@ -747,7 +744,6 @@ public static class Slovenian
         ["ally_stickcal_capture_running"] = "Zajemanje... premikajte palice in sprožilce (3 s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Zadnje lopatice",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

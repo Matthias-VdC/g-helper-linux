@@ -411,9 +411,6 @@ public static class Bengali
         ["dgpu_monitor_hint"] = "dGPU কে রানটাইম সাসপেন্ডে (RTD3) যেতে দিতে নিষ্ক্রিয় করুন",
 
         ["key_bindings_header"] = "কী বাইন্ডিং",
-        ["key_rog_m5"] = "ROG / M5 কী",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "পাওয়ার ব্যবস্থাপনা",
         ["platform_profile_unavailable"] = "ফার্মওয়্যারে উপলব্ধ নয়",
@@ -747,7 +744,6 @@ public static class Bengali
         ["ally_stickcal_capture_running"] = "ক্যাপচার হচ্ছে... স্টিক ও ট্রিগার নাড়ান (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "ব্যাক প্যাডল",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

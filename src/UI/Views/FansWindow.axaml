@@ -29,7 +29,7 @@
             <Grid RowDefinitions="Auto,*">
 
                 <!-- TAB NAV -->
-                <Border Grid.Row="0" Classes="panel-header" Margin="10,10,10,5" Padding="6">
+                <Border Grid.Row="0" Margin="10,10,10,5" Padding="6">
                     <Grid ColumnDefinitions="*,*,*" >
                         <Button Grid.Column="0" x:Name="buttonTabCpu" Classes="ghelper"
                                 Content="{i18n:Label tab_cpu}" Margin="2,0"
@@ -556,7 +556,7 @@
         <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto">
 
             <!-- HEADER -->
-            <Border Grid.Row="0" Classes="panel-header" Margin="10,10,10,5">
+            <Border Grid.Row="0" Margin="10,10,10,5">
                 <StackPanel Spacing="6">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <TextBlock x:Name="headerFanCurves" Classes="header" Text="Fan Curves" FontSize="14" VerticalAlignment="Center" />

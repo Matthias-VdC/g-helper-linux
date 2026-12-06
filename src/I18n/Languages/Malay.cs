@@ -411,9 +411,6 @@ public static class Malay
         ["dgpu_monitor_hint"] = "Nyahaktifkan untuk membenarkan dGPU masuk mod tidur (RTD3)",
 
         ["key_bindings_header"] = "Pengikatan kekunci",
-        ["key_rog_m5"] = "Kekunci ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Pengurusan kuasa",
         ["platform_profile_unavailable"] = "Tidak didedahkan oleh perisian tegar",
@@ -747,7 +744,6 @@ public static class Malay
         ["ally_stickcal_capture_running"] = "Menangkap... gerakkan stik & picu (3s)",
 
         // ALLY - ExtraWindow hardware-button labels (relabel m4/fnf4/fnf5 on Ally)
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Paddle belakang",
         ["ally_extra_btn_cc"] = "Cmd Center",
 

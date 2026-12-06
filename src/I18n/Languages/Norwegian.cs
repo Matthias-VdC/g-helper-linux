@@ -349,9 +349,6 @@ public static class Norwegian
         ["dgpu_monitor_hint"] = "Deaktiver for å la dGPU gå i hvilemodus (RTD3)",
 
         ["key_bindings_header"] = "Tastebindinger",
-        ["key_rog_m5"] = "ROG / M5-tast",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Strømstyring",
         ["platform_profile_unavailable"] = "Ikke eksponert av fastvaren",
@@ -700,7 +697,6 @@ public static class Norwegian
         ["ally_triggercal_apply"] = "Bruk triggere",
         ["ally_stickcal_capture"] = "Auto-fang (beveg sticks & triggere, 3s)",
         ["ally_stickcal_capture_running"] = "Fanger... beveg sticks & triggere (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Bakre padler",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU-minne",

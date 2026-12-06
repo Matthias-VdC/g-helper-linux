@@ -242,7 +242,7 @@ public static class Korean
 
         // EXTRA WINDOW
         ["extra_title"] = "추가 설정",
-        ["kbd_backlight_header"] = "키보드 백라이트",
+        ["kbd_backlight_header"] = "백라이트",
         ["brightness"] = "밝기",
         ["animation_speed"] = "애니메이션 속도",
         ["power_zones"] = "전원 영역",
@@ -349,9 +349,6 @@ public static class Korean
         ["dgpu_monitor_hint"] = "비활성화하면 dGPU가 런타임 절전(RTD3)에 진입합니다",
 
         ["key_bindings_header"] = "키 바인딩",
-        ["key_rog_m5"] = "ROG / M5 키",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "전원 관리",
         ["platform_profile_unavailable"] = "펌웨어가 노출하지 않음",
@@ -700,7 +697,6 @@ public static class Korean
         ["ally_triggercal_apply"] = "트리거 적용",
         ["ally_stickcal_capture"] = "자동 캡처 (스틱과 트리거 움직이세요, 3초)",
         ["ally_stickcal_capture_running"] = "캡처 중... 스틱과 트리거를 움직이세요 (3초)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "후면 패들",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU 메모리",

@@ -238,8 +238,8 @@ public static class Ukrainian
         ["key_fnf5"] = "Fn+F5 / M4 (Продуктивність)",
 
         // EXTRA WINDOW
-        ["extra_title"] = "Додаткові налаштування",
-        ["kbd_backlight_header"] = "Підсвічування клавіатури",
+        ["extra_title"] = "Додаткові Налаштування",
+        ["kbd_backlight_header"] = "Підсвітка",
         ["brightness"] = "Яскравість",
         ["animation_speed"] = "Швидкість анімації",
         ["power_zones"] = "Зони живлення",
@@ -346,9 +346,6 @@ public static class Ukrainian
         ["dgpu_monitor_hint"] = "Вимкніть, щоб dGPU могла переходити у сон (RTD3)",
 
         ["key_bindings_header"] = "Призначення клавіш",
-        ["key_rog_m5"] = "Клавіша ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Керування живленням",
         ["platform_profile_unavailable"] = "Не надається прошивкою",
@@ -697,7 +694,6 @@ public static class Ukrainian
         ["ally_triggercal_apply"] = "Застосувати тригери",
         ["ally_stickcal_capture"] = "Авто-захоплення (рухайте стіки та тригери, 3с)",
         ["ally_stickcal_capture_running"] = "Захоплення... рухайте стіки та тригери (3с)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Задні пелюстки",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Пам'ять APU",

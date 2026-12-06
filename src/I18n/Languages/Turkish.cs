@@ -239,7 +239,7 @@ public static class Turkish
 
         // EXTRA WINDOW
         ["extra_title"] = "Ek Ayarlar",
-        ["kbd_backlight_header"] = "Klavye Arka Işığı",
+        ["kbd_backlight_header"] = "Laptop Aydınlatması",
         ["brightness"] = "Parlaklık",
         ["animation_speed"] = "Animasyon Hızı",
         ["power_zones"] = "Güç Bölgeleri",
@@ -346,9 +346,6 @@ public static class Turkish
         ["dgpu_monitor_hint"] = "dGPU uyku moduna (RTD3) geçebilmesi için devre dışı bırakın",
 
         ["key_bindings_header"] = "Tuş Atamaları",
-        ["key_rog_m5"] = "ROG / M5 Tuşu",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Güç Yönetimi",
         ["platform_profile_unavailable"] = "Donanım yazılımı tarafından sunulmuyor",
@@ -697,7 +694,6 @@ public static class Turkish
         ["ally_triggercal_apply"] = "Tetikleri uygula",
         ["ally_stickcal_capture"] = "Otomatik kayıt (stickleri ve tetikleri hareket ettirin, 3s)",
         ["ally_stickcal_capture_running"] = "Kayıt... stickleri ve tetikleri hareket ettirin (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Arka padel",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "APU bellek",

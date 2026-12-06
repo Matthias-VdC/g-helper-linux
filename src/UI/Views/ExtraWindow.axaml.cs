@@ -129,9 +129,7 @@ public partial class ExtraWindow : Window
         // System Tray Icons
 
         // Key Bindings
-        labelKeyM4.Text = Labels.Get("key_rog_m5");
-        labelKeyFnF4.Text = Labels.Get("key_fnf4_aura");
-        labelKeyFnF5.Text = Labels.Get("key_fnf5_m4");
+        ApplyKeyRowNames();
 
         // Power Management
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
@@ -580,20 +578,70 @@ public partial class ExtraWindow : Window
         _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
         _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
 
-        if (isAlly)
-        {
-            labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
-            labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
-            labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
-        }
+        _keyActionBoxes[textKeyM4] = _keyBindingCombos[comboKeyM4];
+        _keyActionBoxes[textKeyFnF4] = _keyBindingCombos[comboKeyFnF4];
+        _keyActionBoxes[textKeyFnF5] = _keyBindingCombos[comboKeyFnF5];
+
+        ApplyKeyRowNames();
 
         foreach (var (combo, bindingName) in _keyBindingCombos)
         {
             PopulateKeyBindingCombo(combo, bindingName);
         }
+        bool prevSuppress = _suppressEvents;
+        _suppressEvents = true;
+        foreach (var (box, bindingName) in _keyActionBoxes)
+            box.Text = Helpers.AppConfig.GetString(bindingName + "_custom") ?? "";
+        _suppressEvents = prevSuppress;
 
         checkTabletMode.IsVisible = Helpers.AppConfig.IsZ13();
         checkTabletMode.IsChecked = Input.Z13Keyboard.TabletSwitchEnabled;
+    }
+
+    private readonly Dictionary<TextBox, string> _keyActionBoxes = new();
+
+    /// <summary>Row names as in Windows Extra.cs (Strix: M4, M5/ROG, FN+F4).</summary>
+    private void ApplyKeyRowNames()
+    {
+        if (Helpers.AppConfig.IsAlly())
+        {
+            labelKeyM4.Text = "ROG:";
+            labelKeyFnF4.Text = "Back Paddles:";
+            labelKeyFnF5.Text = "Cmd Center:";
+        }
+        else
+        {
+            labelKeyM4.Text = Helpers.AppConfig.IsStrix() ? "M5/ROG:" : "M4/ROG:";
+            labelKeyFnF4.Text = "FN+F4:";
+            labelKeyFnF5.Text = Helpers.AppConfig.IsStrix() ? "M4:" : "FN+F5:";
+        }
+    }
+
+    private void TextKeyAction_Changed(object? sender, TextChangedEventArgs e)
+    {
+        if (_suppressEvents || sender is not TextBox box)
+            return;
+        if (_keyActionBoxes.TryGetValue(box, out string? bindingName))
+            Helpers.AppConfig.Set(bindingName + "_custom", box.Text ?? "");
+    }
+
+    /// <summary>Windows "Reset" in the Key Bindings header: back to the defaults.</summary>
+    private void ButtonResetBindings_Click(object? sender, RoutedEventArgs e)
+    {
+        foreach (var bindingName in _keyBindingCombos.Values)
+        {
+            Helpers.AppConfig.Remove(bindingName);
+            Helpers.AppConfig.Remove(bindingName + "_custom");
+        }
+        bool prev = _suppressEvents;
+        _suppressEvents = true;
+        foreach (var (combo, bindingName) in _keyBindingCombos)
+            PopulateKeyBindingCombo(combo, bindingName);
+        foreach (var box in _keyActionBoxes.Keys)
+            box.Text = "";
+        _suppressEvents = prev;
+        if (panelMKeys.IsVisible)
+            ButtonMKeyReset_Click(sender, e);
     }
 
     private void PopulateKeyBindingCombo(ComboBox combo, string bindingName)

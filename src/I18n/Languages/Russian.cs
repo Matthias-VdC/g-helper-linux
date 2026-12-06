@@ -346,9 +346,6 @@ public static class Russian
         ["dgpu_monitor_hint"] = "Отключите, чтобы dGPU могла уходить в сон (RTD3)",
 
         ["key_bindings_header"] = "Назначение клавиш",
-        ["key_rog_m5"] = "Клавиша ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Управление питанием",
         ["platform_profile_unavailable"] = "Не предоставлено прошивкой",
@@ -697,7 +694,6 @@ public static class Russian
         ["ally_triggercal_apply"] = "Применить триггеры",
         ["ally_stickcal_capture"] = "Автозахват (двигайте стики и триггеры, 3с)",
         ["ally_stickcal_capture_running"] = "Захват... двигайте стики и триггеры (3с)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Задние лепестки",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Память APU",

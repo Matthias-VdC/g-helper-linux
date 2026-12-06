@@ -239,7 +239,7 @@ public static class Italian
 
         // EXTRA WINDOW
         ["extra_title"] = "Impostazioni aggiuntive",
-        ["kbd_backlight_header"] = "Retroilluminazione tastiera",
+        ["kbd_backlight_header"] = "Retroilluminazione Laptop",
         ["brightness"] = "Luminosità",
         ["animation_speed"] = "Velocità animazione",
         ["power_zones"] = "Zone di alimentazione",
@@ -346,9 +346,6 @@ public static class Italian
         ["dgpu_monitor_hint"] = "Disattivare per consentire la sospensione della dGPU (RTD3)",
 
         ["key_bindings_header"] = "Associazione tasti",
-        ["key_rog_m5"] = "Tasto ROG / M5",
-        ["key_fnf4_aura"] = "Fn+F4 (Aura)",
-        ["key_fnf5_m4"] = "Fn+F5 / M4",
 
         ["power_mgmt_header"] = "Gestione alimentazione",
         ["platform_profile_unavailable"] = "Non esposto dal firmware",
@@ -697,7 +694,6 @@ public static class Italian
         ["ally_triggercal_apply"] = "Applica grilletti",
         ["ally_stickcal_capture"] = "Auto-cattura (muovi stick e grilletti, 3s)",
         ["ally_stickcal_capture_running"] = "Cattura... muovi stick e grilletti (3s)",
-        ["ally_extra_btn_rog"] = "ROG",
         ["ally_extra_btn_paddle"] = "Paddle posteriori",
         ["ally_extra_btn_cc"] = "Cmd Center",
         ["ally_apu_mem_header"] = "Memoria APU",
