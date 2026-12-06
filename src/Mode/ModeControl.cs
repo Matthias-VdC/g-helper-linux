@@ -529,16 +529,20 @@ public class ModeControl
         int apuPlatCeiling = Math.Max(pl1, pl2);  // never less than either primary limit
         if (apuPlatCeiling > 0)
         {
+            // Some models expose these files but the firmware rejects the write.
+            // SetPptLimit then marks the attribute unsupported, hence the second check.
             if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))
             {
                 wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptApuSppt, apuPlatCeiling);
-                Helpers.Logger.WriteLine($"AutoPower: APU SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
+                if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))
+                    Helpers.Logger.WriteLine($"AutoPower: APU SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
             }
 
             if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptPlatformSppt))
             {
                 wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPlatformSppt, apuPlatCeiling);
-                Helpers.Logger.WriteLine($"AutoPower: Platform SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
+                if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptPlatformSppt))
+                    Helpers.Logger.WriteLine($"AutoPower: Platform SPPT = {apuPlatCeiling}W (mirrored from max(PL1,PL2))");
             }
         }
 
@@ -845,11 +849,11 @@ public class ModeControl
                 checks.Add(("PL2", Platform.Linux.AsusAttributes.PptPl2Sppt, expectedPl2));
             if (expectedFppt > 0)
                 checks.Add(("fPPT", Platform.Linux.AsusAttributes.PptFppt, expectedFppt));
-            if (expectedApuPlat > 0)
-            {
+            // Only check the mirrored limits that were actually written.
+            if (expectedApuPlat > 0 && wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))
                 checks.Add(("APU_SPPT", Platform.Linux.AsusAttributes.PptApuSppt, expectedApuPlat));
+            if (expectedApuPlat > 0 && wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptPlatformSppt))
                 checks.Add(("PLAT_SPPT", Platform.Linux.AsusAttributes.PptPlatformSppt, expectedApuPlat));
-            }
 
             var parts = new List<string>();
             bool anyMismatch = false;

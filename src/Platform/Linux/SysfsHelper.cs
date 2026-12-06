@@ -198,6 +198,13 @@ public static class SysfsHelper
         public bool Legacy { get; init; }
         public bool FwAttr { get; init; }
         public bool Any => Legacy || FwAttr;
+
+        /// <summary>
+        /// Every existing path rejected the write with ENODEV. asus-wmi returns
+        /// ENODEV when the BIOS does not implement the method, so the file is
+        /// there but the firmware does not support the attribute on this model.
+        /// </summary>
+        public bool NotSupported { get; init; }
     }
 
     /// <summary>
@@ -211,18 +218,32 @@ public static class SysfsHelper
 
         bool legacyOk = false;
         bool fwOk = false;
+        int failures = 0;
+        int noDeviceFailures = 0;
+
+        bool Write(string path)
+        {
+            if (!File.Exists(path))
+                return false;
+            if (WriteAttribute(path, value, out int errno))
+                return true;
+            failures++;
+            if (errno == ENODEV)
+                noDeviceFailures++;
+            return false;
+        }
 
         // Try all legacy paths
         foreach (var basePath in legacyBases)
         {
             var legacyPath = Path.Combine(basePath, attr.LegacyName);
-            if (WriteAttribute(legacyPath, value))
+            if (Write(legacyPath))
                 legacyOk = true;
         }
 
         // Try firmware-attributes path (using FwAttrName, which may differ from LegacyName)
         var fwPath = Path.Combine(FirmwareAttributes, attr.FwAttrName, "current_value");
-        if (WriteAttribute(fwPath, value))
+        if (Write(fwPath))
             fwOk = true;
 
         // For aliased attrs (e.g. ppt_fppt → ppt_pl3_fppt), also try the legacy name
@@ -230,11 +251,12 @@ public static class SysfsHelper
         if (attr.HasAlias)
         {
             var fwPathLegacy = Path.Combine(FirmwareAttributes, attr.LegacyName, "current_value");
-            if (fwPathLegacy != fwPath && WriteAttribute(fwPathLegacy, value))
+            if (fwPathLegacy != fwPath && Write(fwPathLegacy))
                 fwOk = true;
         }
 
-        return new BackendWriteResult { Legacy = legacyOk, FwAttr = fwOk };
+        bool notSupported = !legacyOk && !fwOk && failures > 0 && failures == noDeviceFailures;
+        return new BackendWriteResult { Legacy = legacyOk, FwAttr = fwOk, NotSupported = notSupported };
     }
 
     /// <summary>
@@ -408,9 +430,21 @@ public static class SysfsHelper
         return (false, false);
     }
 
+    private const int ENODEV = 19;
+
     /// <summary>Write a string to a sysfs attribute. Returns true on success.</summary>
     public static bool WriteAttribute(string path, string value)
     {
+        return WriteAttribute(path, value, out _);
+    }
+
+    /// <summary>
+    /// Same as <see cref="WriteAttribute(string, string)"/>, but a failed write
+    /// also reports the kernel's errno (0 when it is not known).
+    /// </summary>
+    public static bool WriteAttribute(string path, string value, out int errno)
+    {
+        errno = 0;
         try
         {
             if (!File.Exists(path))
@@ -426,6 +460,10 @@ public static class SysfsHelper
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine($"SysfsHelper.WriteAttribute({path}, {value}) failed", ex);
+            // On Linux, .NET puts the raw errno into HResult for I/O errors it
+            // has no special exception type for (ENODEV, EIO, EINVAL, ...).
+            if (ex is IOException)
+                errno = ex.HResult;
             return false;
         }
     }

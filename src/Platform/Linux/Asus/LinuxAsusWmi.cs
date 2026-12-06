@@ -36,6 +36,11 @@ public class LinuxAsusWmi : IHardwareControl
     private readonly List<FileStream> _eventStreams = new();  // Track open evdev streams for Dispose()
 
     private readonly Dictionary<string, int> _lastWrittenInt = new();
+
+    // Mirrored SPPT limits whose sysfs file exists but whose write the firmware
+    // rejected with ENODEV (not implemented on this model). They are left
+    // alone for the rest of the session and reported as unsupported.
+    private readonly HashSet<string> _pptNotSupported = new();
     private int _lastThrottlePolicy = int.MinValue;
 
     // FW-attr external change watcher
@@ -1024,6 +1029,12 @@ public class LinuxAsusWmi : IHardwareControl
                 return false;
         }
 
+        lock (_pptNotSupported)
+        {
+            if (_pptNotSupported.Contains(attribute))
+                return false;
+        }
+
         // AMD: asus-wmi PPT sysfs is a no-op on some boards. Route through
         // the SMU directly when available, fall back to sysfs otherwise.
         if (RyzenPower.TrySetPpt(attribute, watts))
@@ -1041,7 +1052,15 @@ public class LinuxAsusWmi : IHardwareControl
         var attrDef = AsusAttributes.FindByLegacyName(attribute);
         if (attrDef != null)
         {
-            written = SysfsHelper.WriteToAllBackends(attrDef, watts.ToString(), SysfsHelper.AsusWmiPlatform);
+            var result = SysfsHelper.WriteToAllBackendsDetailed(attrDef, watts.ToString(), SysfsHelper.AsusWmiPlatform);
+            if (result.NotSupported && CanBeUnsupported(attrDef))
+            {
+                Helpers.Logger.WriteLine($"SetPptLimit: {attribute} is not supported by the firmware (ENODEV), skipping it from now on");
+                lock (_pptNotSupported)
+                    _pptNotSupported.Add(attribute);
+                return false;
+            }
+            written = result.Any;
         }
         else
         {
@@ -1061,6 +1080,14 @@ public class LinuxAsusWmi : IHardwareControl
         lock (_lastWrittenInt)
             _lastWrittenInt[attribute] = watts;
         return true;
+    }
+
+    // Only the APU/Platform SPPT limits, which AutoPower mirrors from PL1/PL2
+    // on every model that has the file. Other PPT and GPU attributes stay
+    // retryable, since ENODEV there may only mean "not right now" (e.g. dGPU off).
+    private static bool CanBeUnsupported(AttrDef attr)
+    {
+        return attr == AsusAttributes.PptApuSppt || attr == AsusAttributes.PptPlatformSppt;
     }
 
     public AttrRange? GetAttributeRange(AttrDef attr) => AsusAttributeRange.Read(attr);
@@ -1555,6 +1582,12 @@ public class LinuxAsusWmi : IHardwareControl
 
     public bool IsFeatureSupported(string feature)
     {
+        lock (_pptNotSupported)
+        {
+            if (_pptNotSupported.Contains(feature))
+                return false;
+        }
+
         // Check legacy sysfs, bus sysfs, AND firmware-attributes
         return SysfsHelper.ResolveAttrPath(feature, SysfsHelper.AsusWmiPlatform, SysfsHelper.AsusBusPlatform) != null;
     }
