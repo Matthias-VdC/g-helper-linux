@@ -210,6 +210,7 @@ public static class Vietnamese
         ["action_ghelper"] = "Bật/tắt G-Helper",
         ["action_performance"] = "Chuyển chế độ hiệu năng",
         ["action_aura"] = "Chuyển chế độ Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Tăng độ sáng bàn phím",
         ["action_brightness_down"] = "Giảm độ sáng bàn phím",
         ["action_micmute"] = "Bật/tắt tiếng micro",
@@ -239,6 +240,7 @@ public static class Vietnamese
 
         // EXTRA WINDOW
         ["extra_title"] = "Cài đặt bổ sung",
+        ["other"] = "Khác",
         ["kbd_backlight_header"] = "Độ sáng đèn nền",
         ["brightness"] = "Độ sáng",
         ["animation_speed"] = "Tốc độ hoạt ảnh",

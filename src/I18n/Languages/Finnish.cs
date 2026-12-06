@@ -213,6 +213,7 @@ public static class Finnish
         ["action_ghelper"] = "Vaihda G-Helper",
         ["action_performance"] = "Vaihda suorituskykytilaa",
         ["action_aura"] = "Vaihda Aura-tilaa",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Näppäimistön kirkkaus ylös",
         ["action_brightness_down"] = "Näppäimistön kirkkaus alas",
         ["action_micmute"] = "Vaihda mikrofonin mykistys",
@@ -242,6 +243,7 @@ public static class Finnish
 
         // EXTRA WINDOW
         ["extra_title"] = "Lisäasetukset",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Näppäimistön taustavalo",
         ["brightness"] = "Kirkkaus",
         ["animation_speed"] = "Animaationopeus",

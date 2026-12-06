@@ -213,6 +213,7 @@ public static class Macedonian
         ["action_ghelper"] = "Вклучи/Исклучи G-Helper",
         ["action_performance"] = "Промени режим на перформанси",
         ["action_aura"] = "Промени Aura режим",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Зголеми осветлување на тастатура",
         ["action_brightness_down"] = "Намали осветлување на тастатура",
         ["action_micmute"] = "Вклучи/Исклучи микрофон",
@@ -242,6 +243,7 @@ public static class Macedonian
 
         // EXTRA WINDOW
         ["extra_title"] = "Дополнителни поставки",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Позадинско осветлување на тастатура",
         ["brightness"] = "Осветленост",
         ["animation_speed"] = "Брзина на анимација",

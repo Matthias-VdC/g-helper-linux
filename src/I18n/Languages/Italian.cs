@@ -210,6 +210,7 @@ public static class Italian
         ["action_ghelper"] = "Mostra/nascondi G-Helper",
         ["action_performance"] = "Cambia modalità prestazioni",
         ["action_aura"] = "Cambia modalità Aura",
+        ["action_fnlock"] = "Alterna Blocco-Fn",
         ["action_brightness_up"] = "Aumenta luminosità tastiera",
         ["action_brightness_down"] = "Diminuisci luminosità tastiera",
         ["action_micmute"] = "Attiva/disattiva microfono",
@@ -239,6 +240,7 @@ public static class Italian
 
         // EXTRA WINDOW
         ["extra_title"] = "Impostazioni aggiuntive",
+        ["other"] = "Altro",
         ["kbd_backlight_header"] = "Retroilluminazione Laptop",
         ["brightness"] = "Luminosità",
         ["animation_speed"] = "Velocità animazione",

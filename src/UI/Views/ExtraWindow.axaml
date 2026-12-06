@@ -31,6 +31,15 @@
         <Style Selector="Border.panel > StackPanel > Border.panel-header">
             <Setter Property="Margin" Value="-14,0,-14,8" />
         </Style>
+        <Style Selector="Border.panel > StackPanel > Border.panel-header.sub">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0,8,0,0" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+        </Style>
+        <Style Selector="Border.panel-header.sub TextBlock.header">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
         <Style Selector="Border.panel-header TextBlock.header">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -112,6 +121,20 @@
                                 <ComboBox Grid.Column="1" x:Name="comboKeyFnF4" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
                                 <TextBox Grid.Column="2" x:Name="textKeyFnF4" Watermark="action" Height="28" Margin="6,0,0,0"
+                                         VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowKeyFnC">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnC" Text="FN+C:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnC" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                                <TextBox Grid.Column="2" x:Name="textKeyFnC" Watermark="action" Height="28" Margin="6,0,0,0"
+                                         VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowKeyFnV">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnV" Text="FN+V:" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnV" Height="28" HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                                <TextBox Grid.Column="2" x:Name="textKeyFnV" Watermark="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
 
@@ -314,12 +337,22 @@
                     </Border>
                 </StackPanel>
 
+                <!-- Windows has one "Other" section after the backlight; the
+                     groups below keep a small bold caption instead of a strip. -->
+                <Border Classes="panel-header">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <ctrl:Icon Grid.Column="0" IconName="gear" Bold="True" Width="18" Height="18"
+                                   VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Grid.Column="1" Classes="header" Text="{i18n:Label other}" />
+                    </Grid>
+                </Border>
+
                 <!-- POWER -->
                 <StackPanel x:Name="tabPower" Spacing="0">
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerPowerMgmt" Classes="header" Text="{i18n:Label power_mgmt_header}" />
                             </Border>
 
@@ -405,7 +438,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerBattery" Classes="header" Text="{i18n:Label sysinfo_battery_header}" />
                             </Border>
 
@@ -438,7 +471,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerSleep" Classes="header" Text="{i18n:Label sleep}" />
                             </Border>
 
@@ -462,7 +495,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerGpu" Classes="header" Text="{i18n:Label tab_gpu}" />
                             </Border>
 
@@ -496,7 +529,7 @@
                          GPUModeControl.HasSecondGpu(). -->
                     <Border Classes="panel" x:Name="panelGpuBackend" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerGpuBackend" Classes="header" Text="{i18n:Label gpu_backend_header}" />
                             </Border>
 
@@ -563,7 +596,7 @@
                          asus-armoury kernel attribute is present) -->
                     <Border x:Name="panelApuMem" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="labelApuMemHeader" Classes="header" Text="{i18n:Label ally_apu_mem_header}" />
                             </Border>
                             <StackPanel>
@@ -588,7 +621,7 @@
                          0x5E. State persists in xmg_light / xmg_brightness. -->
                     <Border x:Name="panelXGM" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="labelXgmHeader" Classes="header" Text="{i18n:Label xgm_extra_header}" />
                             </Border>
                             <CheckBox x:Name="checkXGMLights" Content="{i18n:Label xgm_extra_lights_label}"
@@ -621,7 +654,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerDisplay" Classes="header" Text="{i18n:Label display_header}" />
                             </Border>
 
@@ -692,7 +725,7 @@
                     <!-- ScreenPad (Duo models): visible when the asus_screenpad backlight exists -->
                     <Border x:Name="panelScreenpad" Classes="panel" IsVisible="False">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerScreenpad" Classes="header" Text="{i18n:Label screenpad}" />
                             </Border>
 
@@ -723,7 +756,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerDevices" Classes="header" Text="{i18n:Label extra_tab_devices}" />
                             </Border>
 
@@ -752,7 +785,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerPeripherals" Classes="header" Text="{i18n:Label peripherals_header}" />
                             </Border>
 
@@ -774,7 +807,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="labelAppearanceHeader" Classes="header" Text="{i18n:Label appearance_header}" />
                             </Border>
                             <Grid ColumnDefinitions="120,*" Margin="0,4">
@@ -798,7 +831,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerStartup" Classes="header" Text="{i18n:Label extra_section_startup}" />
                             </Border>
                             <CheckBox x:Name="checkSilentStart" Content="{i18n:Label start_minimized}"
@@ -809,7 +842,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerTrayIcons" Classes="header" Text="{i18n:Label tray_icons_header}" />
                             </Border>
 
@@ -822,7 +855,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" />
                             </Border>
 
@@ -843,7 +876,7 @@
 
                     <Border Classes="panel">
                         <StackPanel>
-                            <Border Classes="panel-header">
+                            <Border Classes="panel-header sub">
                                 <TextBlock x:Name="headerSystemInfo" Classes="header" Text="{i18n:Label system_info_header}" />
                             </Border>
 

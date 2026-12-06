@@ -210,6 +210,7 @@ public static class Dutch
         ["action_ghelper"] = "G-Helper tonen/verbergen",
         ["action_performance"] = "Prestatiemodus wisselen",
         ["action_aura"] = "Aura-modus wisselen",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Toetsenbordverlichting verhogen",
         ["action_brightness_down"] = "Toetsenbordverlichting verlagen",
         ["action_micmute"] = "Microfoon dempen/ontdempen",
@@ -239,6 +240,7 @@ public static class Dutch
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra instellingen",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Toetsenbordverlichting",
         ["brightness"] = "Helderheid",
         ["animation_speed"] = "Animatiesnelheid",

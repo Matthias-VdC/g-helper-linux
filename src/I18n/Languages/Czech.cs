@@ -210,6 +210,7 @@ public static class Czech
         ["action_ghelper"] = "Přepnout G-Helper",
         ["action_performance"] = "Přepnout režim výkonu",
         ["action_aura"] = "Přepnout režim Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Podsvícení klávesnice nahoru",
         ["action_brightness_down"] = "Podsvícení klávesnice dolů",
         ["action_micmute"] = "Ztlumit/odtlumit mikrofon",
@@ -239,6 +240,7 @@ public static class Czech
 
         // EXTRA WINDOW
         ["extra_title"] = "Další nastavení",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Podsvícení klávesnice",
         ["brightness"] = "Jas",
         ["animation_speed"] = "Rychlost animace",

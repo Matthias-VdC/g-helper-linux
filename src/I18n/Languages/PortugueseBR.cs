@@ -210,6 +210,7 @@ public static class PortugueseBR
         ["action_ghelper"] = "Mostrar/ocultar G-Helper",
         ["action_performance"] = "Alternar modo de desempenho",
         ["action_aura"] = "Alternar modo Aura",
+        ["action_fnlock"] = "Alternar bloqueio de Fn",
         ["action_brightness_up"] = "Aumentar brilho do teclado",
         ["action_brightness_down"] = "Diminuir brilho do teclado",
         ["action_micmute"] = "Ativar/desativar microfone",
@@ -239,6 +240,7 @@ public static class PortugueseBR
 
         // EXTRA WINDOW
         ["extra_title"] = "Configurações adicionais",
+        ["other"] = "Outro",
         ["kbd_backlight_header"] = "Configurações de iluminação",
         ["brightness"] = "Brilho",
         ["animation_speed"] = "Velocidade de animação",

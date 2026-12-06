@@ -213,6 +213,7 @@ public static class Norwegian
         ["action_ghelper"] = "Veksle G-Helper",
         ["action_performance"] = "Veksle ytelsesmodus",
         ["action_aura"] = "Veksle Aura-modus",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Tastaturlys opp",
         ["action_brightness_down"] = "Tastaturlys ned",
         ["action_micmute"] = "Veksle mikrofondemping",
@@ -242,6 +243,7 @@ public static class Norwegian
 
         // EXTRA WINDOW
         ["extra_title"] = "Ekstra innstillinger",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Tastaturbelysning",
         ["brightness"] = "Lysstyrke",
         ["animation_speed"] = "Animasjonshastighet",

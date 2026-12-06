@@ -213,6 +213,7 @@ public static class Nepali
         ["action_ghelper"] = "G-Helper टगल गर्नुहोस्",
         ["action_performance"] = "प्रदर्शन मोड क्रमशः बदल्नुहोस्",
         ["action_aura"] = "Aura मोड क्रमशः बदल्नुहोस्",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "किबोर्ड चमक बढाउनुहोस्",
         ["action_brightness_down"] = "किबोर्ड चमक घटाउनुहोस्",
         ["action_micmute"] = "माइक्रोफोन म्युट टगल गर्नुहोस्",
@@ -260,6 +261,7 @@ public static class Nepali
 
         // EXTRA WINDOW
         ["extra_title"] = "थप सेटिङहरू",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "किबोर्ड ब्याकलाइट",
         ["brightness"] = "चमक",
         ["animation_speed"] = "एनिमेसन गति",

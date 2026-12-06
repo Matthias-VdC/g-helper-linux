@@ -213,6 +213,7 @@ public static class Bengali
         ["action_ghelper"] = "G-Helper টগল করুন",
         ["action_performance"] = "পারফরম্যান্স মোড পর্যায়ক্রমে পরিবর্তন করুন",
         ["action_aura"] = "Aura মোড পর্যায়ক্রমে পরিবর্তন করুন",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "কীবোর্ড উজ্জ্বলতা বাড়ান",
         ["action_brightness_down"] = "কীবোর্ড উজ্জ্বলতা কমান",
         ["action_micmute"] = "মাইক্রোফোন মিউট টগল করুন",
@@ -260,6 +261,7 @@ public static class Bengali
 
         // EXTRA WINDOW
         ["extra_title"] = "অতিরিক্ত সেটিংস",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "কীবোর্ড ব্যাকলাইট",
         ["brightness"] = "উজ্জ্বলতা",
         ["animation_speed"] = "অ্যানিমেশন গতি",

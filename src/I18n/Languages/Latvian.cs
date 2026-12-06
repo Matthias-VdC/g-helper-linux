@@ -213,6 +213,7 @@ public static class Latvian
         ["action_ghelper"] = "Pārslēgt G-Helper",
         ["action_performance"] = "Mainīt veiktspējas režīmu",
         ["action_aura"] = "Mainīt Aura režīmu",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Palielināt tastatūras spilgtumu",
         ["action_brightness_down"] = "Samazināt tastatūras spilgtumu",
         ["action_micmute"] = "Pārslēgt mikrofona apklusināšanu",
@@ -260,6 +261,7 @@ public static class Latvian
 
         // EXTRA WINDOW
         ["extra_title"] = "Papildu iestatījumi",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Tastatūras pretgaisma",
         ["brightness"] = "Spilgtums",
         ["animation_speed"] = "Animācijas ātrums",

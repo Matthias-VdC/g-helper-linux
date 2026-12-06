@@ -210,6 +210,7 @@ public static class Spanish
         ["action_ghelper"] = "Mostrar/ocultar G-Helper",
         ["action_performance"] = "Cambiar modo de rendimiento",
         ["action_aura"] = "Cambiar modo Aura",
+        ["action_fnlock"] = "Alternar bloqueo Fn",
         ["action_brightness_up"] = "Aumentar brillo del teclado",
         ["action_brightness_down"] = "Reducir brillo del teclado",
         ["action_micmute"] = "Silenciar/activar micrófono",
@@ -239,6 +240,7 @@ public static class Spanish
 
         // EXTRA WINDOW
         ["extra_title"] = "Opciones adicionales",
+        ["other"] = "Otro",
         ["kbd_backlight_header"] = "Retroiluminación",
         ["brightness"] = "Brillo",
         ["animation_speed"] = "Velocidad de animación",

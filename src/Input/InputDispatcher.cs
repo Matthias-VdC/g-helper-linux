@@ -31,6 +31,7 @@ public static class InputDispatcher
         { "ghelper",           "Toggle G-Helper" },
         { "performance",       "Cycle Performance Mode" },
         { "aura",              "Cycle Aura Mode" },
+        { "fnlock",            "Toggle Fn-Lock" },
         { "brightness_up",     "Keyboard Brightness Up" },
         { "brightness_down",   "Keyboard Brightness Down" },
         { "micmute",           "Toggle Microphone Mute" },
@@ -58,6 +59,8 @@ public static class InputDispatcher
         { "m4",     "ghelper" },          // ROG/M5 key (laptop) / ROG button (Ally) → toggle window
         { "fnf4",   "aura" },             // Fn+F4 → cycle aura mode (laptop only)
         { "fnf5",   "performance" },      // Fn+F5 / M4 → cycle performance mode (laptop only)
+        { "fnc",    "fnlock" },           // Fn+C → toggle Fn-Lock (Windows default)
+        { "fnv",    "none" },             // Fn+V → Visual Mode on Windows; not available on Linux
         // Ally hardware buttons (ExtraWindow remaps fnf4↔paddle, fnf5↔cc on Ally).
         { "paddle", "ghelper" },          // Ally X back paddles → toggle window
         { "cc",     "ally_toggle_mode" }, // Ally Cmd Center → cycle controller mode
@@ -81,6 +84,7 @@ public static class InputDispatcher
             "ghelper" => Labels.Get("action_ghelper"),
             "performance" => Labels.Get("action_performance"),
             "aura" => Labels.Get("action_aura"),
+            "fnlock" => Labels.Get("action_fnlock"),
             "brightness_up" => Labels.Get("action_brightness_up"),
             "brightness_down" => Labels.Get("action_brightness_down"),
             "micmute" => Labels.Get("action_micmute"),
@@ -238,6 +242,15 @@ public static class InputDispatcher
                 // Refresh main window keyboard section if visible
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                     App.MainWindowInstance?.RefreshKeyboard());
+                break;
+
+            case "fnlock":
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                {
+                    bool on = (App.FnLock?.IsActive ?? false) && App.FnLock!.FnLockOn;
+                    App.SetFnLockEnabled(!on);
+                    App.MainWindowInstance?.RefreshFnLockButton();
+                });
                 break;
 
             case "brightness_up":

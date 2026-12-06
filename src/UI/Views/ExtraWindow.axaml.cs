@@ -578,6 +578,15 @@ public partial class ExtraWindow : Window
         _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
         _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
 
+        // Windows: FN+C and FN+V rows on laptops (not on the Ally).
+        rowKeyFnC.IsVisible = rowKeyFnV.IsVisible = !isAlly;
+        if (!isAlly)
+        {
+            _keyBindingCombos[comboKeyFnC] = "fnc";
+            _keyBindingCombos[comboKeyFnV] = "fnv";
+            _keyActionBoxes[textKeyFnC] = "fnc";
+            _keyActionBoxes[textKeyFnV] = "fnv";
+        }
         _keyActionBoxes[textKeyM4] = _keyBindingCombos[comboKeyM4];
         _keyActionBoxes[textKeyFnF4] = _keyBindingCombos[comboKeyFnF4];
         _keyActionBoxes[textKeyFnF5] = _keyBindingCombos[comboKeyFnF5];

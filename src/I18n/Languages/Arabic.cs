@@ -213,6 +213,7 @@ public static class Arabic
         ["action_ghelper"] = "تبديل G-Helper",
         ["action_performance"] = "تبديل وضع الأداء",
         ["action_aura"] = "تبديل وضع Aura",
+        ["action_fnlock"] = "تبديل قفل Fn",
         ["action_brightness_up"] = "زيادة سطوع لوحة المفاتيح",
         ["action_brightness_down"] = "تقليل سطوع لوحة المفاتيح",
         ["action_micmute"] = "تبديل كتم الميكروفون",
@@ -242,6 +243,7 @@ public static class Arabic
 
         // EXTRA WINDOW
         ["extra_title"] = "إعدادات إضافية",
+        ["other"] = "أخرى",
         ["kbd_backlight_header"] = "إضاءة خلفية للحاسوب المحمول",
         ["brightness"] = "السطوع",
         ["animation_speed"] = "سرعة الرسوم المتحركة",

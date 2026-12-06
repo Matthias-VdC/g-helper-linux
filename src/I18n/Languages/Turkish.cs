@@ -210,6 +210,7 @@ public static class Turkish
         ["action_ghelper"] = "G-Helper'ı Aç/Kapat",
         ["action_performance"] = "Performans Modunu Değiştir",
         ["action_aura"] = "Aura Modunu Değiştir",
+        ["action_fnlock"] = "Fn-Lock Değiştir",
         ["action_brightness_up"] = "Klavye Parlaklığını Artır",
         ["action_brightness_down"] = "Klavye Parlaklığını Azalt",
         ["action_micmute"] = "Mikrofonu Sessize Al/Aç",
@@ -239,6 +240,7 @@ public static class Turkish
 
         // EXTRA WINDOW
         ["extra_title"] = "Ek Ayarlar",
+        ["other"] = "Diğer",
         ["kbd_backlight_header"] = "Laptop Aydınlatması",
         ["brightness"] = "Parlaklık",
         ["animation_speed"] = "Animasyon Hızı",

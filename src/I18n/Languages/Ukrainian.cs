@@ -210,6 +210,7 @@ public static class Ukrainian
         ["action_ghelper"] = "Перемкнути G-Helper",
         ["action_performance"] = "Змінити режим продуктивності",
         ["action_aura"] = "Змінити режим Aura",
+        ["action_fnlock"] = "Fn-Lock",
         ["action_brightness_up"] = "Збільшити підсвічування клавіатури",
         ["action_brightness_down"] = "Зменшити підсвічування клавіатури",
         ["action_micmute"] = "Вимкнути/увімкнути мікрофон",
@@ -239,6 +240,7 @@ public static class Ukrainian
 
         // EXTRA WINDOW
         ["extra_title"] = "Додаткові Налаштування",
+        ["other"] = "Інше",
         ["kbd_backlight_header"] = "Підсвітка",
         ["brightness"] = "Яскравість",
         ["animation_speed"] = "Швидкість анімації",

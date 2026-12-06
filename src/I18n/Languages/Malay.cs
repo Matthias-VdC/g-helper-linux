@@ -213,6 +213,7 @@ public static class Malay
         ["action_ghelper"] = "Togol G-Helper",
         ["action_performance"] = "Kitar mod prestasi",
         ["action_aura"] = "Kitar mod Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Naikkan kecerahan papan kekunci",
         ["action_brightness_down"] = "Turunkan kecerahan papan kekunci",
         ["action_micmute"] = "Togol senyap mikrofon",
@@ -260,6 +261,7 @@ public static class Malay
 
         // EXTRA WINDOW
         ["extra_title"] = "Tetapan tambahan",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Lampu latar papan kekunci",
         ["brightness"] = "Kecerahan",
         ["animation_speed"] = "Kelajuan animasi",

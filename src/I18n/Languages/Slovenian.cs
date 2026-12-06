@@ -213,6 +213,7 @@ public static class Slovenian
         ["action_ghelper"] = "Preklopi G-Helper",
         ["action_performance"] = "Kroži med načini zmogljivosti",
         ["action_aura"] = "Kroži med načini Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Povečaj svetlost tipkovnice",
         ["action_brightness_down"] = "Zmanjšaj svetlost tipkovnice",
         ["action_micmute"] = "Preklopi utišanje mikrofona",
@@ -260,6 +261,7 @@ public static class Slovenian
 
         // EXTRA WINDOW
         ["extra_title"] = "Dodatne nastavitve",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Osvetlitev tipkovnice",
         ["brightness"] = "Svetlost",
         ["animation_speed"] = "Hitrost animacije",

@@ -213,6 +213,7 @@ public static class ChineseTraditional
         ["action_ghelper"] = "顯示/隱藏 G-Helper",
         ["action_performance"] = "切換效能模式",
         ["action_aura"] = "切換 Aura 模式",
+        ["action_fnlock"] = "切換 Fn-Lock",
         ["action_brightness_up"] = "鍵盤亮度增加",
         ["action_brightness_down"] = "鍵盤亮度降低",
         ["action_micmute"] = "麥克風靜音切換",
@@ -242,6 +243,7 @@ public static class ChineseTraditional
 
         // EXTRA WINDOW
         ["extra_title"] = "更多設定",
+        ["other"] = "其他",
         ["kbd_backlight_header"] = "背光",
         ["brightness"] = "亮度",
         ["animation_speed"] = "動畫速度",

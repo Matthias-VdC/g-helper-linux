@@ -213,6 +213,7 @@ public static class Swedish
         ["action_ghelper"] = "Växla G-Helper",
         ["action_performance"] = "Växla prestandaläge",
         ["action_aura"] = "Växla Aura-läge",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Tangentbordsljus upp",
         ["action_brightness_down"] = "Tangentbordsljus ned",
         ["action_micmute"] = "Växla mikrofonljud av",
@@ -242,6 +243,7 @@ public static class Swedish
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra inställningar",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Tangentbordsbelysning",
         ["brightness"] = "Ljusstyrka",
         ["animation_speed"] = "Animationshastighet",

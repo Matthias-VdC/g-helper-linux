@@ -213,6 +213,7 @@ public static class Indonesian
         ["action_ghelper"] = "Alihkan G-Helper",
         ["action_performance"] = "Ganti Mode Performa",
         ["action_aura"] = "Ganti Mode Aura",
+        ["action_fnlock"] = "Hidupkan/Matikan Fn-Lock",
         ["action_brightness_up"] = "Tambah Kecerahan Keyboard",
         ["action_brightness_down"] = "Kurangi Kecerahan Keyboard",
         ["action_micmute"] = "Bisukan/Aktifkan Mikrofon",
@@ -242,6 +243,7 @@ public static class Indonesian
 
         // EXTRA WINDOW
         ["extra_title"] = "Pengaturan Ekstra",
+        ["other"] = "Lainnya",
         ["kbd_backlight_header"] = "Laptop Backlight",
         ["brightness"] = "Kecerahan",
         ["animation_speed"] = "Kecepatan Animasi",

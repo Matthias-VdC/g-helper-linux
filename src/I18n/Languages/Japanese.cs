@@ -213,6 +213,7 @@ public static class Japanese
         ["action_ghelper"] = "G-Helper 表示切替",
         ["action_performance"] = "パフォーマンスモード切替",
         ["action_aura"] = "Aura モード切替",
+        ["action_fnlock"] = "Fn-Lockを切り替える",
         ["action_brightness_up"] = "キーボード輝度アップ",
         ["action_brightness_down"] = "キーボード輝度ダウン",
         ["action_micmute"] = "マイクミュート切替",
@@ -242,6 +243,7 @@ public static class Japanese
 
         // EXTRA WINDOW
         ["extra_title"] = "その他の設定",
+        ["other"] = "その他",
         ["kbd_backlight_header"] = "ラップトップのバックライト",
         ["brightness"] = "輝度",
         ["animation_speed"] = "アニメーション速度",

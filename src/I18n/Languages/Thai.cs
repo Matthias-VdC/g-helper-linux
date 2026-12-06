@@ -213,6 +213,7 @@ public static class Thai
         ["action_ghelper"] = "สลับ G-Helper",
         ["action_performance"] = "สลับโหมดประสิทธิภาพ",
         ["action_aura"] = "สลับโหมด Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "เพิ่มความสว่างแป้นพิมพ์",
         ["action_brightness_down"] = "ลดความสว่างแป้นพิมพ์",
         ["action_micmute"] = "สลับปิดเสียงไมโครโฟน",
@@ -242,6 +243,7 @@ public static class Thai
 
         // EXTRA WINDOW
         ["extra_title"] = "ตั้งค่าเพิ่มเติม",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "ไฟส่องสว่างแป้นพิมพ์",
         ["brightness"] = "ความสว่าง",
         ["animation_speed"] = "ความเร็วแอนิเมชัน",

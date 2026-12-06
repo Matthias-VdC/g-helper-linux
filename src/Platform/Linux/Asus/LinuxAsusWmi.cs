@@ -1503,6 +1503,10 @@ public class LinuxAsusWmi : IHardwareControl
             139 => "m4",   // ProArt key (0x8B); kernel 7.3 sends KEY_PROG3, the Fn+F4 keycode
             179 => "fnf4", // Fn+F4 Aura key (Windows event 0xB3)
             174 => "fnf5", // Fn+F5 performance cycle (Windows event 0xAE)
+            // Windows InputDispatcher: 158 = Fn+C, 138 = Fn+V. The kernel sends
+            // Fn+V as KEY_PROG1 like the ROG key, so it must be told apart here.
+            158 => "fnc",
+            138 => "fnv",
             _ => ""
         };
     }

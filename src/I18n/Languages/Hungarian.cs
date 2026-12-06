@@ -210,6 +210,7 @@ public static class Hungarian
         ["action_ghelper"] = "G-Helper váltása",
         ["action_performance"] = "Teljesítmény mód váltása",
         ["action_aura"] = "Aura mód váltása",
+        ["action_fnlock"] = "Fn-Lock ki-/bekapcsolása",
         ["action_brightness_up"] = "Billentyűzet fényerő növelése",
         ["action_brightness_down"] = "Billentyűzet fényerő csökkentése",
         ["action_micmute"] = "Mikrofon némítás váltása",
@@ -239,6 +240,7 @@ public static class Hungarian
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra beállítások",
+        ["other"] = "Egyéb",
         ["kbd_backlight_header"] = "Laptop háttérvilágítás",
         ["brightness"] = "Fényerő",
         ["animation_speed"] = "Animáció sebesség",

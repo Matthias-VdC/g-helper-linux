@@ -213,6 +213,7 @@ public static class Korean
         ["action_ghelper"] = "G-Helper 표시/숨기기",
         ["action_performance"] = "성능 모드 순환",
         ["action_aura"] = "Aura 모드 순환",
+        ["action_fnlock"] = "Fn-Lock 전환",
         ["action_brightness_up"] = "키보드 밝기 높이기",
         ["action_brightness_down"] = "키보드 밝기 낮추기",
         ["action_micmute"] = "마이크 음소거 전환",
@@ -242,6 +243,7 @@ public static class Korean
 
         // EXTRA WINDOW
         ["extra_title"] = "추가 설정",
+        ["other"] = "기타 설정",
         ["kbd_backlight_header"] = "백라이트",
         ["brightness"] = "밝기",
         ["animation_speed"] = "애니메이션 속도",

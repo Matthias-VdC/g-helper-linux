@@ -210,6 +210,7 @@ public static class Romanian
         ["action_ghelper"] = "Comută G-Helper",
         ["action_performance"] = "Schimbă modul de performanță",
         ["action_aura"] = "Schimbă modul Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Luminozitate tastatură sus",
         ["action_brightness_down"] = "Luminozitate tastatură jos",
         ["action_micmute"] = "Comută dezactivare microfon",
@@ -239,6 +240,7 @@ public static class Romanian
 
         // EXTRA WINDOW
         ["extra_title"] = "Setări suplimentare",
+        ["other"] = "Altele",
         ["kbd_backlight_header"] = "Lumina de fundal",
         ["brightness"] = "Luminozitate",
         ["animation_speed"] = "Viteză animație",

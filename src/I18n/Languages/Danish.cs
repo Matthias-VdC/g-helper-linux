@@ -213,6 +213,7 @@ public static class Danish
         ["action_ghelper"] = "Skift G-Helper",
         ["action_performance"] = "Skift ydelsestilstand",
         ["action_aura"] = "Skift Aura-tilstand",
+        ["action_fnlock"] = "Slå Fn-lås til/fra",
         ["action_brightness_up"] = "Tastaturlys op",
         ["action_brightness_down"] = "Tastaturlys ned",
         ["action_micmute"] = "Slå mikrofonlyd fra/til",
@@ -242,6 +243,7 @@ public static class Danish
 
         // EXTRA WINDOW
         ["extra_title"] = "Ekstra indstillinger",
+        ["other"] = "Andet",
         ["kbd_backlight_header"] = "Laptop baggrundsbelysning",
         ["brightness"] = "Lysstyrke",
         ["animation_speed"] = "Animationshastighed",

@@ -213,6 +213,7 @@ public static class Filipino
         ["action_ghelper"] = "I-toggle ang G-Helper",
         ["action_performance"] = "I-cycle ang Performance Mode",
         ["action_aura"] = "I-cycle ang Aura Mode",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Taasan ang Brightness ng Keyboard",
         ["action_brightness_down"] = "Babaan ang Brightness ng Keyboard",
         ["action_micmute"] = "I-toggle ang Mute ng Mikropono",
@@ -260,6 +261,7 @@ public static class Filipino
 
         // EXTRA WINDOW
         ["extra_title"] = "Mga Extra na Setting",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Backlight ng Keyboard",
         ["brightness"] = "Brightness",
         ["animation_speed"] = "Bilis ng animation",

@@ -213,6 +213,7 @@ public static class Slovak
         ["action_ghelper"] = "Prepnúť G-Helper",
         ["action_performance"] = "Cyklovať režim výkonu",
         ["action_aura"] = "Cyklovať režim Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Zvýšiť jas klávesnice",
         ["action_brightness_down"] = "Znížiť jas klávesnice",
         ["action_micmute"] = "Prepnúť stlmenie mikrofónu",
@@ -260,6 +261,7 @@ public static class Slovak
 
         // EXTRA WINDOW
         ["extra_title"] = "Ďalšie nastavenia",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Podsvietenie klávesnice",
         ["brightness"] = "Jas",
         ["animation_speed"] = "Rýchlosť animácie",

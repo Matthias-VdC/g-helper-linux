@@ -213,6 +213,7 @@ public static class Greek
         ["action_ghelper"] = "Εναλλαγή G-Helper",
         ["action_performance"] = "Εναλλαγή λειτουργίας απόδοσης",
         ["action_aura"] = "Εναλλαγή λειτουργίας Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Αύξηση φωτεινότητας πληκτρολογίου",
         ["action_brightness_down"] = "Μείωση φωτεινότητας πληκτρολογίου",
         ["action_micmute"] = "Εναλλαγή σίγασης μικροφώνου",
@@ -242,6 +243,7 @@ public static class Greek
 
         // EXTRA WINDOW
         ["extra_title"] = "Επιπλέον ρυθμίσεις",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Οπίσθιος φωτισμός πληκτρολογίου",
         ["brightness"] = "Φωτεινότητα",
         ["animation_speed"] = "Ταχύτητα κίνησης",

@@ -213,6 +213,7 @@ public static class ChineseSimplified
         ["action_ghelper"] = "显示/隐藏 G-Helper",
         ["action_performance"] = "切换性能模式",
         ["action_aura"] = "切换 Aura 模式",
+        ["action_fnlock"] = "切换 Fn 锁定",
         ["action_brightness_up"] = "键盘亮度增加",
         ["action_brightness_down"] = "键盘亮度降低",
         ["action_micmute"] = "麦克风静音切换",
@@ -242,6 +243,7 @@ public static class ChineseSimplified
 
         // EXTRA WINDOW
         ["extra_title"] = "更多设置",
+        ["other"] = "其他",
         ["kbd_backlight_header"] = "背光",
         ["brightness"] = "亮度",
         ["animation_speed"] = "动画速度",

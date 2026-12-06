@@ -210,6 +210,7 @@ public static class Russian
         ["action_ghelper"] = "Показать/скрыть G-Helper",
         ["action_performance"] = "Переключить режим производительности",
         ["action_aura"] = "Переключить режим Aura",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Увеличить яркость клавиатуры",
         ["action_brightness_down"] = "Уменьшить яркость клавиатуры",
         ["action_micmute"] = "Вкл/выкл микрофон",
@@ -239,6 +240,7 @@ public static class Russian
 
         // EXTRA WINDOW
         ["extra_title"] = "Дополнительные настройки",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Подсветка клавиатуры",
         ["brightness"] = "Яркость",
         ["animation_speed"] = "Скорость анимации",

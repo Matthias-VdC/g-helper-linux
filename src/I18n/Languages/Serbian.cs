@@ -213,6 +213,7 @@ public static class Serbian
         ["action_ghelper"] = "Укључи/Искључи G-Helper",
         ["action_performance"] = "Промени режим перформанси",
         ["action_aura"] = "Промени Aura режим",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Повећај осветљење тастатуре",
         ["action_brightness_down"] = "Смањи осветљење тастатуре",
         ["action_micmute"] = "Укључи/Искључи микрофон",
@@ -242,6 +243,7 @@ public static class Serbian
 
         // EXTRA WINDOW
         ["extra_title"] = "Додатна подешавања",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Позадинско осветљење тастатуре",
         ["brightness"] = "Осветљеност",
         ["animation_speed"] = "Брзина анимације",

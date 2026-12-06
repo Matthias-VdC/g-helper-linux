@@ -210,6 +210,7 @@ public static class French
         ["action_ghelper"] = "Afficher/masquer G-Helper",
         ["action_performance"] = "Changer le mode de performance",
         ["action_aura"] = "Changer le mode Aura",
+        ["action_fnlock"] = "Activer/désactiver Fn-Lock",
         ["action_brightness_up"] = "Augmenter la luminosité du clavier",
         ["action_brightness_down"] = "Diminuer la luminosité du clavier",
         ["action_micmute"] = "Activer/couper le microphone",
@@ -239,6 +240,7 @@ public static class French
 
         // EXTRA WINDOW
         ["extra_title"] = "Paramètres supplémentaires",
+        ["other"] = "Autres",
         ["kbd_backlight_header"] = "Rétroéclairage du clavier",
         ["brightness"] = "Luminosité",
         ["animation_speed"] = "Vitesse d'animation",

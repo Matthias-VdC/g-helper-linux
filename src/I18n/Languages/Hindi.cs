@@ -213,6 +213,7 @@ public static class Hindi
         ["action_ghelper"] = "G-Helper टॉगल करें",
         ["action_performance"] = "प्रदर्शन मोड चक्रित करें",
         ["action_aura"] = "Aura मोड चक्रित करें",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "कीबोर्ड चमक बढ़ाएँ",
         ["action_brightness_down"] = "कीबोर्ड चमक घटाएँ",
         ["action_micmute"] = "माइक्रोफ़ोन म्यूट टॉगल करें",
@@ -260,6 +261,7 @@ public static class Hindi
 
         // EXTRA WINDOW
         ["extra_title"] = "अतिरिक्त सेटिंग्स",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "कीबोर्ड बैकलाइट",
         ["brightness"] = "चमक",
         ["animation_speed"] = "एनिमेशन गति",

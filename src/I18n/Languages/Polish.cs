@@ -210,6 +210,7 @@ public static class Polish
         ["action_ghelper"] = "Przełącz G-Helper",
         ["action_performance"] = "Zmień tryb wydajności",
         ["action_aura"] = "Zmień tryb Aura",
+        ["action_fnlock"] = "Przełącz Fn-Lock",
         ["action_brightness_up"] = "Podświetlenie klawiatury w górę",
         ["action_brightness_down"] = "Podświetlenie klawiatury w dół",
         ["action_micmute"] = "Wycisz/odcisz mikrofon",
@@ -239,6 +240,7 @@ public static class Polish
 
         // EXTRA WINDOW
         ["extra_title"] = "Dodatkowe ustawienia",
+        ["other"] = "Inne",
         ["kbd_backlight_header"] = "Podświetlenie",
         ["brightness"] = "Jasność",
         ["animation_speed"] = "Prędkość animacji",

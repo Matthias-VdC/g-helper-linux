@@ -210,6 +210,7 @@ public static class German
         ["action_ghelper"] = "G-Helper ein-/ausblenden",
         ["action_performance"] = "Leistungsmodus wechseln",
         ["action_aura"] = "Aura-Modus wechseln",
+        ["action_fnlock"] = "FN Sperre umschalten",
         ["action_brightness_up"] = "Tastaturhelligkeit erhöhen",
         ["action_brightness_down"] = "Tastaturhelligkeit verringern",
         ["action_micmute"] = "Mikrofon stumm/an",
@@ -239,6 +240,7 @@ public static class German
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra-Einstellungen",
+        ["other"] = "Sonstiges",
         ["kbd_backlight_header"] = "Laptopbeleuchtung",
         ["brightness"] = "Helligkeit",
         ["animation_speed"] = "Animationsgeschwindigkeit",

@@ -213,6 +213,7 @@ public static class Lithuanian
         ["action_ghelper"] = "Perjungti G-Helper",
         ["action_performance"] = "Keisti našumo režimą",
         ["action_aura"] = "Keisti Aura režimą",
+        ["action_fnlock"] = "Perjungti Fn-Lock",
         ["action_brightness_up"] = "Padidinti klaviatūros ryškumą",
         ["action_brightness_down"] = "Sumažinti klaviatūros ryškumą",
         ["action_micmute"] = "Perjungti mikrofono nutildymą",
@@ -260,6 +261,7 @@ public static class Lithuanian
 
         // EXTRA WINDOW
         ["extra_title"] = "Išplėstiniai nustatymai",
+        ["other"] = "Kita",
         ["kbd_backlight_header"] = "Apšvietimas",
         ["brightness"] = "Ryškumas",
         ["animation_speed"] = "Animacijos greitis",

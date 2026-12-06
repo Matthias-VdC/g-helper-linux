@@ -215,6 +215,7 @@ public static class English
         ["action_ghelper"] = "Toggle G-Helper",
         ["action_performance"] = "Cycle Performance Mode",
         ["action_aura"] = "Cycle Aura Mode",
+        ["action_fnlock"] = "Toggle Fn-Lock",
         ["action_brightness_up"] = "Keyboard Brightness Up",
         ["action_brightness_down"] = "Keyboard Brightness Down",
         ["action_micmute"] = "Toggle Microphone Mute",
@@ -262,6 +263,7 @@ public static class English
 
         // EXTRA WINDOW
         ["extra_title"] = "Extra Settings",
+        ["other"] = "Other",
         ["kbd_backlight_header"] = "Laptop Backlight",
         ["brightness"] = "Brightness",
         ["animation_speed"] = "Animation Speed",
