@@ -106,35 +106,35 @@
                                 <TextBlock Grid.Column="0" x:Name="labelKeyFnF5" Text="M4:" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKeyFnF5" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
-                                <TextBox Grid.Column="2" x:Name="textKeyFnF5" Watermark="action" Height="28" Margin="6,0,0,0"
+                                <TextBox Grid.Column="2" x:Name="textKeyFnF5" PlaceholderText="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
                             <Grid ColumnDefinitions="130,230,*" Margin="0,3">
                                 <TextBlock Grid.Column="0" x:Name="labelKeyM4" Text="M5/ROG:" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKeyM4" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
-                                <TextBox Grid.Column="2" x:Name="textKeyM4" Watermark="action" Height="28" Margin="6,0,0,0"
+                                <TextBox Grid.Column="2" x:Name="textKeyM4" PlaceholderText="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
                             <Grid ColumnDefinitions="130,230,*" Margin="0,3">
                                 <TextBlock Grid.Column="0" x:Name="labelKeyFnF4" Text="FN+F4:" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKeyFnF4" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
-                                <TextBox Grid.Column="2" x:Name="textKeyFnF4" Watermark="action" Height="28" Margin="6,0,0,0"
+                                <TextBox Grid.Column="2" x:Name="textKeyFnF4" PlaceholderText="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
                             <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowKeyFnC">
                                 <TextBlock Grid.Column="0" x:Name="labelKeyFnC" Text="FN+C:" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKeyFnC" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
-                                <TextBox Grid.Column="2" x:Name="textKeyFnC" Watermark="action" Height="28" Margin="6,0,0,0"
+                                <TextBox Grid.Column="2" x:Name="textKeyFnC" PlaceholderText="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
                             <Grid ColumnDefinitions="130,230,*" Margin="0,3" x:Name="rowKeyFnV">
                                 <TextBlock Grid.Column="0" x:Name="labelKeyFnV" Text="FN+V:" VerticalAlignment="Center" />
                                 <ComboBox Grid.Column="1" x:Name="comboKeyFnV" Height="28" HorizontalAlignment="Stretch"
                                           SelectionChanged="ComboKeyBinding_Changed" />
-                                <TextBox Grid.Column="2" x:Name="textKeyFnV" Watermark="action" Height="28" Margin="6,0,0,0"
+                                <TextBox Grid.Column="2" x:Name="textKeyFnV" PlaceholderText="action" Height="28" Margin="6,0,0,0"
                                          VerticalContentAlignment="Center" TextChanged="TextKeyAction_Changed" />
                             </Grid>
 
