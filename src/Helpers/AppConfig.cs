@@ -699,15 +699,13 @@ public static class AppConfig
     public static bool IsDynamicLightingInit() => ContainsModel("FA608") || Is("lighting_init");
 
     /// <summary>
-    /// GPU mode UI flag. Optimized (auto AC/DC dGPU switching) is hidden by
-    /// default because the underlying mechanism live dgpu_disable writes
-    /// can stall the kernel for 30-60s on many firmware revisions (issue #94).
-    /// The only reliable path to disable the dGPU is reboot-based, so auto
-    /// switching is not safe. Power users can re-enable the Optimized button
-    /// and the tray entry by setting "gpu_optimized_enabled": 1 in
-    /// ~/.config/ghelper/config.json. The eBPF backend uses "gpu_bpf_optimized".
+    /// GPU mode UI flag. Optimized (Eco on battery, Standard on AC) is shown
+    /// like in Windows G-Helper. Upstream hid it because live dgpu_disable
+    /// writes can stall the kernel for 30-60s on some firmware (issue #94);
+    /// set "gpu_optimized_enabled": 0 in ~/.config/ghelper/config.json to hide
+    /// it again. The eBPF backend uses "gpu_bpf_optimized".
     /// </summary>
-    public static bool IsOptimizedGpuModeEnabled() => IsBpfGpuBackend() ? Is("gpu_bpf_optimized") : Is("gpu_optimized_enabled");
+    public static bool IsOptimizedGpuModeEnabled() => IsBpfGpuBackend() ? Is("gpu_bpf_optimized") : IsNotFalse("gpu_optimized_enabled");
 
     /// <summary>
     /// GPU backend selector. Three values are supported:

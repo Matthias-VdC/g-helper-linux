@@ -365,6 +365,7 @@ public static class GpuSwitchTests
         Harness.Scenario("Auto_OptimizedDisabled_NoOp", sb =>
         {
             Wmi(sb, 1, false);
+            AppConfig.Set("gpu_optimized_enabled", 0);
             AppConfig.Set("gpu_auto", 1);
             sb.Power.OnAc = false;
             Harness.AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "result");

@@ -139,6 +139,7 @@ public partial class MainWindow : Window
         RefreshAllyPanel();
 
         VisualizePeripherals();
+        InitHoverTips();
     }
 
     // Peripherals (ASUS mice)
@@ -465,19 +466,14 @@ public partial class MainWindow : Window
         if (gpu?.IsPendingReboot() == true)
         {
             string? pending = Helpers.AppConfig.GetString("gpu_mode");
-            labelTipGPU.Text = Labels.Format("gpu_pending_reboot", pending?.ToUpperInvariant() ?? Labels.Get("gpu_pending_mode"));
+            _gpuStatusTip = Labels.Format("gpu_pending_reboot", pending?.ToUpperInvariant() ?? Labels.Get("gpu_pending_mode"));
         }
         else
         {
-            labelTipGPU.Text = _currentGpuMode switch
-            {
-                0 => Labels.Get("gpu_tip_eco"),
-                1 => Labels.Get("gpu_tip_standard"),
-                2 => Labels.Get("gpu_tip_optimized"),
-                3 => Labels.Get("gpu_tip_ultimate"),
-                _ => ""
-            };
+            _gpuStatusTip = "";
         }
+        if (_gpuHoverTip == null)
+            labelTipGPU.Text = _gpuStatusTip;
 
         bool pciBackend = Helpers.AppConfig.IsPciGpuBackend();
         bool bpfBackend = Helpers.AppConfig.IsBpfGpuBackend();
@@ -495,6 +491,43 @@ public partial class MainWindow : Window
     /// discrete GPU on the PCI bus, or null when no dGPU is present.</summary>
     private static string? ReadDgpuRuntimeStatus()
         => Gpu.GPUModeControl.DgpuRuntimeStatus();
+
+    // Windows Settings.cs: the line under the GPU and Screen buttons is empty
+    // until the pointer is over a button, then it describes that button.
+    // Status text (switching, pending reboot) shows when nothing is hovered.
+    private string _gpuStatusTip = "";
+    private string? _gpuHoverTip;
+
+    private bool _hoverTipsWired;
+
+    private void InitHoverTips()
+    {
+        if (_hoverTipsWired)
+            return;
+        _hoverTipsWired = true;
+        void Wire(Button button, TextBlock label, Func<string> tip, bool gpu)
+        {
+            button.PointerEntered += (_, _) =>
+            {
+                if (gpu)
+                    _gpuHoverTip = tip();
+                label.Text = tip();
+            };
+            button.PointerExited += (_, _) =>
+            {
+                if (gpu)
+                    _gpuHoverTip = null;
+                label.Text = gpu ? _gpuStatusTip : "";
+            };
+        }
+        Wire(buttonEco, labelTipGPU, () => Labels.Get("gpu_tip_eco"), true);
+        Wire(buttonStandard, labelTipGPU, () => Labels.Get("gpu_tip_standard"), true);
+        Wire(buttonOptimized, labelTipGPU, () => Labels.Get("gpu_tip_optimized"), true);
+        Wire(buttonUltimate, labelTipGPU, () => Labels.Get("gpu_tip_ultimate"), true);
+        Wire(buttonScreenAuto, labelTipScreen, () => Labels.Get("screen_tip_auto"), false);
+        Wire(button60Hz, labelTipScreen, () => Labels.Get("screen_tip_min"), false);
+        Wire(button120Hz, labelTipScreen, () => Labels.Get("screen_tip_max"), false);
+    }
 
     private void UpdateGpuButtons()
     {
@@ -516,6 +549,7 @@ public partial class MainWindow : Window
         buttonStandard.IsEnabled = false;
         buttonOptimized.IsEnabled = false;
         buttonUltimate.IsEnabled = false;
+        _gpuStatusTip = statusText;
         labelTipGPU.Text = statusText;
     }
 

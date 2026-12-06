@@ -12,6 +12,16 @@
         Background="#1C1C1C"
         Icon="avares://ghelper/UI/Assets/standard.ico">
 
+    <Window.Styles>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.panel-header">
+            <Setter Property="Background" Value="#2E2E2E" />
+            <Setter Property="CornerRadius" Value="5" />
+        </Style>
+    </Window.Styles>
+
     <Grid ColumnDefinitions="350,*">
 
         <!-- ============ LEFT COLUMN: panelSliders ============ -->
@@ -45,6 +55,14 @@
                         <!-- CPU PANEL -->
                         <Border x:Name="panelCpu" Classes="panel" Margin="10,5,10,10">
                             <StackPanel>
+                                <TextBlock x:Name="labelCpuBoostLabel" Classes="header" Text="{i18n:Label cpu_boost}" Margin="0,0,0,6" />
+                                <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,14">
+                                    <Button x:Name="buttonBoostOff" Classes="ghelper" MinWidth="110"
+                                            Content="{i18n:Label disabled}" Click="ButtonBoostOff_Click" />
+                                    <Button x:Name="buttonBoostOn" Classes="ghelper" MinWidth="110"
+                                            Content="{i18n:Label enabled}" Click="ButtonBoostOn_Click" />
+                                </StackPanel>
+
                                 <TextBlock x:Name="headerPowerLimits" Classes="header" Text="{i18n:Label power_limits}" Margin="0,0,0,8" />
 
                                 <!-- Handheld TDP quick presets (hhd-style), built in code.
@@ -57,7 +75,7 @@
                                     <Grid ColumnDefinitions="*,Auto">
                                         <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="{i18n:Label cpu_pl1}"
                                                    VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" x:Name="labelPL1" Classes="value" FontWeight="Bold"
+                                        <TextBlock Grid.Column="1" x:Name="labelPL1" FontWeight="Bold" Foreground="#F0F0F0"
                                                    Text="45W" VerticalAlignment="Center" />
                                     </Grid>
                                     <Slider x:Name="sliderPL1"
@@ -70,7 +88,7 @@
                                     <Grid ColumnDefinitions="*,Auto">
                                         <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="{i18n:Label cpu_pl2}"
                                                    VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" x:Name="labelPL2" Classes="value" FontWeight="Bold"
+                                        <TextBlock Grid.Column="1" x:Name="labelPL2" FontWeight="Bold" Foreground="#F0F0F0"
                                                    Text="65W" VerticalAlignment="Center" />
                                     </Grid>
                                     <Slider x:Name="sliderPL2"
@@ -83,7 +101,7 @@
                                     <Grid ColumnDefinitions="*,Auto">
                                         <TextBlock Grid.Column="0" x:Name="labelFpptLabel" Text="{i18n:Label cpu_fppt}"
                                                    VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" x:Name="labelFppt" Classes="value" FontWeight="Bold"
+                                        <TextBlock Grid.Column="1" x:Name="labelFppt" FontWeight="Bold" Foreground="#F0F0F0"
                                                    Text="65W" VerticalAlignment="Center" />
                                     </Grid>
                                     <Slider x:Name="sliderFppt"
@@ -92,219 +110,16 @@
                                             ValueChanged="SliderFppt_ValueChanged" />
                                 </StackPanel>
 
-                                <Grid ColumnDefinitions="100,*" Margin="0,8,0,0">
-                                    <TextBlock Grid.Column="0" x:Name="labelCpuBoostLabel" Text="{i18n:Label cpu_boost}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                                        <Button x:Name="buttonBoostOff" Classes="ghelper"
-                                                Content="{i18n:Label off}" Click="ButtonBoostOff_Click" />
-                                        <Button x:Name="buttonBoostOn" Classes="ghelper"
-                                                Content="{i18n:Label on}" Click="ButtonBoostOn_Click" />
-                                    </StackPanel>
-                                </Grid>
-
-                                <CheckBox x:Name="checkApplyPower"
-                                          Content="{i18n:Label apply_power_limits}"
-                                          ToolTip.Tip=""
-                                          Margin="0,8,0,0"
-                                           IsCheckedChanged="CheckApplyPower_Changed" />
+                                <Border Classes="panel-header" Padding="8,4" Margin="0,10,0,0" CornerRadius="5">
+                                    <CheckBox x:Name="checkApplyPower"
+                                              Content="{i18n:Label apply_power_limits}"
+                                              ToolTip.Tip=""
+                                              IsCheckedChanged="CheckApplyPower_Changed" />
+                                </Border>
 
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                                     <Button x:Name="buttonCpuReset" Classes="ghelper"
                                             Content="Reset" Click="ButtonCpuReset_Click" />
-                                </StackPanel>
-
-                                <!-- AMD Ryzen SMU Power/Temp (visible when RyzenPower is available) -->
-                                <StackPanel x:Name="panelRyzenPower" Margin="0,16,0,0" IsVisible="False">
-                                    <TextBlock x:Name="headerRyzenPower" Classes="header" Text="AMD SMU Power" Margin="0,0,0,8" />
-
-                                    <Grid x:Name="rowRyzenStapm" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="STAPM" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenStapm"
-                                                Minimum="3" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenStapm" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenFast" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Fast (PPT)" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenFast"
-                                                Minimum="3" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenFast" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenSlow" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Slow (PPT)" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenSlow"
-                                                Minimum="3" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenSlow" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenApuSlow" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="APU Slow" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenApuSlow"
-                                                Minimum="3" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenApuSlow" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenStapmTime" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="STAPM Time" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenStapmTime"
-                                                Minimum="1" Maximum="3600" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenStapmTime" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenSlowTime" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Slow Time" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenSlowTime"
-                                                Minimum="1" Maximum="1000" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenSlowTime" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <TextBlock Classes="header" Text="Temperature Limits" Margin="0,12,0,8" />
-                                    <Grid x:Name="rowRyzenTctl" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Tctl" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenTctl"
-                                                Minimum="50" Maximum="105" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenTctl" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenApuSkin" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="APU Skin" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenApuSkin"
-                                                Minimum="40" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenApuSkin" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenDgpuSkin" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="dGPU Skin" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenDgpuSkin"
-                                                Minimum="40" Maximum="100" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenDgpuSkin" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <TextBlock Classes="header" Text="Current Limits" Margin="0,12,0,8" />
-                                    <Grid x:Name="rowRyzenVrm" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="TDC VDD" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrm"
-                                                Minimum="20" Maximum="150" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrm" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenVrmSoc" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="TDC SoC" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmSoc"
-                                                Minimum="20" Maximum="150" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmSoc" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenVrmMax" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="EDC VDD" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmMax"
-                                                Minimum="20" Maximum="150" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmMax" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenVrmSocMax" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="EDC SoC" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmSocMax"
-                                                Minimum="20" Maximum="150" TickFrequency="1"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmSocMax" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <TextBlock Classes="header" Text="iGPU Clocks" Margin="0,12,0,8" />
-                                    <Grid x:Name="rowRyzenMaxGfx" ColumnDefinitions="100,*,55" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Max GFX" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenMaxGfx"
-                                                Minimum="400" Maximum="2200" TickFrequency="25"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenMaxGfx" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <Grid x:Name="rowRyzenMinGfx" ColumnDefinitions="100,*,55" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" Text="Min GFX" Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderRyzenMinGfx"
-                                                Minimum="400" Maximum="2200" TickFrequency="25"
-                                                ValueChanged="SliderRyzenPower_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelRyzenMinGfx" Classes="value"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                                        <Button x:Name="buttonRyzenApply" Classes="ghelper"
-                                                Content="Apply" Click="ButtonRyzenApply_Click" />
-                                    </StackPanel>
-                                </StackPanel>
-
-                                <StackPanel x:Name="panelUV" Margin="0,16,0,0">
-                                    <TextBlock x:Name="headerUndervolt" Classes="header" Text="{i18n:Label undervolt_header}" Margin="0,0,0,4" />
-                                    <TextBlock x:Name="labelUndervoltDesc" Classes="label-dim" TextWrapping="Wrap" Margin="0,0,0,8"
-                                               Text="{i18n:Label undervolt_desc}" />
-                                    <TextBlock x:Name="labelUndervoltLocked" Classes="label-dim" Foreground="#E0884B"
-                                               TextWrapping="Wrap" Margin="0,0,0,8" IsVisible="False"
-                                               Text="{i18n:Label undervolt_locked}" />
-
-                                    <Grid ColumnDefinitions="100,*,45" Margin="0,4">
-                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltCpu" Text="{i18n:Label undervolt_cpu}"
-                                                   Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderCpuUV"
-                                                Minimum="0" Maximum="40" Value="0"
-                                                TickFrequency="1" IsSnapToTickEnabled="True"
-                                                ValueChanged="SliderCpuUV_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelCpuUV" Classes="value"
-                                                   Text="0" HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <Grid x:Name="rowIgpuUV" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltIgpu" Text="{i18n:Label undervolt_igpu}"
-                                                   Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderIgpuUV"
-                                                Minimum="0" Maximum="40" Value="0"
-                                                TickFrequency="1" IsSnapToTickEnabled="True"
-                                                ValueChanged="SliderIgpuUV_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelIgpuUV" Classes="value"
-                                                   Text="0" HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <Grid x:Name="rowCpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="{i18n:Label cpu_temp_target}"
-                                                   Classes="label-dim" VerticalAlignment="Center" />
-                                        <Slider Grid.Column="1" x:Name="sliderCpuTemp"
-                                                Minimum="75" Maximum="100" Value="100"
-                                                TickFrequency="1"
-                                                ValueChanged="SliderCpuTemp_ValueChanged" />
-                                        <TextBlock Grid.Column="2" x:Name="labelCpuTemp" Classes="value"
-                                                   Text="100°C" HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-                                    </Grid>
-
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                                        <Button x:Name="buttonApplyUV" Classes="ghelper"
-                                                Content="{i18n:Label apply}" Click="ButtonApplyUV_Click" />
-                                        <Button x:Name="buttonResetUV" Classes="ghelper"
-                                                Content="{i18n:Label reset}" Click="ButtonResetUV_Click" />
-                                        <CheckBox x:Name="checkApplyUV"
-                                                  Content="{i18n:Label undervolt_auto_apply}"
-                                                  VerticalAlignment="Center"
-                                                  IsCheckedChanged="CheckApplyUV_Changed" />
-                                    </StackPanel>
                                 </StackPanel>
 
                                 <TextBlock x:Name="labelSensors" Classes="label-dim"
@@ -503,7 +318,208 @@
                         <!-- ADVANCED PANEL -->
                         <Border x:Name="panelAdvanced" Classes="panel" Margin="10,5,10,10" IsVisible="False">
                             <StackPanel>
-                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" Margin="0,0,0,4" />
+                                <StackPanel x:Name="panelTempLimit" IsVisible="{Binding #rowCpuTemp.IsVisible}" Margin="0,0,0,14">
+                                    <TextBlock Classes="header" Text="{i18n:Label temp_limit}" Margin="0,0,0,6" />
+                                    <Grid x:Name="rowCpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="{i18n:Label cpu_temp_target}"
+                                                   Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderCpuTemp"
+                                                Minimum="75" Maximum="100" Value="100"
+                                                TickFrequency="1"
+                                                ValueChanged="SliderCpuTemp_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelCpuTemp" Classes="value"
+                                                   Text="100°C" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel x:Name="panelUV" Margin="0,0,0,0">
+                                    <TextBlock x:Name="headerUndervolt" Classes="header" Text="{i18n:Label undervolt_header}" Margin="0,0,0,4" />
+                                    <TextBlock x:Name="labelUndervoltLocked" Classes="label-dim" Foreground="#E0884B"
+                                               TextWrapping="Wrap" Margin="0,0,0,8" IsVisible="False"
+                                               Text="{i18n:Label undervolt_locked}" />
+
+                                    <Grid ColumnDefinitions="100,*,45" Margin="0,4">
+                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltCpu" Text="{i18n:Label undervolt_cpu}"
+                                                   Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderCpuUV"
+                                                Minimum="0" Maximum="40" Value="0"
+                                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                                ValueChanged="SliderCpuUV_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelCpuUV" Classes="value"
+                                                   Text="0" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <Grid x:Name="rowIgpuUV" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltIgpu" Text="{i18n:Label undervolt_igpu}"
+                                                   Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderIgpuUV"
+                                                Minimum="0" Maximum="40" Value="0"
+                                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                                ValueChanged="SliderIgpuUV_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelIgpuUV" Classes="value"
+                                                   Text="0" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+
+
+                                    <Border Background="#CD5C5C" Padding="10" Margin="-10,8,-10,8">
+                                        <TextBlock x:Name="labelUndervoltDesc" Foreground="White" TextWrapping="Wrap"
+                                                   Text="{i18n:Label undervolt_desc}" />
+                                    </Border>
+                                    <Button x:Name="buttonApplyUV" Classes="ghelper" Margin="0,2"
+                                            Content="{i18n:Label apply}" Click="ButtonApplyUV_Click" />
+                                    <Border Classes="panel-header" Padding="8,4" Margin="0,2" CornerRadius="5">
+                                        <CheckBox x:Name="checkApplyUV"
+                                                  Content="{i18n:Label undervolt_auto_apply}"
+                                                  VerticalAlignment="Center"
+                                                  IsCheckedChanged="CheckApplyUV_Changed" />
+                                    </Border>
+                                    <Button x:Name="buttonResetUV" Classes="ghelper" Margin="0,10,0,2"
+                                            Content="{i18n:Label reset}" Click="ButtonResetUV_Click" />
+                                </StackPanel>
+
+
+                                <!-- AMD Ryzen SMU Power/Temp (visible when RyzenPower is available) -->
+                                <StackPanel x:Name="panelRyzenPower" Margin="0,16,0,0" IsVisible="False">
+                                    <TextBlock x:Name="headerRyzenPower" Classes="header" Text="AMD SMU Power" Margin="0,0,0,8" />
+
+                                    <Grid x:Name="rowRyzenStapm" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="STAPM" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenStapm"
+                                                Minimum="3" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenStapm" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenFast" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Fast (PPT)" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenFast"
+                                                Minimum="3" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenFast" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenSlow" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Slow (PPT)" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenSlow"
+                                                Minimum="3" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenSlow" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenApuSlow" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="APU Slow" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenApuSlow"
+                                                Minimum="3" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenApuSlow" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenStapmTime" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="STAPM Time" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenStapmTime"
+                                                Minimum="1" Maximum="3600" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenStapmTime" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenSlowTime" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Slow Time" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenSlowTime"
+                                                Minimum="1" Maximum="1000" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenSlowTime" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <TextBlock Classes="header" Text="Temperature Limits" Margin="0,12,0,8" />
+                                    <Grid x:Name="rowRyzenTctl" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Tctl" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenTctl"
+                                                Minimum="50" Maximum="105" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenTctl" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenApuSkin" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="APU Skin" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenApuSkin"
+                                                Minimum="40" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenApuSkin" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenDgpuSkin" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="dGPU Skin" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenDgpuSkin"
+                                                Minimum="40" Maximum="100" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenDgpuSkin" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <TextBlock Classes="header" Text="Current Limits" Margin="0,12,0,8" />
+                                    <Grid x:Name="rowRyzenVrm" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="TDC VDD" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrm"
+                                                Minimum="20" Maximum="150" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrm" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenVrmSoc" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="TDC SoC" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmSoc"
+                                                Minimum="20" Maximum="150" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmSoc" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenVrmMax" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="EDC VDD" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmMax"
+                                                Minimum="20" Maximum="150" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmMax" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenVrmSocMax" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="EDC SoC" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenVrmSocMax"
+                                                Minimum="20" Maximum="150" TickFrequency="1"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenVrmSocMax" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <TextBlock Classes="header" Text="iGPU Clocks" Margin="0,12,0,8" />
+                                    <Grid x:Name="rowRyzenMaxGfx" ColumnDefinitions="100,*,55" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Max GFX" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenMaxGfx"
+                                                Minimum="400" Maximum="2200" TickFrequency="25"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenMaxGfx" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="rowRyzenMinGfx" ColumnDefinitions="100,*,55" Margin="0,4" IsVisible="False">
+                                        <TextBlock Grid.Column="0" Text="Min GFX" Classes="label-dim" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" x:Name="sliderRyzenMinGfx"
+                                                Minimum="400" Maximum="2200" TickFrequency="25"
+                                                ValueChanged="SliderRyzenPower_ValueChanged" />
+                                        <TextBlock Grid.Column="2" x:Name="labelRyzenMinGfx" Classes="value"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                                        <Button x:Name="buttonRyzenApply" Classes="ghelper"
+                                                Content="Apply" Click="ButtonRyzenApply_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+
+
+                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" Margin="0,16,0,4" />
 
                                 <TextBlock x:Name="labelModeCmd" Text="{i18n:Label mode_command_label}"
                                            Classes="label-dim" Margin="0,4,0,2" />

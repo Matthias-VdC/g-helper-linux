@@ -50,6 +50,9 @@ public class FanCurveChart : Control
         set => SetValue(LineColorProperty, value);
     }
 
+    /// <summary>0=CPU, 1=GPU, 2=Mid, 3=XGM; -1 labels the Y axis in percent.</summary>
+    public int FanIndex { get; set; } = -1;
+
     public string FanLabel
     {
         get => GetValue(FanLabelProperty);
@@ -69,11 +72,13 @@ public class FanCurveChart : Control
 
     private const int PointCount = 8;
     private const int TempMin = 20;
-    private const int TempMax = 100;
+    private const int TempMax = 110;   // Windows Fans.cs tempMax
+    private const int TempEditMax = 100; // highest temperature a point may be dragged to
     private const int FanMin = 0;
     private const int FanMax = 100;
-    private const double PointRadius = 6;
-    private const double ChartMargin = 40; // Space for axis labels
+    private const double PointRadius = 5; // Windows MarkerSize 10
+    private const double ChartMargin = 44; // Space for axis labels
+    private const double TitleHeight = 26;  // Space for the centred title
 
     // State
 
@@ -84,6 +89,7 @@ public class FanCurveChart : Control
     private static readonly IBrush GridBrush = new SolidColorBrush(Color.Parse("#464646"));
     private static readonly IBrush AxisBrush = new SolidColorBrush(Color.Parse("#666666"));
     private static readonly IBrush LabelBrush = new SolidColorBrush(Color.Parse("#A0A0A0"));
+    private static readonly IBrush TitleBrush = new SolidColorBrush(Color.Parse("#F0F0F0"));
     private static readonly Pen GridPen = new(GridBrush, 1);
     private static readonly Pen AxisPen = new(AxisBrush, 1);
 
@@ -106,7 +112,7 @@ public class FanCurveChart : Control
     public override void Render(DrawingContext context)
     {
         var bounds = new Rect(0, 0, Bounds.Width, Bounds.Height);
-        var chartArea = new Rect(ChartMargin, 10, bounds.Width - ChartMargin - 10, bounds.Height - ChartMargin - 10);
+        var chartArea = GetChartArea();
 
         // Background
         context.FillRectangle(BackgroundBrush, bounds);
@@ -124,13 +130,13 @@ public class FanCurveChart : Control
             DrawPoints(context, chartArea);
         }
 
-        // Fan label
+        // Title, centred above the plot like Windows: "CPU Fan Profile, RPM/°C"
         var labelText = new FormattedText(FanLabel,
             System.Globalization.CultureInfo.InvariantCulture,
             FlowDirection.LeftToRight,
-            new Typeface("Segoe UI, Ubuntu, sans-serif", FontStyle.Normal, FontWeight.SemiBold),
-            13, LabelBrush);
-        context.DrawText(labelText, new Point(chartArea.Left + 5, 12));
+            new Typeface("Segoe UI, Ubuntu, sans-serif"),
+            12, TitleBrush);
+        context.DrawText(labelText, new Point(chartArea.Left + (chartArea.Width - labelText.Width) / 2, 6));
 
         // Disabled overlay - drawn when firmware is controlling fans (pwm_enable != 1)
         if (Disabled)
@@ -149,6 +155,19 @@ public class FanCurveChart : Control
         }
     }
 
+    /// <summary>Windows Fans.ChartYLabel: OFF at 0, otherwise RPM rounded down
+    /// to 200 between the fan's min and max (percent for fans without a range).</summary>
+    private string YLabel(int percentage, string unit = "")
+    {
+        if (percentage == 0)
+            return "OFF";
+        if (FanIndex < 0)
+            return percentage + "%";
+        int min = Fan.FanSensorControl.GetFanMin(FanIndex);
+        int max = Fan.FanSensorControl.GetFanMax(FanIndex);
+        return (200 * Math.Floor((min + (max - min) * percentage / 100.0) / 200)).ToString() + unit;
+    }
+
     private void DrawGrid(DrawingContext context, Rect area)
     {
         // Vertical lines (temperature every 10°C)
@@ -158,8 +177,8 @@ public class FanCurveChart : Control
             context.DrawLine(GridPen, new Point(x, area.Top), new Point(x, area.Bottom));
         }
 
-        // Horizontal lines (fan speed every 20%)
-        for (int f = FanMin; f <= FanMax; f += 20)
+        // Horizontal lines (fan speed every 10%, as in Windows)
+        for (int f = FanMin; f <= FanMax; f += 10)
         {
             double y = MapFanToY(f, area);
             context.DrawLine(GridPen, new Point(area.Left, y), new Point(area.Right, y));
@@ -175,20 +194,23 @@ public class FanCurveChart : Control
         var typeface = new Typeface("Segoe UI, Ubuntu, sans-serif");
 
         // X axis: Temperature labels
-        for (int t = TempMin; t <= TempMax; t += 20)
+        for (int t = TempMin; t <= TempMax; t += 10)
         {
             double x = MapTempToX(t, area);
-            var text = new FormattedText($"{t}°",
+            string xLabel = Helpers.TempHelper.IsFahrenheit
+                ? Math.Round(Helpers.TempHelper.CelsiusToFahrenheit(t)).ToString()
+                : t.ToString();
+            var text = new FormattedText(xLabel,
                 System.Globalization.CultureInfo.InvariantCulture,
                 FlowDirection.LeftToRight, typeface, 10, LabelBrush);
             context.DrawText(text, new Point(x - text.Width / 2, area.Bottom + 4));
         }
 
         // Y axis: Fan speed labels
-        for (int f = FanMin; f <= FanMax; f += 20)
+        for (int f = FanMin; f <= FanMax; f += 10)
         {
             double y = MapFanToY(f, area);
-            var text = new FormattedText($"{f}%",
+            var text = new FormattedText(YLabel(f),
                 System.Globalization.CultureInfo.InvariantCulture,
                 FlowDirection.LeftToRight, typeface, 10, LabelBrush);
             context.DrawText(text, new Point(area.Left - text.Width - 4, y - text.Height / 2));
@@ -228,7 +250,7 @@ public class FanCurveChart : Control
             if (i == _dragIndex)
             {
                 var tipText = new FormattedText(
-                    $"{Helpers.TempHelper.FormatTemp(data[i])} → {data[8 + i]}%",
+                    $"{Helpers.TempHelper.FormatTemp(data[i])}, {YLabel(data[8 + i], " RPM")}",
                     System.Globalization.CultureInfo.InvariantCulture,
                     FlowDirection.LeftToRight,
                     new Typeface("Segoe UI, Ubuntu, sans-serif"),
@@ -278,7 +300,7 @@ public class FanCurveChart : Control
         if (_dragIndex < PointCount - 1)
             temp = Math.Min(temp, data[_dragIndex + 1] - 1);
 
-        temp = Math.Clamp(temp, TempMin, TempMax);
+        temp = Math.Clamp(temp, TempMin, TempEditMax);
         fan = Math.Clamp(fan, FanMin, FanMax);
 
         // SHIFT-drag: move all fan points by the same delta (upstream 667a3ea5)
@@ -328,7 +350,7 @@ public class FanCurveChart : Control
 
     private Rect GetChartArea()
     {
-        return new Rect(ChartMargin, 10, Bounds.Width - ChartMargin - 10, Bounds.Height - ChartMargin - 10);
+        return new Rect(ChartMargin, TitleHeight, Bounds.Width - ChartMargin - 14, Bounds.Height - TitleHeight - 26);
     }
 
     private static double MapTempToX(int temp, Rect area)

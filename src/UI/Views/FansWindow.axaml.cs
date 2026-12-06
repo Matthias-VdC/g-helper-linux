@@ -27,6 +27,7 @@ public partial class FansWindow : Window
     public FansWindow()
     {
         InitializeComponent();
+        UI.WinLayout.StackSliderRows(this);
 
         Labels.LanguageChanged += ApplyLabels;
         ApplyLabels();
@@ -328,6 +329,17 @@ public partial class FansWindow : Window
         panelCpu.IsVisible = _activeTab == 0;
         panelGpu.IsVisible = _activeTab == 1;
         panelAdvanced.IsVisible = _activeTab == 2;
+
+        // Windows: the active tab button has a coloured border
+        // (CPU colorStandard, GPU colorTurbo, Advanced gray).
+        void Mark(Button b, bool on, string color)
+        {
+            b.BorderThickness = new Avalonia.Thickness(2);
+            b.BorderBrush = on ? new SolidColorBrush(Color.Parse(color)) : Brushes.Transparent;
+        }
+        Mark(buttonTabCpu, _activeTab == 0, "#3AAEEF");
+        Mark(buttonTabGpu, _activeTab == 1, "#FF2020");
+        Mark(buttonTabAdvanced, _activeTab == 2, "#A8A8A8");
 
         // Entering the GPU tab: refresh the holder count + live status now
         if (_activeTab == 1)
@@ -659,9 +671,15 @@ public partial class FansWindow : Window
         Avalonia.Controls.ToolTip.SetTip(checkApplyFans, Labels.Get("auto_apply_fans_tooltip"));
         Avalonia.Controls.ToolTip.SetTip(checkApplyPower, Labels.Get("auto_apply_power_tooltip"));
         Avalonia.Controls.ToolTip.SetTip(checkApplyGpu, Labels.Get("auto_apply_gpu_tooltip"));
-        chartCPU.FanLabel = Labels.Get("cpu_fan");
-        chartGPU.FanLabel = Labels.Get("gpu_fan");
-        chartMid.FanLabel = Labels.Get("mid_fan");
+        string scale = Helpers.TempHelper.IsFahrenheit ? ", RPM/°F" : ", RPM/°C";
+        chartCPU.FanIndex = 0;
+        chartGPU.FanIndex = 1;
+        chartMid.FanIndex = 2;
+        chartXGM.FanIndex = 3;
+        chartCPU.FanLabel = Labels.Get("cpu_fan") + scale;
+        chartGPU.FanLabel = Labels.Get("gpu_fan") + scale;
+        chartMid.FanLabel = Labels.Get("mid_fan") + scale;
+        chartXGM.FanLabel = "XG Mobile" + scale;
         chartXGM.FanLabel = Labels.Get("xgm_fan");
         string dragHint = Labels.Get("fan_drag_all");
         Avalonia.Controls.ToolTip.SetTip(chartCPU, dragHint);

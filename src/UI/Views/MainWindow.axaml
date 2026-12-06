@@ -174,7 +174,7 @@
                     </Button>
 
                     <TextBlock x:Name="labelTipGPU" Classes="label-dim"
-                               Text="" Margin="2,6,2,0" TextWrapping="Wrap" />
+                               Text="" Margin="2,6,2,0" MinHeight="16" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 
@@ -216,6 +216,8 @@
                             <TextBlock Text="MiniLED" HorizontalAlignment="Center" FontSize="11" />
                         </Button>
                     </UniformGrid>
+                    <TextBlock x:Name="labelTipScreen" Classes="label-dim"
+                               Text="" Margin="2,6,2,0" MinHeight="16" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 
@@ -271,7 +273,7 @@
                         <TextBlock Grid.Column="1" x:Name="labelKeyboard" Classes="header"
                                    Text="{i18n:Label keyboard_header}" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="2" x:Name="labelBacklight" Classes="label-dim"
-                                   Text="" VerticalAlignment="Center"
+                                   Text="" VerticalAlignment="Center" IsVisible="False"
                                    HorizontalAlignment="Center" />
                         <Button Grid.Column="4" x:Name="buttonFnLock" Classes="ghelper ghelper-small"
                                 Click="ButtonFnLock_Click"
