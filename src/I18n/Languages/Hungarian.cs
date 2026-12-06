@@ -323,10 +323,6 @@ public static class Hungarian
         ["gpu_tuning_notify"] = "GPU hangolás",
         ["gpu_tuning_applied"] = "Beállítások alkalmazva",
 
-        ["extra_tab_general"] = "Általános",
-        ["extra_tab_power"] = "Energia",
-        ["extra_tab_lighting"] = "Világítás",
-        ["extra_tab_input"] = "Bevitel",
         ["extra_tab_devices"] = "Eszközök",
         ["extra_section_startup"] = "Indítás",
         ["boot_sound"] = "Indítási hang",

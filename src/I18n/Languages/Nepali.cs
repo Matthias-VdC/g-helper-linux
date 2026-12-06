@@ -344,10 +344,6 @@ public static class Nepali
         ["gpu_tuning_notify"] = "GPU ट्युनिङ",
         ["gpu_tuning_applied"] = "सेटिङ लागू भयो",
 
-        ["extra_tab_general"] = "सामान्य",
-        ["extra_tab_power"] = "पावर",
-        ["extra_tab_lighting"] = "लाइटिङ",
-        ["extra_tab_input"] = "इनपुट",
         ["extra_tab_devices"] = "उपकरणहरू",
         ["extra_section_startup"] = "स्टार्टअप",
         ["boot_sound"] = "बुट ध्वनि",

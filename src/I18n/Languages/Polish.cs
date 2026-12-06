@@ -323,10 +323,6 @@ public static class Polish
         ["gpu_tuning_notify"] = "Strojenie GPU",
         ["gpu_tuning_applied"] = "Ustawienia zastosowane",
 
-        ["extra_tab_general"] = "Ogólne",
-        ["extra_tab_power"] = "Zasilanie",
-        ["extra_tab_lighting"] = "Podświetlenie",
-        ["extra_tab_input"] = "Wejście",
         ["extra_tab_devices"] = "Urządzenia",
         ["extra_section_startup"] = "Uruchamianie",
         ["boot_sound"] = "Dźwięk rozruchu",

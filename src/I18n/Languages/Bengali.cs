@@ -344,10 +344,6 @@ public static class Bengali
         ["gpu_tuning_notify"] = "GPU টিউনিং",
         ["gpu_tuning_applied"] = "সেটিংস প্রয়োগ হয়েছে",
 
-        ["extra_tab_general"] = "সাধারণ",
-        ["extra_tab_power"] = "পাওয়ার",
-        ["extra_tab_lighting"] = "লাইটিং",
-        ["extra_tab_input"] = "ইনপুট",
         ["extra_tab_devices"] = "ডিভাইস",
         ["extra_section_startup"] = "স্টার্টআপ",
         ["boot_sound"] = "বুট শব্দ",

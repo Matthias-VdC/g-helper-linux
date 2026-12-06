@@ -323,10 +323,6 @@ public static class Romanian
         ["gpu_tuning_notify"] = "Reglare GPU",
         ["gpu_tuning_applied"] = "Setări aplicate",
 
-        ["extra_tab_general"] = "General",
-        ["extra_tab_power"] = "Alimentare",
-        ["extra_tab_lighting"] = "Iluminare",
-        ["extra_tab_input"] = "Intrare",
         ["extra_tab_devices"] = "Dispozitive",
         ["extra_section_startup"] = "Pornire",
         ["boot_sound"] = "Sunet la pornire",

@@ -32,7 +32,6 @@ public partial class ExtraWindow : Window
     public ExtraWindow()
     {
         InitializeComponent();
-        InitTabs();
         Labels.LanguageChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             bool prev = _suppressEvents;
@@ -149,29 +148,6 @@ public partial class ExtraWindow : Window
         RefreshSystemInfo();
         RefreshPower();
         RefreshGpuBackend();
-    }
-
-    // TABS
-
-    private StackPanel[] _tabPanels = [];
-
-    private void InitTabs()
-    {
-        _tabPanels = [tabGeneral, tabPower, tabGpu, tabDisplay, tabLighting, tabInput, tabDevices];
-        tabStrip.SelectedIndex = Math.Clamp(Helpers.AppConfig.Get("extra_tab", 0), 0, _tabPanels.Length - 1);
-        tabStrip.SelectionChanged += (_, _) =>
-        {
-            Helpers.AppConfig.Set("extra_tab", tabStrip.SelectedIndex);
-            ShowSelectedTab();
-        };
-        ShowSelectedTab();
-    }
-
-    private void ShowSelectedTab()
-    {
-        for (int tab = 0; tab < _tabPanels.Length; tab++)
-            _tabPanels[tab].IsVisible = tab == tabStrip.SelectedIndex;
-        scrollContent.Offset = default;
     }
 
     /// <summary>Rebuild keyboard speed combo with current language strings.</summary>

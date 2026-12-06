@@ -326,10 +326,6 @@ public static class Thai
         ["gpu_tuning_notify"] = "ปรับแต่ง GPU",
         ["gpu_tuning_applied"] = "ใช้การตั้งค่าแล้ว",
 
-        ["extra_tab_general"] = "ทั่วไป",
-        ["extra_tab_power"] = "พลังงาน",
-        ["extra_tab_lighting"] = "ไฟแสง",
-        ["extra_tab_input"] = "อินพุต",
         ["extra_tab_devices"] = "อุปกรณ์",
         ["extra_section_startup"] = "การเริ่มต้น",
         ["boot_sound"] = "เสียงบูต",

@@ -323,10 +323,6 @@ public static class Turkish
         ["gpu_tuning_notify"] = "GPU Ayarlama",
         ["gpu_tuning_applied"] = "Ayarlar uygulandı",
 
-        ["extra_tab_general"] = "Genel",
-        ["extra_tab_power"] = "Güç",
-        ["extra_tab_lighting"] = "Aydınlatma",
-        ["extra_tab_input"] = "Giriş",
         ["extra_tab_devices"] = "Cihazlar",
         ["extra_section_startup"] = "Başlangıç",
         ["boot_sound"] = "Açılış Sesi",

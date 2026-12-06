@@ -326,10 +326,6 @@ public static class Korean
         ["gpu_tuning_notify"] = "GPU 튜닝",
         ["gpu_tuning_applied"] = "설정이 적용되었습니다",
 
-        ["extra_tab_general"] = "일반",
-        ["extra_tab_power"] = "전원",
-        ["extra_tab_lighting"] = "조명",
-        ["extra_tab_input"] = "입력",
         ["extra_tab_devices"] = "장치",
         ["extra_section_startup"] = "시작",
         ["boot_sound"] = "부팅 소리",

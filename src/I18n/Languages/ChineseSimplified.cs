@@ -326,10 +326,6 @@ public static class ChineseSimplified
         ["gpu_tuning_notify"] = "GPU 调优",
         ["gpu_tuning_applied"] = "设置已应用",
 
-        ["extra_tab_general"] = "常规",
-        ["extra_tab_power"] = "电源",
-        ["extra_tab_lighting"] = "灯光",
-        ["extra_tab_input"] = "输入",
         ["extra_tab_devices"] = "设备",
         ["extra_section_startup"] = "启动",
         ["boot_sound"] = "启动声音",

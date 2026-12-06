@@ -344,10 +344,6 @@ public static class Slovak
         ["gpu_tuning_notify"] = "Ladenie GPU",
         ["gpu_tuning_applied"] = "Nastavenia použité",
 
-        ["extra_tab_general"] = "Všeobecné",
-        ["extra_tab_power"] = "Napájanie",
-        ["extra_tab_lighting"] = "Osvetlenie",
-        ["extra_tab_input"] = "Vstup",
         ["extra_tab_devices"] = "Zariadenia",
         ["extra_section_startup"] = "Spustenie",
         ["boot_sound"] = "Zvuk pri štarte",

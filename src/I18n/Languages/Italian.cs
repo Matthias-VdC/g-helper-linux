@@ -323,10 +323,6 @@ public static class Italian
         ["gpu_tuning_notify"] = "Regolazione GPU",
         ["gpu_tuning_applied"] = "Impostazioni applicate",
 
-        ["extra_tab_general"] = "Generale",
-        ["extra_tab_power"] = "Alimentazione",
-        ["extra_tab_lighting"] = "Illuminazione",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Dispositivi",
         ["extra_section_startup"] = "Avvio",
         ["boot_sound"] = "Suono di avvio",

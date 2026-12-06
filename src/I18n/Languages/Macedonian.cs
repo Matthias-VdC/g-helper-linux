@@ -326,10 +326,6 @@ public static class Macedonian
         ["gpu_tuning_notify"] = "GPU подесување",
         ["gpu_tuning_applied"] = "Поставките се применети",
 
-        ["extra_tab_general"] = "Општо",
-        ["extra_tab_power"] = "Напојување",
-        ["extra_tab_lighting"] = "Осветлување",
-        ["extra_tab_input"] = "Влез",
         ["extra_tab_devices"] = "Уреди",
         ["extra_section_startup"] = "Стартување",
         ["boot_sound"] = "Звук при подигање",

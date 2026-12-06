@@ -347,10 +347,6 @@ public static class English
         ["gpu_tuning_notify"] = "GPU Tuning",
         ["gpu_tuning_applied"] = "Settings applied",
 
-        ["extra_tab_general"] = "General",
-        ["extra_tab_power"] = "Power",
-        ["extra_tab_lighting"] = "Lighting",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Devices",
         ["extra_section_startup"] = "Startup",
         ["boot_sound"] = "Boot Sound",

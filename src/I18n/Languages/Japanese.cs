@@ -326,10 +326,6 @@ public static class Japanese
         ["gpu_tuning_notify"] = "GPU チューニング",
         ["gpu_tuning_applied"] = "設定が適用されました",
 
-        ["extra_tab_general"] = "一般",
-        ["extra_tab_power"] = "電源",
-        ["extra_tab_lighting"] = "ライティング",
-        ["extra_tab_input"] = "入力",
         ["extra_tab_devices"] = "デバイス",
         ["extra_section_startup"] = "スタートアップ",
         ["boot_sound"] = "起動音",

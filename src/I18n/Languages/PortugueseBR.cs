@@ -323,10 +323,6 @@ public static class PortugueseBR
         ["gpu_tuning_notify"] = "Ajuste de GPU",
         ["gpu_tuning_applied"] = "Configurações aplicadas",
 
-        ["extra_tab_general"] = "Geral",
-        ["extra_tab_power"] = "Energia",
-        ["extra_tab_lighting"] = "Iluminação",
-        ["extra_tab_input"] = "Entrada",
         ["extra_tab_devices"] = "Dispositivos",
         ["extra_section_startup"] = "Inicialização",
         ["boot_sound"] = "Som de inicialização",

@@ -344,10 +344,6 @@ public static class Lithuanian
         ["gpu_tuning_notify"] = "GPU derinimas",
         ["gpu_tuning_applied"] = "Nustatymai pritaikyti",
 
-        ["extra_tab_general"] = "Bendra",
-        ["extra_tab_power"] = "Maitinimas",
-        ["extra_tab_lighting"] = "Apšvietimas",
-        ["extra_tab_input"] = "Įvestis",
         ["extra_tab_devices"] = "Įrenginiai",
         ["extra_section_startup"] = "Paleistis",
         ["boot_sound"] = "Paleidimo garsas",

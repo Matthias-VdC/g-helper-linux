@@ -326,10 +326,6 @@ public static class ChineseTraditional
         ["gpu_tuning_notify"] = "GPU 調校",
         ["gpu_tuning_applied"] = "設定已套用",
 
-        ["extra_tab_general"] = "一般",
-        ["extra_tab_power"] = "電源",
-        ["extra_tab_lighting"] = "燈光",
-        ["extra_tab_input"] = "輸入",
         ["extra_tab_devices"] = "裝置",
         ["extra_section_startup"] = "啟動",
         ["boot_sound"] = "開機音效",

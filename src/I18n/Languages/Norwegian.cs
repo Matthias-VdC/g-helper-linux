@@ -326,10 +326,6 @@ public static class Norwegian
         ["gpu_tuning_notify"] = "GPU-justering",
         ["gpu_tuning_applied"] = "Innstillinger brukt",
 
-        ["extra_tab_general"] = "Generelt",
-        ["extra_tab_power"] = "Strøm",
-        ["extra_tab_lighting"] = "Belysning",
-        ["extra_tab_input"] = "Inndata",
         ["extra_tab_devices"] = "Enheter",
         ["extra_section_startup"] = "Oppstart",
         ["boot_sound"] = "Oppstartslyd",

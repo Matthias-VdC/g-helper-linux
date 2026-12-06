@@ -323,10 +323,6 @@ public static class Vietnamese
         ["gpu_tuning_notify"] = "Tinh chỉnh GPU",
         ["gpu_tuning_applied"] = "Đã áp dụng cài đặt",
 
-        ["extra_tab_general"] = "Chung",
-        ["extra_tab_power"] = "Nguồn",
-        ["extra_tab_lighting"] = "Ánh sáng",
-        ["extra_tab_input"] = "Nhập liệu",
         ["extra_tab_devices"] = "Thiết bị",
         ["extra_section_startup"] = "Khởi động",
         ["boot_sound"] = "Âm thanh khởi động",

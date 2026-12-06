@@ -344,10 +344,6 @@ public static class Filipino
         ["gpu_tuning_notify"] = "GPU Tuning",
         ["gpu_tuning_applied"] = "Inilapat ang mga setting",
 
-        ["extra_tab_general"] = "Pangkalahatan",
-        ["extra_tab_power"] = "Power",
-        ["extra_tab_lighting"] = "Ilaw",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Mga device",
         ["extra_section_startup"] = "Startup",
         ["boot_sound"] = "Boot Sound",

@@ -326,10 +326,6 @@ public static class Swedish
         ["gpu_tuning_notify"] = "GPU-justering",
         ["gpu_tuning_applied"] = "Inställningar tillämpade",
 
-        ["extra_tab_general"] = "Allmänt",
-        ["extra_tab_power"] = "Ström",
-        ["extra_tab_lighting"] = "Belysning",
-        ["extra_tab_input"] = "Inmatning",
         ["extra_tab_devices"] = "Enheter",
         ["extra_section_startup"] = "Uppstart",
         ["boot_sound"] = "Uppstartsljud",

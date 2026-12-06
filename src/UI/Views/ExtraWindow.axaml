@@ -84,565 +84,113 @@
 
     <DockPanel>
 
-        <!-- SEARCH + TABS (fixed above the scrolling content) -->
-        <StackPanel DockPanel.Dock="Top" Margin="13,10,13,6" Spacing="8">
-
-            <TabStrip x:Name="tabStrip">
-                <TabStrip.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Rows="1" />
-                    </ItemsPanelTemplate>
-                </TabStrip.ItemsPanel>
-                <TabStripItem x:Name="tabItemGeneral">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="gear" />
-                        <TextBlock x:Name="labelTabGeneral" Text="{i18n:Label extra_tab_general}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemPower">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="bolt" />
-                        <TextBlock x:Name="labelTabPower" Text="{i18n:Label extra_tab_power}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemGpu">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="gamepad" />
-                        <TextBlock x:Name="labelTabGpu" Text="{i18n:Label tab_gpu}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemDisplay">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="desktop" />
-                        <TextBlock x:Name="labelTabDisplay" Text="{i18n:Label display_header}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemLighting">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="bulb" />
-                        <TextBlock x:Name="labelTabLighting" Text="{i18n:Label extra_tab_lighting}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemInput">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="keyboard" />
-                        <TextBlock x:Name="labelTabInput" Text="{i18n:Label extra_tab_input}" />
-                    </StackPanel>
-                </TabStripItem>
-                <TabStripItem x:Name="tabItemDevices">
-                    <StackPanel Spacing="4">
-                        <ctrl:Icon IconName="headphones" />
-                        <TextBlock x:Name="labelTabDevices" Text="{i18n:Label extra_tab_devices}" />
-                    </StackPanel>
-                </TabStripItem>
-            </TabStrip>
-        </StackPanel>
-
-        <!-- One panel per tab. Each section is a Border.panel whose StackPanel
-             starts with the header. -->
+        <!-- One scrolling page like Windows Extra Settings: Key Bindings,
+             Laptop Backlight, then the other sections. Each section is a
+             Border.panel whose StackPanel starts with the header. -->
         <ScrollViewer x:Name="scrollContent" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="10,0,10,10" Spacing="5">
 
 
-                <!-- GENERAL -->
-                <StackPanel x:Name="tabGeneral" Spacing="5">
+                <!-- INPUT -->
+                <StackPanel x:Name="tabInput" Spacing="5">
 
                     <Border Classes="panel">
                         <StackPanel>
                             <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="labelAppearanceHeader" Classes="header" Text="{i18n:Label appearance_header}" />
+                                <TextBlock x:Name="headerKeyBindings" Classes="header" Text="{i18n:Label key_bindings_header}" />
                             </Border>
-                            <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelLanguageLabel" Text="{i18n:Label language_header}"
+
+                            <!-- ROG / M5 Key -->
+                            <Grid ColumnDefinitions="180,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyM4" Text="ROG / M5 Key"
                                            Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboLanguage"
-                                          HorizontalAlignment="Stretch"
-                                          SelectionChanged="ComboLanguage_Changed" />
-                            </Grid>
-                            <CheckBox x:Name="checkFahrenheit" Content="Show temperatures in Fahrenheit"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckFahrenheit_Changed" />
-                            <CheckBox x:Name="checkTopmost" Content="{i18n:Label window_topmost}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckTopmost_Changed" />
-                            <CheckBox x:Name="checkDisableOsd" Content="{i18n:Label disable_osd_label}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckDisableOsd_Changed" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerStartup" Classes="header" Text="{i18n:Label extra_section_startup}" />
-                            </Border>
-                            <CheckBox x:Name="checkSilentStart" Content="{i18n:Label start_minimized}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckSilentStart_Changed" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerTrayIcons" Classes="header" Text="{i18n:Label tray_icons_header}" />
-                            </Border>
-
-                            <CheckBox x:Name="checkBWIcon" Content="{i18n:Label bw_tray_icon}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckBWIcon_Changed" />
-
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" />
-                            </Border>
-
-                            <StackPanel>
-                                <Grid ColumnDefinitions="*,160" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelRenderMode" Text="{i18n:Label render_mode_label}"
-                                               VerticalAlignment="Center" />
-                                    <ComboBox Grid.Column="1" x:Name="comboRenderMode"
-                                              HorizontalAlignment="Stretch"
-                                              SelectionChanged="ComboRenderMode_SelectionChanged" />
-                                </Grid>
-                                <TextBlock x:Name="labelRenderModeHint" Text="{i18n:Label render_mode_hint}"
-                                           Classes="hint" Margin="0,0,0,4"
-                                           TextWrapping="Wrap" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerSystemInfo" Classes="header" Text="{i18n:Label system_info_header}" />
-                            </Border>
-
-                            <TextBlock x:Name="labelModel" Classes="label-dim"
-                                       Text="Model: --" />
-                            <TextBlock x:Name="labelBios" Classes="label-dim"
-                                       Text="BIOS: --" Margin="0,4,0,0" />
-                            <TextBlock x:Name="labelKernel" Classes="label-dim"
-                                       Text="Kernel: --" Margin="0,4,0,0" />
-                            <TextBlock x:Name="labelAsusWmi" Classes="label-dim"
-                                       Text="asus-wmi: --" Margin="0,4,0,0" />
-                            <TextBlock x:Name="labelFeatures" Classes="label-dim"
-                                       Text="" TextWrapping="Wrap" Margin="0,4,0,0" />
-                        </StackPanel>
-                    </Border>
-
-                </StackPanel>
-
-                <!-- POWER -->
-                <StackPanel x:Name="tabPower" Spacing="5" IsVisible="False">
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerPowerMgmt" Classes="header" Text="{i18n:Label power_mgmt_header}" />
-                            </Border>
-
-                            <!-- Per-mode platform profile pickers.
-                                 Items populated at runtime from /sys/firmware/acpi/platform_profile_choices.
-                                 Each combo controls the platform_profile written when that ghelper
-                                 performance mode is active. -->
-                            <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelProfileSilent" Text="{i18n:Label profile_silent_label}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboProfileSilent"
-                                          Width="200" SelectionChanged="ComboProfileSilent_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelProfileBalanced" Text="{i18n:Label profile_balanced_label}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboProfileBalanced"
-                                          Width="200" SelectionChanged="ComboProfileBalanced_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelProfileTurbo" Text="{i18n:Label profile_turbo_label}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboProfileTurbo"
-                                          Width="200" SelectionChanged="ComboProfileTurbo_Changed" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyM4"
+                                          Width="220" Height="28"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
                             </Grid>
 
-                            <!-- Per-mode CPU EPP pickers. Items populated at runtime from
-                                 cpufreq energy_performance_available_preferences. Hidden
-                                 when the kernel does not expose EPP. -->
-                            <StackPanel x:Name="panelEpp" IsVisible="False">
-                                <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelEppSilent" Text="{i18n:Label epp_silent_label}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <ComboBox Grid.Column="1" x:Name="comboEppSilent"
-                                              Width="200" SelectionChanged="ComboEppSilent_Changed" />
-                                </Grid>
-                                <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelEppBalanced" Text="{i18n:Label epp_balanced_label}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <ComboBox Grid.Column="1" x:Name="comboEppBalanced"
-                                              Width="200" SelectionChanged="ComboEppBalanced_Changed" />
-                                </Grid>
-                                <Grid ColumnDefinitions="120,*" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelEppTurbo" Text="{i18n:Label epp_turbo_label}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <ComboBox Grid.Column="1" x:Name="comboEppTurbo"
-                                              Width="200" SelectionChanged="ComboEppTurbo_Changed" />
-                                </Grid>
-                            </StackPanel>
+                            <!-- Fn+F4 (Aura) -->
+                            <Grid ColumnDefinitions="180,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF4" Text="Fn+F4 (Aura)"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF4"
+                                          Width="220" Height="28"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                            </Grid>
 
-                            <CheckBox x:Name="checkAutoApplyPower" Content="{i18n:Label auto_apply_power}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckAutoApplyPower_Changed" />
+                            <!-- Fn+F5 / M4 (Performance) -->
+                            <Grid ColumnDefinitions="180,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF5" Text="Fn+F5 / M4"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF5"
+                                          Width="220" Height="28"
+                                          SelectionChanged="ComboKeyBinding_Changed" />
+                            </Grid>
 
-                            <!-- CPU Cores -->
-                            <StackPanel x:Name="panelCpuCores">
-                                <Grid ColumnDefinitions="120,*,50" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelCpuCoresLabel" Text="{i18n:Label cpu_cores}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <Slider Grid.Column="1" x:Name="sliderCpuCores"
-                                            Minimum="1" Maximum="32" Value="32"
-                                            TickFrequency="1" IsSnapToTickEnabled="True"
-                                            ValueChanged="SliderCpuCores_ValueChanged" />
-                                    <TextBlock Grid.Column="2" x:Name="labelCpuCores" Classes="value"
-                                               Text="32" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
-                                </Grid>
-                                <TextBlock x:Name="labelCpuCoresInfo" Classes="label-dim"
-                                           Text="" FontSize="10" Margin="0,0,0,4" />
-                            </StackPanel>
+                            <CheckBox x:Name="checkTabletMode" Content="{i18n:Label tablet_mode_switch}"
+                                      Margin="0,4" IsVisible="False"
+                                      IsCheckedChanged="CheckTabletMode_Changed" />
 
-                            <StackPanel>
-                                <CheckBox x:Name="checkManualFan"
-                                          Content="{i18n:Label manual_fan_control}"
-                                          Margin="0,4" IsVisible="False"
-                                          IsCheckedChanged="CheckManualFan_Changed" />
-                                <TextBlock x:Name="labelManualFanHint" Classes="label-dim"
-                                           Text="{i18n:Label manual_fan_hint}"
-                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerBattery" Classes="header" Text="{i18n:Label sysinfo_battery_header}" />
-                            </Border>
-
-                            <!-- Battery Health -->
-                            <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+                            <!-- Function Key Remap (software fn-lock) -->
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock x:Name="labelBatteryHealth" Classes="label-dim"
-                                               Text="Battery health: --%" />
-                                    <TextBlock x:Name="labelPowerDraw" Classes="label-dim"
-                                               Text="Power draw: - mW" Margin="0,4,0,0" />
+                                    <TextBlock x:Name="labelFnLockTeaser" Classes="label-dim"
+                                               Text="{i18n:Label fnlock_header}" />
+                                    <TextBlock x:Name="labelFnLockTeaserSub" Classes="label-dim"
+                                               Text="{i18n:Label fnlock_teaser_sub}"
+                                               FontSize="10" Margin="0,2,0,0" />
                                 </StackPanel>
-                                <Button Grid.Column="1" x:Name="buttonBatteryInfo" Classes="ghelper"
+                                <Button Grid.Column="1" x:Name="buttonFnLockDetails" Classes="ghelper"
                                         Height="28" VerticalAlignment="Center"
-                                        Click="ButtonBatteryInfo_Click">
-                                    <TextBlock x:Name="labelBatteryDetails" Text="{i18n:Label details}" FontSize="11" />
+                                        Click="ButtonFnLockDetails_Click">
+                                    <TextBlock x:Name="labelFnLockDetails" Text="{i18n:Label details}" FontSize="11" />
                                 </Button>
                             </Grid>
-
-                            <!-- nvidia-powerd draws power sampling the dGPU even when it
-                                 is idle. Visible only when the unit is installed. -->
-                            <CheckBox x:Name="checkNvidiaPowerdBattery" Content="{i18n:Label nvidia_powerd_battery}"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckNvidiaPowerdBattery_Changed" />
-
-                            <CheckBox x:Name="checkMcuPowersave" Content="MCU Power Saving (USB autosuspend)"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckMcuPowersave_Changed" />
                         </StackPanel>
                     </Border>
 
-                    <Border Classes="panel">
+                    <!-- M-KEY FIRMWARE BINDINGS (Strix macro keys M1/M2/M3/M5).
+                         Writes an EC opcode so the physical key emits the chosen
+                         hardware function at the firmware level. Hidden unless the
+                         keyboard controller reports a remap block (MKeyControl). -->
+                    <Border x:Name="panelMKeys" Classes="panel" IsVisible="False">
                         <StackPanel>
                             <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerSleep" Classes="header" Text="{i18n:Label sleep}" />
+                                <TextBlock x:Name="headerMKeys" Classes="header" Text="M-Key Bindings" />
                             </Border>
 
-                            <Grid x:Name="panelDeepSleep" ColumnDefinitions="*,160" Margin="0,4" IsVisible="False">
-                                <TextBlock Grid.Column="0" x:Name="labelDeepSleep" Text="{i18n:Label deep_sleep}"
-                                           VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboDeepSleep"
-                                          HorizontalAlignment="Stretch"
-                                          SelectionChanged="ComboDeepSleep_SelectionChanged" />
+                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM1">
+                                <TextBlock Grid.Column="0" Text="M1" Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM1" Width="220" Height="28"
+                                          SelectionChanged="ComboMKey_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM2">
+                                <TextBlock Grid.Column="0" Text="M2" Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM2" Width="220" Height="28"
+                                          SelectionChanged="ComboMKey_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM3">
+                                <TextBlock Grid.Column="0" Text="M3" Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM3" Width="220" Height="28"
+                                          SelectionChanged="ComboMKey_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM5">
+                                <TextBlock Grid.Column="0" Text="M5" Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboMKeyM5" Width="220" Height="28"
+                                          SelectionChanged="ComboMKey_Changed" />
                             </Grid>
 
-                            <CheckBox x:Name="checkClamshell" Content="{i18n:Label clamshell_mode}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckClamshell_Changed" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-
-                <!-- GPU -->
-                <StackPanel x:Name="tabGpu" Spacing="5" IsVisible="False">
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerGpu" Classes="header" Text="{i18n:Label tab_gpu}" />
-                            </Border>
-
-                            <CheckBox x:Name="checkEcoPersistent"
-                                      Content="Re-apply Eco on every boot"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckEcoPersistent_Changed" />
-
-                            <!-- dGPU monitoring toggle (allows RTD3 suspend when off) -->
-                            <StackPanel>
-                                <Grid x:Name="rowDgpuMonitor" ColumnDefinitions="*" Margin="0,4">
-                                    <CheckBox Grid.Column="0" x:Name="checkDgpuMonitor"
-                                              Content="{i18n:Label dgpu_monitor}"
-                                              VerticalAlignment="Center"
-                                              IsCheckedChanged="CheckDgpuMonitor_Changed" />
-                                </Grid>
-                                <TextBlock x:Name="labelDgpuMonitorHint" Classes="label-dim"
-                                           Text="{i18n:Label dgpu_monitor_hint}"
-                                           TextWrapping="Wrap" Margin="24,0,0,0" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- GPU BACKEND how ghelper disables the dGPU.
-                         eBPF mode (default, no box ticked) or one of:
-                           * MUX mode:      ASUS firmware dgpu_disable + MUX
-                           * PCI mode:      modprobe block + udev hot-remove rule
-                           * Raw WMI mode:  ACPI debugfs DSTS/DEVS
-                         All ship with explanatory hints so the user can pick the
-                         right one for their laptop. Panel visibility is gated by
-                         GPUModeControl.HasSecondGpu(). -->
-                    <Border Classes="panel" x:Name="panelGpuBackend" IsVisible="False">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerGpuBackend" Classes="header" Text="{i18n:Label gpu_backend_header}" />
-                            </Border>
-
-                            <TextBlock x:Name="labelGpuBackendIntro" Classes="label-dim"
-                                       Text="{i18n:Label gpu_backend_intro}"
-                                       FontSize="11" Margin="0,0,0,8" TextWrapping="Wrap" />
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkPciGpuBackend"
-                                          Content="{i18n:Label gpu_backend_pci_label}"
-                                          Margin="0,4"
-                                          IsCheckedChanged="CheckPciGpuBackend_Changed" />
-                                <TextBlock x:Name="labelPciGpuBackendHint" Classes="label-dim"
-                                           Text="{i18n:Label gpu_backend_pci_hint}"
-                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
-                            </StackPanel>
-
-                            <StackPanel>
-                                <TextBlock x:Name="labelBpfGpuBackend"
-                                           Text="{i18n:Label gpu_backend_bpf_label}"
-                                           Margin="0,4" />
-                                <TextBlock x:Name="labelBpfGpuBackendHint" Classes="label-dim"
-                                           Text="{i18n:Label gpu_backend_bpf_hint}"
-                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
-                                <TextBlock x:Name="labelBpfGpuBackendState" Classes="label-dim"
-                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap"
-                                           IsVisible="False" />
-                                <CheckBox x:Name="checkBpfOptimized"
-                                          Content="{i18n:Label gpu_backend_bpf_optimized}"
-                                          Margin="20,0,0,0"
-                                          IsCheckedChanged="CheckBpfOptimized_Changed" />
-                                <TextBlock x:Name="labelBpfOptimizedHint" Classes="label-dim"
-                                           Text="{i18n:Label gpu_tip_optimized}"
-                                           FontSize="10" Margin="40,0,0,8" TextWrapping="Wrap" />
-                                <Button x:Name="buttonGpuApps" Classes="ghelper" Height="28" MinWidth="80"
-                                        Margin="20,0,0,8" HorizontalAlignment="Left" Click="ButtonGpuApps_Click">
-                                    <TextBlock x:Name="labelGpuApps" Text="dGPU apps" FontSize="11" />
-                                </Button>
-                            </StackPanel>
-
-                            <StackPanel x:Name="panelMuxGpuBackend">
-                                <CheckBox x:Name="checkMuxGpuBackend"
-                                          Content="{i18n:Label gpu_backend_mux_label}"
-                                          Margin="0,4"
-                                          IsCheckedChanged="CheckMuxGpuBackend_Changed" />
-                                <TextBlock x:Name="labelMuxGpuBackendHint" Classes="label-dim"
-                                           Text="{i18n:Label gpu_backend_mux_hint}"
-                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
-                            </StackPanel>
-
-                            <StackPanel>
-                                <CheckBox x:Name="checkRawWmi"
-                                          Content="{i18n:Label raw_wmi_mode}"
-                                          Margin="0,4"
-                                          IsCheckedChanged="CheckRawWmi_Changed" />
-                                <TextBlock x:Name="labelRawWmiHint" Classes="label-dim"
-                                           Text="{i18n:Label raw_wmi_hint}"
-                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- ROG ALLY: APU UMA buffer (visible on Ally only when the
-                         asus-armoury kernel attribute is present) -->
-                    <Border x:Name="panelApuMem" Classes="panel" IsVisible="False">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="labelApuMemHeader" Classes="header" Text="{i18n:Label ally_apu_mem_header}" />
-                            </Border>
-                            <StackPanel>
-                                <Grid ColumnDefinitions="160,*" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelApuMemValue" Text="{i18n:Label ally_apu_mem_label}"
-                                               Classes="label-dim" VerticalAlignment="Center" />
-                                    <ComboBox Grid.Column="1" x:Name="comboApuMem"
-                                              HorizontalAlignment="Stretch"
-                                              SelectionChanged="ComboApuMem_Changed" />
-                                </Grid>
-                                <TextBlock x:Name="labelApuMemReboot" Classes="label-dim" FontSize="10"
-                                           Text="{i18n:Label ally_apu_mem_reboot_required}"
-                                           Margin="0,4,0,0" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- XG MOBILE DOCK LIGHTS
-                         Visible only when an XG Mobile dock is present on USB-HID
-                         (VID 0x0B05 + dock PID, see USB/XGM.cs). The toggle and slider
-                         control the dock's front-panel LED ring via HID feature report
-                         0x5E. State persists in xmg_light / xmg_brightness. -->
-                    <Border x:Name="panelXGM" Classes="panel" IsVisible="False">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="labelXgmHeader" Classes="header" Text="{i18n:Label xgm_extra_header}" />
-                            </Border>
-                            <CheckBox x:Name="checkXGMLights" Content="{i18n:Label xgm_extra_lights_label}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckXGMLights_Changed" />
-                            <Grid x:Name="panelXgmBrightness" ColumnDefinitions="120,*,40" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelXgmBrightnessLabel"
-                                           Text="{i18n:Label xgm_extra_brightness_label}" Classes="label-dim"
-                                           VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" x:Name="sliderXgmBrightness"
-                                        Minimum="0" Maximum="3" Value="3"
-                                        TickFrequency="1" IsSnapToTickEnabled="True"
-                                        ValueChanged="SliderXgmBrightness_ValueChanged" />
-                                <TextBlock Grid.Column="2" x:Name="labelXgmBrightness"
-                                           Classes="value" Text="3"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center" />
-                            </Grid>
-                            <!-- Boot parameter hint. Selectable so it can be copied. -->
-                            <SelectableTextBlock x:Name="labelXgmPciePmHint"
-                                                 Classes="label-dim" FontSize="10"
-                                                 TextWrapping="Wrap" TextTrimming="None"
-                                                 Text="{i18n:Label xgm_pcie_pm_hint}" Margin="0,8,0,0" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-
-                <!-- DISPLAY -->
-                <StackPanel x:Name="tabDisplay" Spacing="5" IsVisible="False">
-
-                    <Border Classes="panel">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerDisplay" Classes="header" Text="{i18n:Label display_header}" />
-                            </Border>
-
-                            <!-- Backlight controller selector (visible when multiple backlight devices) -->
-                            <Grid x:Name="rowBacklightSelector" ColumnDefinitions="120,*" Margin="0,4" IsVisible="False">
-                                <TextBlock Grid.Column="0" x:Name="labelControllerLabel" Text="{i18n:Label controller}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboBacklight"
-                                          HorizontalAlignment="Stretch"
-                                          SelectionChanged="ComboBacklight_SelectionChanged" />
-                            </Grid>
-
-                            <!-- Brightness slider (visible when backlight device exists) -->
-                            <Grid x:Name="rowBrightnessSlider" ColumnDefinitions="120,*,50" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelDisplayBrightnessLabel" Text="{i18n:Label brightness}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" x:Name="sliderBrightness"
-                                        Minimum="4" Maximum="100" Value="100"
-                                        ValueChanged="SliderBrightness_ValueChanged" />
-                                <TextBlock Grid.Column="2" x:Name="labelBrightness"
-                                           Classes="value" Text="100%"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Grid>
-
-                            <!-- Backlight enable button (visible when no backlight + loadable module) -->
-                            <Button x:Name="buttonEnableBacklight"
-                                    Content="Enable display backlight"
-                                    IsVisible="False" Margin="0,4"
-                                    Click="ButtonEnableBacklight_Click" />
-
-                            <!-- Backlight hint (visible when no backlight + no loadable module) -->
-                            <TextBlock x:Name="labelBacklightHint"
-                                       IsVisible="False" Classes="label-dim"
-                                       Margin="0,4" TextWrapping="Wrap" FontSize="11" />
-
-                            <!-- Panel Overdrive -->
-                            <CheckBox x:Name="checkOverdrive" Content="{i18n:Label panel_overdrive_check}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckOverdrive_Changed" />
-
-                            <CheckBox x:Name="checkScreenAuto" Content="{i18n:Label auto_switch_refresh}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckScreenAuto_Changed" />
-
-                            <Grid x:Name="rowOptimalBrightness" ColumnDefinitions="120,*" Margin="0,4" IsVisible="False">
-                                <TextBlock Grid.Column="0" x:Name="labelOptimalBrightness" Text="{i18n:Label optimal_brightness_label}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboOptimalBrightness"
-                                          HorizontalAlignment="Stretch"
-                                          SelectionChanged="ComboOptimalBrightness_Changed" />
-                            </Grid>
-
-                            <!-- Gamma (hidden on Wayland, no backend support) -->
-                            <Grid x:Name="rowGamma" ColumnDefinitions="120,*,50" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelGammaLabel" Text="{i18n:Label gamma}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" x:Name="sliderGamma"
-                                        Minimum="50" Maximum="200" Value="100"
-                                        TickFrequency="10"
-                                        ValueChanged="SliderGamma_ValueChanged" />
-                                <TextBlock Grid.Column="2" x:Name="labelGamma"
-                                           Classes="value" Text="1.00"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- ScreenPad (Duo models): visible when the asus_screenpad backlight exists -->
-                    <Border x:Name="panelScreenpad" Classes="panel" IsVisible="False">
-                        <StackPanel>
-                            <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerScreenpad" Classes="header" Text="{i18n:Label screenpad}" />
-                            </Border>
-
-                            <CheckBox x:Name="checkScreenpad" Content="{i18n:Label screenpad_on}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckScreenpad_Changed" />
-
-                            <Grid ColumnDefinitions="120,*,50" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelScreenpadBrightnessLabel" Text="{i18n:Label brightness}"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" x:Name="sliderScreenpad"
-                                        Minimum="0" Maximum="100" Value="100"
-                                        ValueChanged="SliderScreenpad_ValueChanged" />
-                                <TextBlock Grid.Column="2" x:Name="labelScreenpad"
-                                           Classes="value" Text="100%"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Grid>
-
-                            <CheckBox x:Name="checkScreenpadSync" Content="{i18n:Label screenpad_sync}"
-                                      Margin="0,4"
-                                      IsCheckedChanged="CheckScreenpadSync_Changed" />
+                            <Button x:Name="buttonMKeyReset" Classes="ghelper" Height="28"
+                                    HorizontalAlignment="Left" Margin="0,8,0,0"
+                                    Click="ButtonMKeyReset_Click">
+                                <TextBlock x:Name="labelMKeyReset" Text="Reset" FontSize="11" />
+                            </Button>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- LIGHTING -->
-                <StackPanel x:Name="tabLighting" Spacing="5" IsVisible="False">
+                <StackPanel x:Name="tabLighting" Spacing="5">
 
                     <Border Classes="panel">
                         <StackPanel>
@@ -821,106 +369,412 @@
                     </Border>
                 </StackPanel>
 
-                <!-- INPUT -->
-                <StackPanel x:Name="tabInput" Spacing="5" IsVisible="False">
+                <!-- POWER -->
+                <StackPanel x:Name="tabPower" Spacing="5">
 
                     <Border Classes="panel">
                         <StackPanel>
                             <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerKeyBindings" Classes="header" Text="{i18n:Label key_bindings_header}" />
+                                <TextBlock x:Name="headerPowerMgmt" Classes="header" Text="{i18n:Label power_mgmt_header}" />
                             </Border>
 
-                            <!-- ROG / M5 Key -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyM4" Text="ROG / M5 Key"
+                            <!-- Per-mode platform profile pickers.
+                                 Items populated at runtime from /sys/firmware/acpi/platform_profile_choices.
+                                 Each combo controls the platform_profile written when that ghelper
+                                 performance mode is active. -->
+                            <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelProfileSilent" Text="{i18n:Label profile_silent_label}"
                                            Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyM4"
-                                          Width="220" Height="28"
-                                          SelectionChanged="ComboKeyBinding_Changed" />
+                                <ComboBox Grid.Column="1" x:Name="comboProfileSilent"
+                                          Width="200" SelectionChanged="ComboProfileSilent_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelProfileBalanced" Text="{i18n:Label profile_balanced_label}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboProfileBalanced"
+                                          Width="200" SelectionChanged="ComboProfileBalanced_Changed" />
+                            </Grid>
+                            <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelProfileTurbo" Text="{i18n:Label profile_turbo_label}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboProfileTurbo"
+                                          Width="200" SelectionChanged="ComboProfileTurbo_Changed" />
                             </Grid>
 
-                            <!-- Fn+F4 (Aura) -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF4" Text="Fn+F4 (Aura)"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF4"
-                                          Width="220" Height="28"
-                                          SelectionChanged="ComboKeyBinding_Changed" />
-                            </Grid>
+                            <!-- Per-mode CPU EPP pickers. Items populated at runtime from
+                                 cpufreq energy_performance_available_preferences. Hidden
+                                 when the kernel does not expose EPP. -->
+                            <StackPanel x:Name="panelEpp" IsVisible="False">
+                                <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelEppSilent" Text="{i18n:Label epp_silent_label}"
+                                               Classes="label-dim" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" x:Name="comboEppSilent"
+                                              Width="200" SelectionChanged="ComboEppSilent_Changed" />
+                                </Grid>
+                                <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelEppBalanced" Text="{i18n:Label epp_balanced_label}"
+                                               Classes="label-dim" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" x:Name="comboEppBalanced"
+                                              Width="200" SelectionChanged="ComboEppBalanced_Changed" />
+                                </Grid>
+                                <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelEppTurbo" Text="{i18n:Label epp_turbo_label}"
+                                               Classes="label-dim" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" x:Name="comboEppTurbo"
+                                              Width="200" SelectionChanged="ComboEppTurbo_Changed" />
+                                </Grid>
+                            </StackPanel>
 
-                            <!-- Fn+F5 / M4 (Performance) -->
-                            <Grid ColumnDefinitions="180,*" Margin="0,4">
-                                <TextBlock Grid.Column="0" x:Name="labelKeyFnF5" Text="Fn+F5 / M4"
-                                           Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboKeyFnF5"
-                                          Width="220" Height="28"
-                                          SelectionChanged="ComboKeyBinding_Changed" />
-                            </Grid>
+                            <CheckBox x:Name="checkAutoApplyPower" Content="{i18n:Label auto_apply_power}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckAutoApplyPower_Changed" />
 
-                            <CheckBox x:Name="checkTabletMode" Content="{i18n:Label tablet_mode_switch}"
-                                      Margin="0,4" IsVisible="False"
-                                      IsCheckedChanged="CheckTabletMode_Changed" />
+                            <!-- CPU Cores -->
+                            <StackPanel x:Name="panelCpuCores">
+                                <Grid ColumnDefinitions="120,*,50" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelCpuCoresLabel" Text="{i18n:Label cpu_cores}"
+                                               Classes="label-dim" VerticalAlignment="Center" />
+                                    <Slider Grid.Column="1" x:Name="sliderCpuCores"
+                                            Minimum="1" Maximum="32" Value="32"
+                                            TickFrequency="1" IsSnapToTickEnabled="True"
+                                            ValueChanged="SliderCpuCores_ValueChanged" />
+                                    <TextBlock Grid.Column="2" x:Name="labelCpuCores" Classes="value"
+                                               Text="32" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock x:Name="labelCpuCoresInfo" Classes="label-dim"
+                                           Text="" FontSize="10" Margin="0,0,0,4" />
+                            </StackPanel>
 
-                            <!-- Function Key Remap (software fn-lock) -->
-                            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                            <StackPanel>
+                                <CheckBox x:Name="checkManualFan"
+                                          Content="{i18n:Label manual_fan_control}"
+                                          Margin="0,4" IsVisible="False"
+                                          IsCheckedChanged="CheckManualFan_Changed" />
+                                <TextBlock x:Name="labelManualFanHint" Classes="label-dim"
+                                           Text="{i18n:Label manual_fan_hint}"
+                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerBattery" Classes="header" Text="{i18n:Label sysinfo_battery_header}" />
+                            </Border>
+
+                            <!-- Battery Health -->
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,4">
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock x:Name="labelFnLockTeaser" Classes="label-dim"
-                                               Text="{i18n:Label fnlock_header}" />
-                                    <TextBlock x:Name="labelFnLockTeaserSub" Classes="label-dim"
-                                               Text="{i18n:Label fnlock_teaser_sub}"
-                                               FontSize="10" Margin="0,2,0,0" />
+                                    <TextBlock x:Name="labelBatteryHealth" Classes="label-dim"
+                                               Text="Battery health: --%" />
+                                    <TextBlock x:Name="labelPowerDraw" Classes="label-dim"
+                                               Text="Power draw: - mW" Margin="0,4,0,0" />
                                 </StackPanel>
-                                <Button Grid.Column="1" x:Name="buttonFnLockDetails" Classes="ghelper"
+                                <Button Grid.Column="1" x:Name="buttonBatteryInfo" Classes="ghelper"
                                         Height="28" VerticalAlignment="Center"
-                                        Click="ButtonFnLockDetails_Click">
-                                    <TextBlock x:Name="labelFnLockDetails" Text="{i18n:Label details}" FontSize="11" />
+                                        Click="ButtonBatteryInfo_Click">
+                                    <TextBlock x:Name="labelBatteryDetails" Text="{i18n:Label details}" FontSize="11" />
                                 </Button>
+                            </Grid>
+
+                            <!-- nvidia-powerd draws power sampling the dGPU even when it
+                                 is idle. Visible only when the unit is installed. -->
+                            <CheckBox x:Name="checkNvidiaPowerdBattery" Content="{i18n:Label nvidia_powerd_battery}"
+                                      Margin="0,4" IsVisible="False"
+                                      IsCheckedChanged="CheckNvidiaPowerdBattery_Changed" />
+
+                            <CheckBox x:Name="checkMcuPowersave" Content="MCU Power Saving (USB autosuspend)"
+                                      Margin="0,4" IsVisible="False"
+                                      IsCheckedChanged="CheckMcuPowersave_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerSleep" Classes="header" Text="{i18n:Label sleep}" />
+                            </Border>
+
+                            <Grid x:Name="panelDeepSleep" ColumnDefinitions="*,160" Margin="0,4" IsVisible="False">
+                                <TextBlock Grid.Column="0" x:Name="labelDeepSleep" Text="{i18n:Label deep_sleep}"
+                                           VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboDeepSleep"
+                                          HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboDeepSleep_SelectionChanged" />
+                            </Grid>
+
+                            <CheckBox x:Name="checkClamshell" Content="{i18n:Label clamshell_mode}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckClamshell_Changed" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- GPU -->
+                <StackPanel x:Name="tabGpu" Spacing="5">
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerGpu" Classes="header" Text="{i18n:Label tab_gpu}" />
+                            </Border>
+
+                            <CheckBox x:Name="checkEcoPersistent"
+                                      Content="Re-apply Eco on every boot"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckEcoPersistent_Changed" />
+
+                            <!-- dGPU monitoring toggle (allows RTD3 suspend when off) -->
+                            <StackPanel>
+                                <Grid x:Name="rowDgpuMonitor" ColumnDefinitions="*" Margin="0,4">
+                                    <CheckBox Grid.Column="0" x:Name="checkDgpuMonitor"
+                                              Content="{i18n:Label dgpu_monitor}"
+                                              VerticalAlignment="Center"
+                                              IsCheckedChanged="CheckDgpuMonitor_Changed" />
+                                </Grid>
+                                <TextBlock x:Name="labelDgpuMonitorHint" Classes="label-dim"
+                                           Text="{i18n:Label dgpu_monitor_hint}"
+                                           TextWrapping="Wrap" Margin="24,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- GPU BACKEND how ghelper disables the dGPU.
+                         eBPF mode (default, no box ticked) or one of:
+                           * MUX mode:      ASUS firmware dgpu_disable + MUX
+                           * PCI mode:      modprobe block + udev hot-remove rule
+                           * Raw WMI mode:  ACPI debugfs DSTS/DEVS
+                         All ship with explanatory hints so the user can pick the
+                         right one for their laptop. Panel visibility is gated by
+                         GPUModeControl.HasSecondGpu(). -->
+                    <Border Classes="panel" x:Name="panelGpuBackend" IsVisible="False">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerGpuBackend" Classes="header" Text="{i18n:Label gpu_backend_header}" />
+                            </Border>
+
+                            <TextBlock x:Name="labelGpuBackendIntro" Classes="label-dim"
+                                       Text="{i18n:Label gpu_backend_intro}"
+                                       FontSize="11" Margin="0,0,0,8" TextWrapping="Wrap" />
+
+                            <StackPanel>
+                                <CheckBox x:Name="checkPciGpuBackend"
+                                          Content="{i18n:Label gpu_backend_pci_label}"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckPciGpuBackend_Changed" />
+                                <TextBlock x:Name="labelPciGpuBackendHint" Classes="label-dim"
+                                           Text="{i18n:Label gpu_backend_pci_hint}"
+                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel>
+                                <TextBlock x:Name="labelBpfGpuBackend"
+                                           Text="{i18n:Label gpu_backend_bpf_label}"
+                                           Margin="0,4" />
+                                <TextBlock x:Name="labelBpfGpuBackendHint" Classes="label-dim"
+                                           Text="{i18n:Label gpu_backend_bpf_hint}"
+                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
+                                <TextBlock x:Name="labelBpfGpuBackendState" Classes="label-dim"
+                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap"
+                                           IsVisible="False" />
+                                <CheckBox x:Name="checkBpfOptimized"
+                                          Content="{i18n:Label gpu_backend_bpf_optimized}"
+                                          Margin="20,0,0,0"
+                                          IsCheckedChanged="CheckBpfOptimized_Changed" />
+                                <TextBlock x:Name="labelBpfOptimizedHint" Classes="label-dim"
+                                           Text="{i18n:Label gpu_tip_optimized}"
+                                           FontSize="10" Margin="40,0,0,8" TextWrapping="Wrap" />
+                                <Button x:Name="buttonGpuApps" Classes="ghelper" Height="28" MinWidth="80"
+                                        Margin="20,0,0,8" HorizontalAlignment="Left" Click="ButtonGpuApps_Click">
+                                    <TextBlock x:Name="labelGpuApps" Text="dGPU apps" FontSize="11" />
+                                </Button>
+                            </StackPanel>
+
+                            <StackPanel x:Name="panelMuxGpuBackend">
+                                <CheckBox x:Name="checkMuxGpuBackend"
+                                          Content="{i18n:Label gpu_backend_mux_label}"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckMuxGpuBackend_Changed" />
+                                <TextBlock x:Name="labelMuxGpuBackendHint" Classes="label-dim"
+                                           Text="{i18n:Label gpu_backend_mux_hint}"
+                                           FontSize="10" Margin="20,0,0,8" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel>
+                                <CheckBox x:Name="checkRawWmi"
+                                          Content="{i18n:Label raw_wmi_mode}"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckRawWmi_Changed" />
+                                <TextBlock x:Name="labelRawWmiHint" Classes="label-dim"
+                                           Text="{i18n:Label raw_wmi_hint}"
+                                           FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ROG ALLY: APU UMA buffer (visible on Ally only when the
+                         asus-armoury kernel attribute is present) -->
+                    <Border x:Name="panelApuMem" Classes="panel" IsVisible="False">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="labelApuMemHeader" Classes="header" Text="{i18n:Label ally_apu_mem_header}" />
+                            </Border>
+                            <StackPanel>
+                                <Grid ColumnDefinitions="160,*" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelApuMemValue" Text="{i18n:Label ally_apu_mem_label}"
+                                               Classes="label-dim" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" x:Name="comboApuMem"
+                                              HorizontalAlignment="Stretch"
+                                              SelectionChanged="ComboApuMem_Changed" />
+                                </Grid>
+                                <TextBlock x:Name="labelApuMemReboot" Classes="label-dim" FontSize="10"
+                                           Text="{i18n:Label ally_apu_mem_reboot_required}"
+                                           Margin="0,4,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- XG MOBILE DOCK LIGHTS
+                         Visible only when an XG Mobile dock is present on USB-HID
+                         (VID 0x0B05 + dock PID, see USB/XGM.cs). The toggle and slider
+                         control the dock's front-panel LED ring via HID feature report
+                         0x5E. State persists in xmg_light / xmg_brightness. -->
+                    <Border x:Name="panelXGM" Classes="panel" IsVisible="False">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="labelXgmHeader" Classes="header" Text="{i18n:Label xgm_extra_header}" />
+                            </Border>
+                            <CheckBox x:Name="checkXGMLights" Content="{i18n:Label xgm_extra_lights_label}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckXGMLights_Changed" />
+                            <Grid x:Name="panelXgmBrightness" ColumnDefinitions="120,*,40" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelXgmBrightnessLabel"
+                                           Text="{i18n:Label xgm_extra_brightness_label}" Classes="label-dim"
+                                           VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" x:Name="sliderXgmBrightness"
+                                        Minimum="0" Maximum="3" Value="3"
+                                        TickFrequency="1" IsSnapToTickEnabled="True"
+                                        ValueChanged="SliderXgmBrightness_ValueChanged" />
+                                <TextBlock Grid.Column="2" x:Name="labelXgmBrightness"
+                                           Classes="value" Text="3"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                            <!-- Boot parameter hint. Selectable so it can be copied. -->
+                            <SelectableTextBlock x:Name="labelXgmPciePmHint"
+                                                 Classes="label-dim" FontSize="10"
+                                                 TextWrapping="Wrap" TextTrimming="None"
+                                                 Text="{i18n:Label xgm_pcie_pm_hint}" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- DISPLAY -->
+                <StackPanel x:Name="tabDisplay" Spacing="5">
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerDisplay" Classes="header" Text="{i18n:Label display_header}" />
+                            </Border>
+
+                            <!-- Backlight controller selector (visible when multiple backlight devices) -->
+                            <Grid x:Name="rowBacklightSelector" ColumnDefinitions="120,*" Margin="0,4" IsVisible="False">
+                                <TextBlock Grid.Column="0" x:Name="labelControllerLabel" Text="{i18n:Label controller}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboBacklight"
+                                          HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboBacklight_SelectionChanged" />
+                            </Grid>
+
+                            <!-- Brightness slider (visible when backlight device exists) -->
+                            <Grid x:Name="rowBrightnessSlider" ColumnDefinitions="120,*,50" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelDisplayBrightnessLabel" Text="{i18n:Label brightness}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" x:Name="sliderBrightness"
+                                        Minimum="4" Maximum="100" Value="100"
+                                        ValueChanged="SliderBrightness_ValueChanged" />
+                                <TextBlock Grid.Column="2" x:Name="labelBrightness"
+                                           Classes="value" Text="100%"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <!-- Backlight enable button (visible when no backlight + loadable module) -->
+                            <Button x:Name="buttonEnableBacklight"
+                                    Content="Enable display backlight"
+                                    IsVisible="False" Margin="0,4"
+                                    Click="ButtonEnableBacklight_Click" />
+
+                            <!-- Backlight hint (visible when no backlight + no loadable module) -->
+                            <TextBlock x:Name="labelBacklightHint"
+                                       IsVisible="False" Classes="label-dim"
+                                       Margin="0,4" TextWrapping="Wrap" FontSize="11" />
+
+                            <!-- Panel Overdrive -->
+                            <CheckBox x:Name="checkOverdrive" Content="{i18n:Label panel_overdrive_check}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckOverdrive_Changed" />
+
+                            <CheckBox x:Name="checkScreenAuto" Content="{i18n:Label auto_switch_refresh}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckScreenAuto_Changed" />
+
+                            <Grid x:Name="rowOptimalBrightness" ColumnDefinitions="120,*" Margin="0,4" IsVisible="False">
+                                <TextBlock Grid.Column="0" x:Name="labelOptimalBrightness" Text="{i18n:Label optimal_brightness_label}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboOptimalBrightness"
+                                          HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboOptimalBrightness_Changed" />
+                            </Grid>
+
+                            <!-- Gamma (hidden on Wayland, no backend support) -->
+                            <Grid x:Name="rowGamma" ColumnDefinitions="120,*,50" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelGammaLabel" Text="{i18n:Label gamma}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" x:Name="sliderGamma"
+                                        Minimum="50" Maximum="200" Value="100"
+                                        TickFrequency="10"
+                                        ValueChanged="SliderGamma_ValueChanged" />
+                                <TextBlock Grid.Column="2" x:Name="labelGamma"
+                                           Classes="value" Text="1.00"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
                         </StackPanel>
                     </Border>
 
-                    <!-- M-KEY FIRMWARE BINDINGS (Strix macro keys M1/M2/M3/M5).
-                         Writes an EC opcode so the physical key emits the chosen
-                         hardware function at the firmware level. Hidden unless the
-                         keyboard controller reports a remap block (MKeyControl). -->
-                    <Border x:Name="panelMKeys" Classes="panel" IsVisible="False">
+                    <!-- ScreenPad (Duo models): visible when the asus_screenpad backlight exists -->
+                    <Border x:Name="panelScreenpad" Classes="panel" IsVisible="False">
                         <StackPanel>
                             <Border Classes="panel-header" Margin="0,0,0,8">
-                                <TextBlock x:Name="headerMKeys" Classes="header" Text="M-Key Bindings" />
+                                <TextBlock x:Name="headerScreenpad" Classes="header" Text="{i18n:Label screenpad}" />
                             </Border>
 
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM1">
-                                <TextBlock Grid.Column="0" Text="M1" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM1" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM2">
-                                <TextBlock Grid.Column="0" Text="M2" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM2" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM3">
-                                <TextBlock Grid.Column="0" Text="M3" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM3" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
-                            </Grid>
-                            <Grid ColumnDefinitions="180,*" Margin="0,4" x:Name="rowMKeyM5">
-                                <TextBlock Grid.Column="0" Text="M5" Classes="label-dim" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" x:Name="comboMKeyM5" Width="220" Height="28"
-                                          SelectionChanged="ComboMKey_Changed" />
+                            <CheckBox x:Name="checkScreenpad" Content="{i18n:Label screenpad_on}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckScreenpad_Changed" />
+
+                            <Grid ColumnDefinitions="120,*,50" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelScreenpadBrightnessLabel" Text="{i18n:Label brightness}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" x:Name="sliderScreenpad"
+                                        Minimum="0" Maximum="100" Value="100"
+                                        ValueChanged="SliderScreenpad_ValueChanged" />
+                                <TextBlock Grid.Column="2" x:Name="labelScreenpad"
+                                           Classes="value" Text="100%"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
 
-                            <Button x:Name="buttonMKeyReset" Classes="ghelper" Height="28"
-                                    HorizontalAlignment="Left" Margin="0,8,0,0"
-                                    Click="ButtonMKeyReset_Click">
-                                <TextBlock x:Name="labelMKeyReset" Text="Reset" FontSize="11" />
-                            </Button>
+                            <CheckBox x:Name="checkScreenpadSync" Content="{i18n:Label screenpad_sync}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckScreenpadSync_Changed" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- DEVICES -->
-                <StackPanel x:Name="tabDevices" Spacing="5" IsVisible="False">
+                <StackPanel x:Name="tabDevices" Spacing="5">
 
                     <Border Classes="panel">
                         <StackPanel>
@@ -968,6 +822,99 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
+                </StackPanel>
+
+                <!-- GENERAL -->
+                <StackPanel x:Name="tabGeneral" Spacing="5">
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="labelAppearanceHeader" Classes="header" Text="{i18n:Label appearance_header}" />
+                            </Border>
+                            <Grid ColumnDefinitions="120,*" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelLanguageLabel" Text="{i18n:Label language_header}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <ComboBox Grid.Column="1" x:Name="comboLanguage"
+                                          HorizontalAlignment="Stretch"
+                                          SelectionChanged="ComboLanguage_Changed" />
+                            </Grid>
+                            <CheckBox x:Name="checkFahrenheit" Content="Show temperatures in Fahrenheit"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckFahrenheit_Changed" />
+                            <CheckBox x:Name="checkTopmost" Content="{i18n:Label window_topmost}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckTopmost_Changed" />
+                            <CheckBox x:Name="checkDisableOsd" Content="{i18n:Label disable_osd_label}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckDisableOsd_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerStartup" Classes="header" Text="{i18n:Label extra_section_startup}" />
+                            </Border>
+                            <CheckBox x:Name="checkSilentStart" Content="{i18n:Label start_minimized}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckSilentStart_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerTrayIcons" Classes="header" Text="{i18n:Label tray_icons_header}" />
+                            </Border>
+
+                            <CheckBox x:Name="checkBWIcon" Content="{i18n:Label bw_tray_icon}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckBWIcon_Changed" />
+
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Label advanced_header}" />
+                            </Border>
+
+                            <StackPanel>
+                                <Grid ColumnDefinitions="*,160" Margin="0,4">
+                                    <TextBlock Grid.Column="0" x:Name="labelRenderMode" Text="{i18n:Label render_mode_label}"
+                                               VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" x:Name="comboRenderMode"
+                                              HorizontalAlignment="Stretch"
+                                              SelectionChanged="ComboRenderMode_SelectionChanged" />
+                                </Grid>
+                                <TextBlock x:Name="labelRenderModeHint" Text="{i18n:Label render_mode_hint}"
+                                           Classes="hint" Margin="0,0,0,4"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerSystemInfo" Classes="header" Text="{i18n:Label system_info_header}" />
+                            </Border>
+
+                            <TextBlock x:Name="labelModel" Classes="label-dim"
+                                       Text="Model: --" />
+                            <TextBlock x:Name="labelBios" Classes="label-dim"
+                                       Text="BIOS: --" Margin="0,4,0,0" />
+                            <TextBlock x:Name="labelKernel" Classes="label-dim"
+                                       Text="Kernel: --" Margin="0,4,0,0" />
+                            <TextBlock x:Name="labelAsusWmi" Classes="label-dim"
+                                       Text="asus-wmi: --" Margin="0,4,0,0" />
+                            <TextBlock x:Name="labelFeatures" Classes="label-dim"
+                                       Text="" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
 
             </StackPanel>

@@ -323,10 +323,6 @@ public static class Dutch
         ["gpu_tuning_notify"] = "GPU-afstemming",
         ["gpu_tuning_applied"] = "Instellingen toegepast",
 
-        ["extra_tab_general"] = "Algemeen",
-        ["extra_tab_power"] = "Energie",
-        ["extra_tab_lighting"] = "Verlichting",
-        ["extra_tab_input"] = "Invoer",
         ["extra_tab_devices"] = "Apparaten",
         ["extra_section_startup"] = "Opstarten",
         ["boot_sound"] = "Opstartgeluid",

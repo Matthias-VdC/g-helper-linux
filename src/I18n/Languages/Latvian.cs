@@ -344,10 +344,6 @@ public static class Latvian
         ["gpu_tuning_notify"] = "GPU regulēšana",
         ["gpu_tuning_applied"] = "Iestatījumi lietoti",
 
-        ["extra_tab_general"] = "Vispārīgi",
-        ["extra_tab_power"] = "Barošana",
-        ["extra_tab_lighting"] = "Apgaismojums",
-        ["extra_tab_input"] = "Ievade",
         ["extra_tab_devices"] = "Ierīces",
         ["extra_section_startup"] = "Startēšana",
         ["boot_sound"] = "Startēšanas skaņa",

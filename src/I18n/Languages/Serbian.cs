@@ -326,10 +326,6 @@ public static class Serbian
         ["gpu_tuning_notify"] = "GPU подешавање",
         ["gpu_tuning_applied"] = "Подешавања примењена",
 
-        ["extra_tab_general"] = "Опште",
-        ["extra_tab_power"] = "Напајање",
-        ["extra_tab_lighting"] = "Осветљење",
-        ["extra_tab_input"] = "Унос",
         ["extra_tab_devices"] = "Уређаји",
         ["extra_section_startup"] = "Покретање",
         ["boot_sound"] = "Звук при покретању",

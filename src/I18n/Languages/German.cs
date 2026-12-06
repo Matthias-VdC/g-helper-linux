@@ -323,10 +323,6 @@ public static class German
         ["gpu_tuning_notify"] = "GPU-Feinabstimmung",
         ["gpu_tuning_applied"] = "Einstellungen übernommen",
 
-        ["extra_tab_general"] = "Allgemein",
-        ["extra_tab_power"] = "Energie",
-        ["extra_tab_lighting"] = "Beleuchtung",
-        ["extra_tab_input"] = "Eingabe",
         ["extra_tab_devices"] = "Geräte",
         ["extra_section_startup"] = "Systemstart",
         ["boot_sound"] = "Startsound",

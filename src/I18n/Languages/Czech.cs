@@ -323,10 +323,6 @@ public static class Czech
         ["gpu_tuning_notify"] = "Ladění GPU",
         ["gpu_tuning_applied"] = "Nastavení použito",
 
-        ["extra_tab_general"] = "Obecné",
-        ["extra_tab_power"] = "Napájení",
-        ["extra_tab_lighting"] = "Osvětlení",
-        ["extra_tab_input"] = "Vstup",
         ["extra_tab_devices"] = "Zařízení",
         ["extra_section_startup"] = "Spuštění",
         ["boot_sound"] = "Zvuk při spuštění",

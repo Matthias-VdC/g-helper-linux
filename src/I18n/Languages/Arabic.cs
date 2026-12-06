@@ -326,10 +326,6 @@ public static class Arabic
         ["gpu_tuning_notify"] = "ضبط GPU",
         ["gpu_tuning_applied"] = "تم تطبيق الإعدادات",
 
-        ["extra_tab_general"] = "عام",
-        ["extra_tab_power"] = "الطاقة",
-        ["extra_tab_lighting"] = "الإضاءة",
-        ["extra_tab_input"] = "الإدخال",
         ["extra_tab_devices"] = "الأجهزة",
         ["extra_section_startup"] = "بدء التشغيل",
         ["boot_sound"] = "صوت الإقلاع",

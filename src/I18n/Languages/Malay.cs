@@ -344,10 +344,6 @@ public static class Malay
         ["gpu_tuning_notify"] = "Penalaan GPU",
         ["gpu_tuning_applied"] = "Tetapan digunakan",
 
-        ["extra_tab_general"] = "Umum",
-        ["extra_tab_power"] = "Kuasa",
-        ["extra_tab_lighting"] = "Pencahayaan",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Peranti",
         ["extra_section_startup"] = "Permulaan",
         ["boot_sound"] = "Bunyi but",

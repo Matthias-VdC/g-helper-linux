@@ -344,10 +344,6 @@ public static class Hindi
         ["gpu_tuning_notify"] = "GPU ट्यूनिंग",
         ["gpu_tuning_applied"] = "सेटिंग्स लागू की गईं",
 
-        ["extra_tab_general"] = "सामान्य",
-        ["extra_tab_power"] = "पावर",
-        ["extra_tab_lighting"] = "लाइटिंग",
-        ["extra_tab_input"] = "इनपुट",
         ["extra_tab_devices"] = "डिवाइस",
         ["extra_section_startup"] = "स्टार्टअप",
         ["boot_sound"] = "बूट ध्वनि",

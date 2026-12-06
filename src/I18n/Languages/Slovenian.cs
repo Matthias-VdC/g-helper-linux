@@ -344,10 +344,6 @@ public static class Slovenian
         ["gpu_tuning_notify"] = "Prilagajanje GPU",
         ["gpu_tuning_applied"] = "Nastavitve uporabljene",
 
-        ["extra_tab_general"] = "Splošno",
-        ["extra_tab_power"] = "Napajanje",
-        ["extra_tab_lighting"] = "Osvetlitev",
-        ["extra_tab_input"] = "Vnos",
         ["extra_tab_devices"] = "Naprave",
         ["extra_section_startup"] = "Zagon",
         ["boot_sound"] = "Zvok ob zagonu",

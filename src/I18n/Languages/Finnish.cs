@@ -326,10 +326,6 @@ public static class Finnish
         ["gpu_tuning_notify"] = "GPU-säätö",
         ["gpu_tuning_applied"] = "Asetukset käytössä",
 
-        ["extra_tab_general"] = "Yleiset",
-        ["extra_tab_power"] = "Virta",
-        ["extra_tab_lighting"] = "Valaistus",
-        ["extra_tab_input"] = "Syöte",
         ["extra_tab_devices"] = "Laitteet",
         ["extra_section_startup"] = "Käynnistys",
         ["boot_sound"] = "Käynnistysääni",

@@ -326,10 +326,6 @@ public static class Greek
         ["gpu_tuning_notify"] = "Ρύθμιση GPU",
         ["gpu_tuning_applied"] = "Οι ρυθμίσεις εφαρμόστηκαν",
 
-        ["extra_tab_general"] = "Γενικά",
-        ["extra_tab_power"] = "Ενέργεια",
-        ["extra_tab_lighting"] = "Φωτισμός",
-        ["extra_tab_input"] = "Είσοδος",
         ["extra_tab_devices"] = "Συσκευές",
         ["extra_section_startup"] = "Εκκίνηση",
         ["boot_sound"] = "Ήχος εκκίνησης",

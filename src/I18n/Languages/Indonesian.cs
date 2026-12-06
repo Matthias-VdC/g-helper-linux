@@ -326,10 +326,6 @@ public static class Indonesian
         ["gpu_tuning_notify"] = "Penyetelan GPU",
         ["gpu_tuning_applied"] = "Pengaturan diterapkan",
 
-        ["extra_tab_general"] = "Umum",
-        ["extra_tab_power"] = "Daya",
-        ["extra_tab_lighting"] = "Pencahayaan",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Perangkat",
         ["extra_section_startup"] = "Startup",
         ["boot_sound"] = "Suara Boot",

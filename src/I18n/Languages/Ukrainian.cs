@@ -323,10 +323,6 @@ public static class Ukrainian
         ["gpu_tuning_notify"] = "Налаштування GPU",
         ["gpu_tuning_applied"] = "Налаштування застосовано",
 
-        ["extra_tab_general"] = "Загальні",
-        ["extra_tab_power"] = "Живлення",
-        ["extra_tab_lighting"] = "Підсвічування",
-        ["extra_tab_input"] = "Введення",
         ["extra_tab_devices"] = "Пристрої",
         ["extra_section_startup"] = "Запуск",
         ["boot_sound"] = "Звук завантаження",

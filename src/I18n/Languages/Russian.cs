@@ -323,10 +323,6 @@ public static class Russian
         ["gpu_tuning_notify"] = "Настройка GPU",
         ["gpu_tuning_applied"] = "Настройки применены",
 
-        ["extra_tab_general"] = "Общие",
-        ["extra_tab_power"] = "Питание",
-        ["extra_tab_lighting"] = "Подсветка",
-        ["extra_tab_input"] = "Ввод",
         ["extra_tab_devices"] = "Устройства",
         ["extra_section_startup"] = "Запуск",
         ["boot_sound"] = "Звук загрузки",

@@ -326,10 +326,6 @@ public static class Danish
         ["gpu_tuning_notify"] = "GPU-justering",
         ["gpu_tuning_applied"] = "Indstillinger anvendt",
 
-        ["extra_tab_general"] = "Generelt",
-        ["extra_tab_power"] = "Strøm",
-        ["extra_tab_lighting"] = "Belysning",
-        ["extra_tab_input"] = "Input",
         ["extra_tab_devices"] = "Enheder",
         ["extra_section_startup"] = "Opstart",
         ["boot_sound"] = "Opstartslyd",
