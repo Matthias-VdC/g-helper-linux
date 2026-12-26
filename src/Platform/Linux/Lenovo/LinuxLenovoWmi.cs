@@ -754,17 +754,9 @@ public class LinuxLenovoWmi : IHardwareControl
             return nvmlTemp;
 
         // Last resort: nvidia-smi fork (~200ms)
-        if (!nvSkip && !Gpu.NVidia.GpuQueryGate.IsPaused && Directory.Exists("/sys/module/nvidia"))
-        {
-            try
-            {
-                var output = SysfsHelper.RunCommand("nvidia-smi",
-                    "--query-gpu=temperature.gpu --format=csv,noheader,nounits");
-                if (!string.IsNullOrWhiteSpace(output) && int.TryParse(output.Trim(), out int smiTemp) && smiTemp > 0)
-                    return smiTemp;
-            }
-            catch { }
-        }
+        if (!nvSkip && Directory.Exists("/sys/module/nvidia")
+            && Gpu.NVidia.LinuxNvidiaGpuControl.GetTempViaSmi() is { } smiTemp && smiTemp > 0)
+            return smiTemp;
 
         return -1;
     }

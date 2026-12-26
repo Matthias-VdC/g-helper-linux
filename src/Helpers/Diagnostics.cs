@@ -641,18 +641,16 @@ public static class Diagnostics
             AppendPciDeviceState(sb, bdf, "  dGPU");
         }
 
-        // nvidia-smi: reports the userspace library version. Will fail
-        // silently with stderr if not installed or driver is in D3cold.
-        var smi = Platform.Linux.SysfsHelper.RunCommandWithTimeout(
-            "nvidia-smi",
-            "--query-gpu=driver_version,name --format=csv,noheader",
-            3000);
-        if (!string.IsNullOrWhiteSpace(smi))
+        // nvidia-smi: reports the userspace library version. A report must not wake the
+        // dGPU or get in the way of a GPU switch.
+        string? skip = NvidiaSkipReason();
+        if (skip == null)
         {
-            var smiLine = smi.Split('\n').FirstOrDefault(l => !string.IsNullOrWhiteSpace(l));
-            if (!string.IsNullOrWhiteSpace(smiLine))
-                sb.AppendLine($"  nvidia-smi: {smiLine.Trim()}");
+            var smi = Gpu.NVidia.LinuxNvidiaGpuControl.RunNvidiaSmi("--query-gpu=driver_version,name", "--format=csv,noheader", 3000);
+            sb.AppendLine($"  nvidia-smi: {smi?.Split('\n')[0].Trim() ?? "no answer, or not installed"}");
         }
+        else
+            sb.AppendLine($"  nvidia-smi: not asked, {skip}");
 
         // Initramfs presence: critical for understanding whether nvidia is
         // already bound to the PCI device by the time our boot service runs.
@@ -668,9 +666,25 @@ public static class Diagnostics
         AppendGpuSwitchingHealth(sb);
     }
 
+    private static string? NvidiaSkipReason() =>
+        !Directory.Exists("/sys/module/nvidia") ? "driver not loaded"
+        : Gpu.NVidia.GpuQueryGate.IsPaused ? "GPU queries paused (GPU switch or Eco)"
+        : Gpu.NVidia.LinuxNvidiaGpuControl.IsDgpuSuspended() ? "dGPU asleep"
+        : Gpu.NVidia.LinuxNvidiaGpuControl.IsDriverUnresponsive ? "driver does not answer"
+        : null;
+
     private static void AppendNvmlDiagnostics(StringBuilder sb)
     {
-        if (!Gpu.NVidia.NvidiaProcessScanner.EnsureHelper())
+        // Asked again before each call: the state can change while the report is made.
+        bool MayAsk()
+        {
+            string? skip = NvidiaSkipReason();
+            if (skip != null)
+                sb.AppendLine($"  NVML: not asked, {skip}");
+            return skip == null;
+        }
+
+        if (!MayAsk() || !Gpu.NVidia.NvidiaProcessScanner.EnsureHelper())
             return;
 
         // nvml-info: static device capabilities
@@ -682,6 +696,9 @@ public static class Diagnostics
             foreach (var line in info.Split('\n', StringSplitOptions.RemoveEmptyEntries))
                 sb.AppendLine($"    {line.Trim()}");
         }
+
+        if (!MayAsk())
+            return;
 
         // nvml-temp: live telemetry snapshot
         var live = Platform.Linux.SysfsHelper.RunSudoOrPkexec(

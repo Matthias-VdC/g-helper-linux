@@ -596,7 +596,10 @@ public class ModeControl
             if (_gpuTuningApplied)
             {
                 ResetGpuTuning(wmi, nvCtl);
-                _gpuTuningApplied = false;
+                // Try again at the next mode change only when our own power limit is still on.
+                _gpuTuningApplied = Gpu.NVidia.LinuxNvidiaGpuControl.HasPowerLimit;
+                if (_gpuTuningApplied)
+                    Helpers.Logger.WriteLine("AutoGpuPower: default power limit not restored, next mode change tries again");
             }
             return;
         }
@@ -665,6 +668,9 @@ public class ModeControl
                     interactive: false);
             }
             nvCtl.ApplyMemClockLock(gpuMemLock > 0 ? gpuMemLock : 0, interactive: false);
+            // Remember the default now, while the dGPU is awake: ResetGpuTuning needs it.
+            if (gpuPowerLim > 0 && !Gpu.NVidia.LinuxNvidiaGpuControl.DefaultPowerLimitKnown)
+                nvCtl.GetDefaultPowerLimit();
         }
 
         _gpuTuningApplied = true;
@@ -684,8 +690,8 @@ public class ModeControl
 
         if (nv != null && nv.IsAvailable())
         {
-            int? defaultW = nv.GetPowerLimits()?.defaultW;
-            bool nvmlOk = nv.IsClockOffsetSupported();
+            int? defaultW = nv.GetDefaultPowerLimit();
+            bool nvmlOk = nv.MayHaveClockOffsets();
             nv.ApplyAll(defaultW, 0, nvmlOk ? 0 : (int?)null, nvmlOk ? 0 : (int?)null, interactive: false);
             nv.ApplyMemClockLock(0, interactive: false);
         }

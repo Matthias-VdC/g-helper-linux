@@ -62,6 +62,7 @@
     <Compile Include="../../src/Gpu/GpuSwitchNotice.cs" />
     <Compile Include="../../src/Gpu/MuxLatch.cs" />
     <Compile Include="../../src/Gpu/NVidia/GpuQueryGate.cs" />
+    <Compile Include="../../src/Gpu/NVidia/NvidiaSmi.cs" />
     <!-- eBPF GPU block: GPUModeControl dispatches to it, and the parsers are
          covered directly by the scenario tests. -->
     <Compile Include="../../src/Gpu/Block/GpuBlockCapability.cs" />

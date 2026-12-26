@@ -31,7 +31,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     {
         _hwmonDir = SysfsHelper.FindHwmonByName("nvidia");
         _gpuName = ReadGpuName();
-        // Without nvidia-smi the GPU load poll fails until GpuQueryGate holds every GPU query.
+        // Without nvidia-smi there is no load, power or clock reading.
         _available = !string.IsNullOrEmpty(_gpuName) && HasNvidiaSmi();
 
         if (_available)
@@ -46,10 +46,24 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public bool IsAvailable() => _available;
 
-    public string? GetGpuName() => _gpuName;
+    // Counts GPU changes (XG Mobile): the name and nvml-info of the GPU before do not count any more.
+    private static int _gpuChanges;
+    private int _nameFrom = Volatile.Read(ref _gpuChanges);
+
+    public string? GetGpuName()
+    {
+        int gpu = Volatile.Read(ref _gpuChanges);
+        if (_nameFrom != gpu && ReadGpuName() is { } name)
+        {
+            _gpuName = name;
+            _nameFrom = gpu;
+        }
+        return _gpuName;
+    }
 
     // one nvml-temp spawn per second, shared by every temperature reader
     private const int NvmlTempCacheMs = 1000;
+    private static readonly object _nvmlTempLock = new();
     private static long _nvmlTempAt = -NvmlTempCacheMs;
     private static int _nvmlTemp = -1;
 
@@ -60,7 +74,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// </summary>
     public static int GetTempViaNvml()
     {
-        if (GpuQueryGate.IsPaused)
+        if (GpuQueryGate.IsPaused || IsDriverUnresponsive)
             return -1;
         if (!Directory.Exists("/sys/module/nvidia"))
             return -1;
@@ -70,13 +84,16 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return -1;
         if (!NvidiaProcessScanner.EnsureHelper())
             return -1;
-        long now = Environment.TickCount64;
-        if (now - _nvmlTempAt >= NvmlTempCacheMs)
+        // Callers are workers: a second one waits for the read that runs.
+        lock (_nvmlTempLock)
         {
-            _nvmlTempAt = now;
-            _nvmlTemp = ReadNvmlTemp();
+            if (Environment.TickCount64 - _nvmlTempAt >= NvmlTempCacheMs)
+            {
+                _nvmlTemp = ReadNvmlTemp();
+                _nvmlTempAt = Environment.TickCount64;
+            }
+            return _nvmlTemp;
         }
-        return _nvmlTemp;
     }
 
     private static int ReadNvmlTemp()
@@ -117,29 +134,40 @@ public class LinuxNvidiaGpuControl : IGpuControl
         }
 
         // Method 2: nvidia-smi
+        return GetTempViaSmi();
+    }
+
+    /// <summary>GPU temperature from nvidia-smi: slower than nvml-temp, needs no gpu-helper.</summary>
+    public static int? GetTempViaSmi()
+    {
+        // Driver 620 reports a fraction (49.54).
         var output = RunNvidiaSmi("--query-gpu=temperature.gpu", "--format=csv,noheader,nounits");
-        if (output != null && int.TryParse(output.Trim(), out int smiTemp))
-            return smiTemp;
+        if (double.TryParse(output, CultureInfo.InvariantCulture, out double temp))
+            return (int)Math.Round(temp);
 
         return null;
     }
 
     // one nvidia-smi spawn per monitor tick, shared by load, power and VRAM
     private const int SmiStatsCacheMs = 500;
+    private readonly object _smiStatsLock = new();
     private long _smiStatsAt = -SmiStatsCacheMs;
     private string[] _smiStats = [];
 
     /// <summary>utilization.gpu, power.draw, memory.used, memory.total; empty when nvidia-smi fails.</summary>
     private string[] SmiStats()
     {
-        long now = Environment.TickCount64;
-        if (now - _smiStatsAt >= SmiStatsCacheMs)
+        // Callers are workers: a second one waits for the read that runs.
+        lock (_smiStatsLock)
         {
-            _smiStatsAt = now;
-            _smiStats = RunNvidiaSmi("--query-gpu=utilization.gpu,power.draw,memory.used,memory.total",
-                "--format=csv,noheader,nounits")?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+            if (Environment.TickCount64 - _smiStatsAt >= SmiStatsCacheMs)
+            {
+                _smiStats = RunNvidiaSmi("--query-gpu=utilization.gpu,power.draw,memory.used,memory.total",
+                    "--format=csv,noheader,nounits")?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+                _smiStatsAt = Environment.TickCount64;
+            }
+            return _smiStats;
         }
-        return _smiStats;
     }
 
     // Utilization
@@ -241,9 +269,52 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// </summary>
     public (int defaultW, int minW, int maxW, int enforcedW)? GetPowerLimits()
     {
-        var output = RunNvidiaSmi(
-            "--query-gpu=power.default_limit,power.min_limit,power.max_limit,enforced.power.limit",
-            "--format=csv,noheader,nounits");
+        return ParsePowerLimits(QueryPowerLimits());
+    }
+
+    // From the last good answer: a reset must not depend on nvidia-smi answering right then.
+    private static int? _defaultPowerW;
+
+    public static bool DefaultPowerLimitKnown => _defaultPowerW != null;
+
+    public int? GetDefaultPowerLimit() => GetPowerLimits()?.defaultW ?? _defaultPowerW;
+
+    /// <summary>True after this session set a power limit, until the default is back.</summary>
+    public static bool HasPowerLimit { get; private set; }
+
+    internal static void NotePowerLimit(int watts) => HasPowerLimit = watts != _defaultPowerW;
+
+    /// <summary>The driver is unloaded: its power limit is gone too.</summary>
+    internal static void NoteDriverGone() => HasPowerLimit = false;
+
+    /// <summary>The driver knows no fan. Laptops: one [N/A] answer is enough.</summary>
+    internal static bool NoDriverFan;
+
+    internal static int? ParseFanPercent(string? output)
+    {
+        // Only ever set here: a failed query (null) does not say there is a fan.
+        if (output != null && (output.Contains("N/A", StringComparison.Ordinal)
+            || output.Contains("Not Supported", StringComparison.OrdinalIgnoreCase)))
+            NoDriverFan = true;
+        return int.TryParse(output, out int percent) && percent >= 0 ? percent : null;
+    }
+
+    /// <summary>Another GPU is in place now (XG Mobile): forget what the one before it said.</summary>
+    internal static void NoteGpuChanged()
+    {
+        Interlocked.Increment(ref _gpuChanges);
+        ResetSmiBreaker();
+        _defaultPowerW = null;
+        HasPowerLimit = false;
+        NoDriverFan = false;
+    }
+
+    private static string? QueryPowerLimits() => RunNvidiaSmi(
+        "--query-gpu=power.default_limit,power.min_limit,power.max_limit,enforced.power.limit",
+        "--format=csv,noheader,nounits");
+
+    private static (int defaultW, int minW, int maxW, int enforcedW)? ParsePowerLimits(string? output)
+    {
         if (output == null)
             return null;
 
@@ -269,7 +340,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
         // Any card reporting a default over 1000W has no real power management.
         if (def > 1000)
             return null;
-        return ((int)Math.Round(def), (int)Math.Round(min), (int)Math.Round(max), (int)Math.Round(enf));
+        _defaultPowerW = (int)Math.Round(def);
+        return (_defaultPowerW.Value, (int)Math.Round(min), (int)Math.Round(max), (int)Math.Round(enf));
     }
 
     /// <summary>
@@ -298,12 +370,15 @@ public class LinuxNvidiaGpuControl : IGpuControl
         if (powerW != null)
         {
             var caps = GetCapabilities();
-            if (caps.PowerLimit)
+            if (caps.PowerLimit || !CapabilitiesKnown)
             {
                 cmdCount++;
                 var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-pl", powerW.Value.ToString() }, allowPkexec: interactive);
                 if (r != null)
+                {
                     okCount++;
+                    NotePowerLimit(powerW.Value);
+                }
                 else
                     Helpers.Logger.WriteLine($"NVIDIA: nvidia-smi -pl {powerW.Value} FAILED");
             }
@@ -424,7 +499,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             "dialog-error");
     }
 
-    private readonly record struct NvmlInfo(
+    private sealed record NvmlInfo(
         string? Driver,
         (int min, int max)? CoreRange,
         (int min, int max)? MemRange,
@@ -436,7 +511,17 @@ public class LinuxNvidiaGpuControl : IGpuControl
         int? TempShutdown,
         int? TempSlowdown,
         string? Vbios,
-        int? MemBusWidth);
+        int? MemBusWidth)
+    {
+        public DateTime At { get; init; }
+        /// <summary>_nvmlWrites when the read began.</summary>
+        public int Writes { get; init; }
+        /// <summary>_gpuChanges when the read began.</summary>
+        public int Gpu { get; init; }
+        /// <summary>False when the offsets were set again after this read.</summary>
+        public bool HasLastOffsets => Writes == Volatile.Read(ref _nvmlWrites);
+        public bool IsFresh => HasLastOffsets && DateTime.UtcNow - At < NvmlCacheTtl;
+    }
 
     /// <summary>Per-tunable hardware support, so the UI only shows what the card
     /// can actually do.</summary>
@@ -446,31 +531,54 @@ public class LinuxNvidiaGpuControl : IGpuControl
         bool GpuClockLock,
         bool MemClockLock);
 
-    private NvmlInfo? _nvmlCache;
-    private DateTime _nvmlCacheAt;
+    private volatile NvmlInfo? _nvmlCache;
+    // The last answer of the GPU that is in place now.
+    private NvmlInfo? KnownInfo => _nvmlCache is { } i && i.Gpu == Volatile.Read(ref _gpuChanges) ? i : null;
+    // Held while the helper runs: only workers may call QueryNvmlInfo.
+    private readonly object _nvmlLock = new();
+    private static int _nvmlWrites;
 
     private static readonly TimeSpan NvmlCacheTtl = TimeSpan.FromSeconds(30);
 
-    public void InvalidateNvmlCache() => _nvmlCacheAt = DateTime.MinValue;
+    /// <summary>Also makes a read that runs now count as old: it can have the offsets from before the write.</summary>
+    public static void InvalidateNvmlCache() => Interlocked.Increment(ref _nvmlWrites);
 
-    /// <summary>Wakes a sleeping dGPU once to read what it supports. False when that is known already, or the dGPU is hidden.</summary>
-    public bool WakeForInfo() => _nvmlCache == null && !GpuQueryGate.IsPaused && QueryNvmlInfo(wake: true) != null;
+    // Capability probe: runs unprompted (startup, tab load), so no pkexec. Replaced by tests only.
+    internal static Func<string?> ReadNvmlInfo = () => NvidiaProcessScanner.EnsureHelper()
+        ? SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "nvml-info" }, allowPkexec: false)
+        : null;
+
+    /// <summary>Wakes a sleeping dGPU once to read what it supports and its offsets. False when both are known already, or the dGPU is hidden.</summary>
+    public bool WakeForInfo() => KnownInfo is not { HasLastOffsets: true } && QueryNvmlInfo(wake: true) != null;
+
+    /// <summary>Polls (wake false) must not wake the dGPU and stop while nvidia-smi is paused. An action
+    /// of the user or a mode change stops only for a driver that hangs, or a GPU switch.</summary>
+    internal static bool MayQueryNvml(bool wake) => wake
+        ? !GpuQueryGate.IsPaused && !NvidiaSmi.Shared.IsStuck
+        : !IsDriverUnresponsive && !ShouldSkipDgpuTelemetry();
 
     private NvmlInfo? QueryNvmlInfo(bool wake = false)
     {
         if (!_available)
             return null;
-        if (_nvmlCache != null && (DateTime.UtcNow - _nvmlCacheAt) < NvmlCacheTtl)
-            return _nvmlCache;
-        // Don't wake a suspended or idle dGPU to refresh NVML info; serve the
-        // last cache (applied offsets/ranges stay valid across suspend) or null.
-        if (!wake && ShouldSkipDgpuTelemetry())
-            return _nvmlCache;
-        if (!NvidiaProcessScanner.EnsureHelper())
-            return null;
+        if (KnownInfo is { IsFresh: true } known)
+            return known;
+        lock (_nvmlLock)
+            return RefreshNvmlInfo(wake);
+    }
 
-        // Capability probe: runs unprompted (startup, tab load), so no pkexec.
-        string? output = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "nvml-info" }, allowPkexec: false);
+    // Call with _nvmlLock held.
+    private NvmlInfo? RefreshNvmlInfo(bool wake)
+    {
+        // Another caller can have read it while this one waited.
+        if (KnownInfo is { IsFresh: true } known)
+            return known;
+        // Serve the last cache (applied offsets/ranges stay valid across suspend) or null.
+        if (!MayQueryNvml(wake))
+            return KnownInfo;
+
+        int writes = Volatile.Read(ref _nvmlWrites), gpu = Volatile.Read(ref _gpuChanges);
+        string? output = ReadNvmlInfo();
         if (string.IsNullOrWhiteSpace(output))
             return null;
 
@@ -532,10 +640,10 @@ public class LinuxNvidiaGpuControl : IGpuControl
             }
         }
         var info = new NvmlInfo(driver, coreRange, memRange, coreOff, memOff,
-            lockGpu, lockMem, powerMgmt, tempShutdown, tempSlowdown, vbios, memBusWidth);
+            lockGpu, lockMem, powerMgmt, tempShutdown, tempSlowdown, vbios, memBusWidth)
+        { At = DateTime.UtcNow, Writes = writes, Gpu = gpu };
         _nvmlCache = info;
-        _nvmlCacheAt = DateTime.UtcNow;
-        return info;
+        return KnownInfo;
     }
 
     private static (int min, int max)? ParseRange(string s)
@@ -546,25 +654,27 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return null;
     }
 
-    public bool IsClockOffsetSupported() => QueryNvmlInfo()?.CoreRange is { } r && r.max > r.min;
+    public bool IsClockOffsetSupported() => GetCapabilities().ClockOffset;
+
+    /// <summary>For a reset to 0: true too when nvml-info has no answer, as offsets can be on the GPU then.</summary>
+    public bool MayHaveClockOffsets() => IsClockOffsetSupported() || !CapabilitiesKnown;
 
     /// <summary>What this card supports, derived from the cached nvml-info probe.</summary>
-    public GpuCapabilities GetCapabilities()
-    {
-        var i = QueryNvmlInfo();
-        if (i == null)
-            return new GpuCapabilities(false, false, false, false);
-        return new GpuCapabilities(
-            ClockOffset: i.Value.CoreRange != null,
-            PowerLimit: i.Value.PowerMgmt,
-            GpuClockLock: i.Value.LockGpu,
-            MemClockLock: i.Value.LockMem);
-    }
+    public GpuCapabilities GetCapabilities() => CapabilitiesOf(QueryCardInfo());
+
+    // What the card supports does not change: one failed read must not hide it. Its offsets can be old.
+    private NvmlInfo? QueryCardInfo() => QueryNvmlInfo() ?? KnownInfo;
+
+    private static GpuCapabilities CapabilitiesOf(NvmlInfo? i) => i == null ? default : new GpuCapabilities(
+        ClockOffset: i.CoreRange is { } r && r.max > r.min,
+        PowerLimit: i.PowerMgmt,
+        GpuClockLock: i.LockGpu,
+        MemClockLock: i.LockMem);
 
     private (int min, int max) CoreCap()
     {
         int max = 250, min = -250;
-        string n = _gpuName ?? "";
+        string n = GetGpuName() ?? "";
         if (n.Contains("5080") || n.Contains("5090"))
             max = 400;
         else if (n.Contains("5070 Ti") || n.Contains("4080") || n.Contains("4090"))
@@ -575,7 +685,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     private (int min, int max) MemCap()
     {
         int max = 500, min = -500;
-        string n = _gpuName ?? "";
+        string n = GetGpuName() ?? "";
         if (n.Contains("5080") || n.Contains("5090"))
             max = 1000;
         return (Helpers.AppConfig.Get("min_gpu_memory", min), Helpers.AppConfig.Get("max_gpu_memory", max));
@@ -588,17 +698,14 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return (Math.Max(range.Value.min, cap.min), Math.Min(range.Value.max, cap.max));
     }
 
-    public (int min, int max)? GetCoreOffsetRange() => Intersect(QueryNvmlInfo()?.CoreRange, CoreCap());
+    public (int min, int max)? GetCoreOffsetRange() => Intersect(QueryCardInfo()?.CoreRange, CoreCap());
 
-    public (int min, int max)? GetMemOffsetRange() => Intersect(QueryNvmlInfo()?.MemRange, MemCap());
+    public (int min, int max)? GetMemOffsetRange() => Intersect(QueryCardInfo()?.MemRange, MemCap());
 
-    public (int core, int mem)? GetClockOffsets()
-    {
-        var info = QueryNvmlInfo();
-        if (info?.CoreOffset == null || info?.MemOffset == null)
-            return null;
-        return (info.Value.CoreOffset.Value, info.Value.MemOffset.Value);
-    }
+    public (int core, int mem)? GetClockOffsets() => OffsetsOf(QueryNvmlInfo());
+
+    private static (int core, int mem)? OffsetsOf(NvmlInfo? i) =>
+        i is { HasLastOffsets: true, CoreOffset: { } core, MemOffset: { } mem } ? (core, mem) : null;
 
     public void ApplyClockOffsets(int coreMhz, int memMhz) => ApplyAll(null, -1, coreMhz, memMhz);
 
@@ -665,12 +772,15 @@ public class LinuxNvidiaGpuControl : IGpuControl
         var output = RunNvidiaSmi(
             "--query-gpu=temperature.gpu,utilization.gpu,clocks.current.graphics,clocks.current.memory,"
             + "clocks.current.sm,power.draw,power.limit,memory.used,memory.total,pstate,"
-            + "clocks_event_reasons.active,pcie.link.gen.current,pcie.link.width.current",
+            + "clocks_event_reasons.active,pcie.link.gen.current,pcie.link.width.current,enforced.power.limit",
             "--format=csv,noheader,nounits");
-        if (output == null)
-            return null;
+        return output == null ? null : ParseLiveStatus(output);
+    }
+
+    internal static GpuLiveStatus? ParseLiveStatus(string output)
+    {
         var p = output.Split(',');
-        if (p.Length < 13)
+        if (p.Length < 14)
             return null;
 
         int? I(int i)
@@ -695,8 +805,9 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return (s.Contains("N/A", StringComparison.Ordinal) || s == "") ? null : s;
         }
 
+        // Driver 620 has no power.limit on laptops, only the enforced one.
         return new GpuLiveStatus(
-            I(0), I(1), I(2), I(3), I(4), D(5), D(6), I(7), I(8), S(9),
+            I(0), I(1), I(2), I(3), I(4), D(5), D(6) ?? D(13), I(7), I(8), S(9),
             DecodeThrottle(S(10)), I(11), I(12));
     }
 
@@ -754,16 +865,53 @@ public class LinuxNvidiaGpuControl : IGpuControl
     }
 
     /// <summary>Max supported graphics / memory clock (MHz) for lock-slider bounds.</summary>
-    public (int core, int mem)? GetMaxClocks()
+    public (int core, int mem)? GetMaxClocks() => ParseMaxClocks(QueryMaxClocks());
+
+    private static string? QueryMaxClocks() => RunNvidiaSmi(
+        "--query-gpu=clocks.max.graphics,clocks.max.memory", "--format=csv,noheader,nounits");
+
+    private static (int core, int mem)? ParseMaxClocks(string? output)
     {
-        var output = RunNvidiaSmi("--query-gpu=clocks.max.graphics,clocks.max.memory",
-            "--format=csv,noheader,nounits");
         if (output == null)
             return null;
         var p = output.Split(',');
         if (p.Length >= 2 && int.TryParse(p[0].Trim(), out var c) && int.TryParse(p[1].Trim(), out var m))
             return (c, m);
         return null;
+    }
+
+    /// <summary>What the GPU tuning rows need. CapsKnown, SmiKnown and OffsetsKnown are false when
+    /// the query did not run or failed; a value the card does not have is null with the flag true.</summary>
+    public readonly record struct TuningInfo(
+        GpuCapabilities Caps, bool CapsKnown,
+        (int core, int mem)? MaxClocks,
+        (int defaultW, int minW, int maxW, int enforcedW)? Limits, bool SmiKnown,
+        (int min, int max)? CoreRange, (int min, int max)? MemRange,
+        (int core, int mem)? Offsets, bool OffsetsKnown);
+
+    /// <summary>True once nvml-info has told what the card supports.</summary>
+    public bool CapabilitiesKnown => KnownInfo != null;
+
+    public TuningInfo GetTuningInfo()
+    {
+        var info = QueryNvmlInfo();
+        var card = info ?? KnownInfo;
+        string? clocks = QueryMaxClocks(), limits = QueryPowerLimits();
+        return new TuningInfo(CapabilitiesOf(card), card != null,
+            ParseMaxClocks(clocks), ParsePowerLimits(limits), clocks != null && limits != null,
+            card == null ? null : Intersect(card.CoreRange, CoreCap()),
+            card == null ? null : Intersect(card.MemRange, MemCap()), OffsetsOf(info), info is { HasLastOffsets: true });
+    }
+
+    /// <summary>What the rows miss, also when the dGPU must wake up for it. Null when they miss nothing, or it does not answer.</summary>
+    public TuningInfo? WakeForTuningInfo(TuningInfo? known)
+    {
+        if (known is { CapsKnown: true, SmiKnown: true, OffsetsKnown: true } || !MayQueryNvml(wake: true))
+            return null;
+        // nvidia-smi does not run while the dGPU sleeps, and a fresh nvml-info answer would not wake it.
+        if (IsDgpuSuspended())
+            InvalidateNvmlCache();
+        return QueryNvmlInfo(wake: true) != null ? GetTuningInfo() : null;
     }
 
     // Private helpers
@@ -792,21 +940,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':')
             .Any(dir => dir.Length > 0 && File.Exists(Path.Combine(dir, "nvidia-smi")));
 
-    // Circuit breaker: when the dGPU is wedged/absent, nvidia-smi hangs until its
-    // timeout on every call. Without this, pollers (tray, Fans live readout) keep
-    // spawning hanging processes and the app crawls. After a couple of consecutive
-    // failures we stop calling nvidia-smi for a cooldown window.
-    private static int _smiFailStreak;
-    private static DateTime _smiCooldownUntilUtc;
     private const int SmiTimeoutMs = 1200;
-    private const int SmiFailThreshold = 2;
-    private static readonly TimeSpan SmiCooldown = TimeSpan.FromSeconds(15);
-
-    // A wedged driver leaves each timed-out nvidia-smi stuck in uninterruptible
-    // sleep holding the NVML rwlock, so it can never be reaped and every later
-    // one blocks behind it. Repeating a 15s cooldown forever just grows that
-    // pile, so give up entirely once this many cooldowns pass with no success.
-    private const int SmiCooldownsBeforeHold = 4;
 
     // dGPU runtime-PM guard. A runtime-suspended (D3cold) dGPU is healthy but
     // powered down. Reading power/runtime_status is passive, but any nvidia-smi
@@ -854,6 +988,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     private const long PollPauseMs = 30_000;
     private const long MinPollMs = 60_000;
     private const long MaxPollMs = 600_000;
+    private static readonly object _pollLock = new();
     private static long _pollMs = MinPollMs;
     private static long _pollUntil = Environment.TickCount64 + MinPollMs;
     private static long _pauseUntil;
@@ -868,74 +1003,51 @@ public class LinuxNvidiaGpuControl : IGpuControl
     {
         if (ShouldSkipDgpuTelemetry())
         {
-            _pollMs = MinPollMs;
-            _pollUntil = 0;
+            lock (_pollLock)
+            {
+                _pollMs = MinPollMs;
+                _pollUntil = 0;
+            }
             return true;
         }
         string? powerDir = Path.GetDirectoryName(_rtStatusPath);
         if (powerDir == null || File.Exists(Path.Combine(powerDir, "runtime_usage"))
             || SysfsHelper.ReadAttribute(Path.Combine(powerDir, "control")) != "auto")
             return false;
-        if (now >= _pollUntil)
+        lock (_pollLock)
         {
-            _pauseUntil = now + PollPauseMs;
-            _pollUntil = _pauseUntil + _pollMs;
-            _pollMs = Math.Min(_pollMs * 2, MaxPollMs);
+            if (now >= _pollUntil)
+            {
+                _pauseUntil = now + PollPauseMs;
+                _pollUntil = _pauseUntil + _pollMs;
+                _pollMs = Math.Min(_pollMs * 2, MaxPollMs);
+            }
+            return now < _pauseUntil;
         }
-        return now < _pauseUntil;
     }
 
-    internal static void NoteDgpuLoad(long now) => _pollUntil = Math.Max(_pollUntil, now + _pollMs);
+    internal static void NoteDgpuLoad(long now)
+    {
+        lock (_pollLock)
+            _pollUntil = Math.Max(_pollUntil, now + _pollMs);
+    }
 
     /// <summary>
-    /// Clear the nvidia-smi circuit breaker. Called when the dGPU comes back so
-    /// a stale streak from the previous session cannot trip the hold instantly.
+    /// Forget earlier nvidia-smi failures. Called when the dGPU comes back so
+    /// a stale streak from the previous session cannot start a pause.
     /// </summary>
-    public static void ResetSmiBreaker()
-    {
-        _smiFailStreak = 0;
-        _smiCooldownUntilUtc = DateTime.MinValue;
-    }
+    public static void ResetSmiBreaker() => NvidiaSmi.Shared.Reset();
 
-    private static string? RunNvidiaSmi(string query, string format = "")
+    /// <summary>True while nvidia-smi does not answer. Every dGPU poll must stop then, as each one
+    /// can block in the driver. Ends by itself, unlike the hold of GpuQueryGate.</summary>
+    public static bool IsDriverUnresponsive => NvidiaSmi.Shared.IsUnresponsive;
+
+    internal static string? RunNvidiaSmi(string query, string format = "", int timeoutMs = SmiTimeoutMs)
     {
+        var args = string.IsNullOrEmpty(format) ? query : $"{query} {format}";
         // Proactive gate: GPU mode switches pause telemetry so we never spawn
         // an nvidia-smi that turns into a driver holder mid-unbind.
-        if (GpuQueryGate.IsPaused)
-            return null;
-
-        // Never wake a runtime-suspended dGPU just to read telemetry.
-        if (IsDgpuSuspended())
-            return null;
-
-        if (DateTime.UtcNow < _smiCooldownUntilUtc)
-            return null;
-
-        var args = string.IsNullOrEmpty(format) ? query : $"{query} {format}";
-        var result = SysfsHelper.RunCommandWithTimeout("nvidia-smi", args, SmiTimeoutMs);
-
-        if (result == null)
-        {
-            if (++_smiFailStreak >= SmiFailThreshold)
-            {
-                int cooldowns = _smiFailStreak - SmiFailThreshold + 1;
-                if (cooldowns >= SmiCooldownsBeforeHold)
-                {
-                    GpuQueryGate.Hold("nvidia-smi wedged - dGPU not responding");
-                }
-                else
-                {
-                    _smiCooldownUntilUtc = DateTime.UtcNow + SmiCooldown;
-                    Helpers.Logger.WriteLine(
-                        $"NVIDIA: nvidia-smi unresponsive - pausing GPU queries for {SmiCooldown.TotalSeconds:0}s"
-                        + $" ({cooldowns}/{SmiCooldownsBeforeHold} before giving up)");
-                }
-            }
-        }
-        else
-        {
-            _smiFailStreak = 0;
-        }
-        return result;
+        // And never wake a runtime-suspended dGPU just to read telemetry.
+        return NvidiaSmi.Shared.Run(args, timeoutMs, () => GpuQueryGate.IsPaused || IsDgpuSuspended());
     }
 }

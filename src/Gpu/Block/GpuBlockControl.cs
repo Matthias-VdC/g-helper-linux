@@ -139,6 +139,7 @@ public static class GpuBlockControl
 
         InvalidateCache();
         DgpuPowerMonitor.NoteBlockDisabled();
+        LinuxNvidiaGpuControl.ResetSmiBreaker();
         GpuQueryGate.Resume();
 
         if (exit != 0)

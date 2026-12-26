@@ -41,7 +41,7 @@ internal static class XgMobileGpu
         DgpuDriver.RestartStoppedHolderServices();
         if (ok)
         {
-            NVidia.LinuxNvidiaGpuControl.ResetSmiBreaker();
+            NVidia.LinuxNvidiaGpuControl.NoteGpuChanged();
             NVidia.GpuQueryGate.Resume();
         }
         else

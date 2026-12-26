@@ -448,7 +448,7 @@ public static class SysfsHelper
     /// Tries exact match first, then normalized match (underscores ↔ dashes).
     /// Results are cached to avoid repeated filesystem scans during sensor polling.
     /// </summary>
-    private static readonly Dictionary<string, string?> _hwmonCache = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> _hwmonCache = new();
 
     public static string? FindHwmonByName(string driverName)
     {
@@ -1051,6 +1051,7 @@ public static class SysfsHelper
             return null;
         try
         {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             using var proc = System.Diagnostics.Process.Start(psi);
             if (proc == null)
                 return null;
@@ -1061,11 +1062,18 @@ public static class SysfsHelper
             if (outputTask.Wait(timeoutMs))
             {
                 var output = outputTask.Result.Trim();
-                var errorOutput = errorTask.IsCompleted ? errorTask.Result.Trim() : "";
 
-                proc.WaitForExit(100); // Give a moment for exit code
+                // The output can end before the process does; ExitCode throws until then.
+                if (!proc.WaitForExit((int)Math.Max(100, timeoutMs - clock.ElapsedMilliseconds)))
+                {
+                    Helpers.Logger.WriteLine($"RunCommand timeout: {fullCommand} (no exit after its output)");
+                    try
+                    { proc.Kill(); }
+                    catch { }
+                    return null;
+                }
 
-                if (proc.ExitCode != 0 && !string.IsNullOrEmpty(errorOutput))
+                if (proc.ExitCode != 0 && errorTask.Wait(100) && errorTask.Result.Trim() is { Length: > 0 } errorOutput)
                 {
                     Helpers.Logger.WriteLine($"RunCommand({fullCommand}) failed with exit code {proc.ExitCode}: {errorOutput}");
                 }

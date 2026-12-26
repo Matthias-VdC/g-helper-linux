@@ -428,49 +428,67 @@ public partial class FansWindow : Window
     private async void ButtonTabGpu_Click(object? sender, RoutedEventArgs e)
     {
         ToggleNavigation(1);
-        // A dGPU that sleeps since the app start has not told yet which rows it supports
-        if (App.GpuControl is Gpu.NVidia.LinuxNvidiaGpuControl nv && await Task.Run(nv.WakeForInfo))
-            LoadGpuTuning();
+        if (App.GpuControl is not Gpu.NVidia.LinuxNvidiaGpuControl nv
+            || App.GpuModeCtrl?.IsSwitchInProgress == true || App.Wmi?.GetGpuEco() == true)
+            return;
+        var known = _gpuTuningInfo;
+        try
+        {
+            // Rows that show stay as they are: they can hold values the user has not applied yet.
+            // A reload in the meantime has newer data.
+            if (await Task.Run(() => nv.WakeForTuningInfo(known)) is { } tuning && _gpuTuningInfo == known)
+                LoadGpuTuningCore(nv, true, tuning, hiddenOnly: true);
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("FansWindow: GPU tuning read failed", ex);
+        }
     }
     private void ButtonTabAdvanced_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(2);
 
     /// <summary>Prefetch the nvidia-smi/NVML-backed values on a worker (each
     /// call forks; 2-3 of them used to stutter the window open on NVIDIA
-    /// machines), then build the rows on the UI thread. Prefetching
-    /// GetCapabilities also warms the nvml-info cache LoadClockOffsetRows
-    /// reads.</summary>
+    /// machines), then build the rows on the UI thread.</summary>
     private async void LoadGpuTuning()
     {
         var nv = App.GpuControl as Gpu.NVidia.LinuxNvidiaGpuControl;
         bool nvAvail = nv?.IsAvailable() == true;
 
-        (Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities caps,
-         (int core, int mem)? maxClocks,
-         (int defaultW, int minW, int maxW, int enforcedW)? limits,
-         string? name)? pre = null;
+        Gpu.NVidia.LinuxNvidiaGpuControl.TuningInfo? pre = null;
         if (nvAvail)
         {
             try
             {
-                pre = await Task.Run(() =>
-                    (nv!.GetCapabilities(), nv.GetMaxClocks(), nv.GetPowerLimits(), nv.GetGpuName()));
+                pre = await Task.Run(nv!.GetTuningInfo);
             }
             catch (Exception ex)
             {
+                // Nothing known yet: the first good live sample asks again.
                 Helpers.Logger.WriteLine($"FansWindow: GPU tuning prefetch failed: {ex.Message}");
-                nvAvail = false;
             }
         }
         LoadGpuTuningCore(nv, nvAvail, pre);
     }
 
+    private static bool FirmwareSetsGpuPower(Platform.IHardwareControl? wmi) => wmi != null && (
+        wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost)
+        || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvPpab)
+        || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvCtgp));
+
+    // What the rows were built from: null or incomplete when a query failed or the dGPU slept.
+    private Gpu.NVidia.LinuxNvidiaGpuControl.TuningInfo? _gpuTuningInfo;
+
+    /// <param name="hiddenOnly">Only add rows that had no data before: the shown ones can hold
+    /// values the user has not applied yet.</param>
     private void LoadGpuTuningCore(
         Gpu.NVidia.LinuxNvidiaGpuControl? nv, bool nvAvail,
-        (Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities caps,
-         (int core, int mem)? maxClocks,
-         (int defaultW, int minW, int maxW, int enforcedW)? limits,
-         string? name)? pre)
+        Gpu.NVidia.LinuxNvidiaGpuControl.TuningInfo? pre, bool hiddenOnly = false)
     {
+        _gpuTuningInfo = pre;
+        bool keepPower = hiddenOnly && rowGpuPowerLim.IsVisible;
+        bool keepLock = hiddenOnly && rowGpuClockLock.IsVisible;
+        bool keepMemLock = hiddenOnly && rowGpuMemClockLock.IsVisible;
+        bool keepOffsets = hiddenOnly && rowGpuClockCore.IsVisible;
         _updatingGpu = true;
         try
         {
@@ -481,11 +499,14 @@ public partial class FansWindow : Window
             bool autoApply = Helpers.AppConfig.IsMode("auto_apply_gpu");
             checkApplyGpu.IsChecked = autoApply;
 
-            LoadNvBaseTgpRow(wmi);
-            LoadNvTgpRow(wmi);
-            LoadGpuBoostRow(wmi);
-            LoadGpuTempRow(wmi);
-            BuildTunableRows(panelGpuAdvanced, _gpuExtraDefs, wmi);
+            if (!hiddenOnly)
+            {
+                LoadNvBaseTgpRow(wmi);
+                LoadNvTgpRow(wmi);
+                LoadGpuBoostRow(wmi);
+                LoadGpuTempRow(wmi);
+                BuildTunableRows(panelGpuAdvanced, _gpuExtraDefs, wmi);
+            }
 
             if (!nvAvail)
             {
@@ -500,18 +521,15 @@ public partial class FansWindow : Window
                 gridGpuLive.IsVisible = false;
                 return;
             }
-            labelGpuTuningInfo.Text = pre?.name ?? Labels.Get("nvidia_gpu");
+            labelGpuTuningInfo.Text = nv!.GetGpuName() ?? Labels.Get("nvidia_gpu");
 
             // Only show tuning rows the card actually supports.
-            var caps = pre?.caps ?? new Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities(false, false, false, false);
+            var caps = pre?.Caps ?? new Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities(false, false, false, false);
             // Firmware TGP (ASUS dynamic boost or Lenovo cTGP/PPAB) arbitrates GPU
             // power, so nvidia-smi -pl is overridden - hide the (ineffective) row.
-            bool dynamicBoost = wmi != null && (
-                wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvPpab)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvCtgp));
+            bool dynamicBoost = FirmwareSetsGpuPower(wmi);
 
-            var maxClocks = pre?.maxClocks;
+            var maxClocks = pre?.MaxClocks;
             if (maxClocks != null)
             {
                 sliderGpuClockLock.Maximum = maxClocks.Value.core;
@@ -521,8 +539,8 @@ public partial class FansWindow : Window
             headerGpuLive.IsVisible = true;
             gridGpuLive.IsVisible = true;
 
-            var limits = pre?.limits;
-            if (caps.PowerLimit && !dynamicBoost && limits != null)
+            var limits = pre?.Limits;
+            if (caps.PowerLimit && !dynamicBoost && limits != null && !keepPower)
             {
                 var (defW, minW, maxW, _) = limits.Value;
                 sliderGpuPowerLim.Minimum = minW;
@@ -536,12 +554,12 @@ public partial class FansWindow : Window
                 rowGpuPowerLim.IsVisible = true;
             }
             else
-                rowGpuPowerLim.IsVisible = false;
+                rowGpuPowerLim.IsVisible = keepPower;
 
             // GPU clock lock - only if the card supports locked graphics clocks.
             bool gpuLockOk = caps.GpuClockLock && (maxClocks?.core ?? 0) > 0;
-            rowGpuClockLock.IsVisible = gpuLockOk;
-            if (gpuLockOk)
+            rowGpuClockLock.IsVisible = gpuLockOk || keepLock;
+            if (gpuLockOk && !keepLock)
             {
                 int savedLock = autoApply ? Helpers.AppConfig.GetMode("gpu_clock_lock", 0) : 0;
                 checkGpuClockLock.IsChecked = savedLock > 0;
@@ -557,8 +575,8 @@ public partial class FansWindow : Window
 
             // VRAM clock lock - only if the card supports locked memory clocks.
             bool memLockOk = caps.MemClockLock && (maxClocks?.mem ?? 0) > 0;
-            rowGpuMemClockLock.IsVisible = memLockOk;
-            if (memLockOk)
+            rowGpuMemClockLock.IsVisible = memLockOk || keepMemLock;
+            if (memLockOk && !keepMemLock)
             {
                 int savedMemLock = autoApply ? Helpers.AppConfig.GetMode("gpu_mem_clock_lock", 0) : 0;
                 checkGpuMemClockLock.IsChecked = savedMemLock > 0;
@@ -572,7 +590,8 @@ public partial class FansWindow : Window
                     labelGpuMemClockLock.Text = Labels.Get("off");
             }
 
-            LoadClockOffsetRows(nv!, autoApply);
+            if (!keepOffsets)
+                LoadClockOffsetRows(pre, autoApply);
             StartGpuBackgroundRefresh();
         }
         finally { _updatingGpu = false; }
@@ -817,17 +836,18 @@ public partial class FansWindow : Window
         rowGpuTemp.IsVisible = true;
     }
 
-    private void LoadClockOffsetRows(Gpu.NVidia.LinuxNvidiaGpuControl nv, bool fromConfig)
+    private void LoadClockOffsetRows(Gpu.NVidia.LinuxNvidiaGpuControl.TuningInfo? pre, bool fromConfig)
     {
-        if (!nv.IsClockOffsetSupported())
+        // Offsets that could not be read must not show as 0: Apply would then write 0.
+        if (pre is not { Caps.ClockOffset: true } info || (!fromConfig && !info.OffsetsKnown))
         {
             rowGpuClockCore.IsVisible = false;
             rowGpuClockMem.IsVisible = false;
             labelGpuOcWarning.IsVisible = false;
             return;
         }
-        var coreR = nv.GetCoreOffsetRange();
-        var memR = nv.GetMemOffsetRange();
+        var coreR = info.CoreRange;
+        var memR = info.MemRange;
         if (coreR != null)
         {
             sliderGpuClockCore.Minimum = coreR.Value.min;
@@ -847,7 +867,7 @@ public partial class FansWindow : Window
         }
         else
         {
-            var cur = nv.GetClockOffsets();
+            var cur = info.Offsets;
             core = cur?.core ?? 0;
             mem = cur?.mem ?? 0;
         }
@@ -1520,19 +1540,23 @@ public partial class FansWindow : Window
 
     // Sensor refresh
 
-    private void RefreshSensors()
+    private bool _sensorsBusy;
+
+    private async void RefreshSensors()
     {
+        var wmi = App.Wmi;
+        if (wmi == null || _sensorsBusy)
+            return;
+        _sensorsBusy = true;
         try
         {
-            var wmi = App.Wmi;
-            if (wmi == null)
-                return;
-
-            int cpuTemp = wmi.DeviceGet(0x00120094);
-            int gpuTemp = wmi.DeviceGet(0x00120097);
-            int cpuFan = wmi.GetFanRpm(0);
-            int gpuFan = wmi.GetFanRpm(1);
-            int midFan = wmi.GetFanRpm(2);
+            // The GPU values can come from nvidia-smi, which can take seconds: never on the UI thread.
+            var (cpuTemp, gpuTemp, cpuFan, gpuFan, midFan) = await Task.Run(() => (
+                wmi.DeviceGet(0x00120094),
+                wmi.DeviceGet(0x00120097),
+                wmi.GetFanRpm(0),
+                wmi.GetFanRpm(1),
+                wmi.GetFanRpm(2)));
 
             // GPU load comes from the background GPU poll (nvidia-smi), never read
             // it on the UI thread - it can block when the dGPU is wedged.
@@ -1552,6 +1576,10 @@ public partial class FansWindow : Window
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine("FansWindow sensor refresh error", ex);
+        }
+        finally
+        {
+            _sensorsBusy = false;
         }
     }
 
@@ -1585,6 +1613,7 @@ public partial class FansWindow : Window
             return;
         }
         bool liveVisible = _activeTab == 1 && gridGpuLive.IsVisible;
+        var known = _gpuTuningInfo;
 
         _gpuRefreshBusy = true;
         Task.Run(() =>
@@ -1593,6 +1622,7 @@ public partial class FansWindow : Window
             Gpu.NVidia.LinuxNvidiaGpuControl.GpuLiveStatus? live = null;
             (int core, int mem)? offsets = null;
             bool haveOffsets = false;
+            Gpu.NVidia.LinuxNvidiaGpuControl.TuningInfo? tuning = null;
             try
             {
                 int? load = nv.GetGpuUse();
@@ -1603,6 +1633,11 @@ public partial class FansWindow : Window
                     live = nv.GetLiveStatus();
                     offsets = nv.GetClockOffsets();
                     haveOffsets = true;
+                    // Queries work again: get what the hidden rows were missing.
+                    if (live != null && (known is not { } k
+                        || !k.SmiKnown || (!k.CapsKnown && nv.CapabilitiesKnown)
+                        || (!k.OffsetsKnown && offsets != null)))
+                        tuning = nv.GetTuningInfo();
                 }
             }
             catch (Exception ex)
@@ -1619,6 +1654,9 @@ public partial class FansWindow : Window
                         ApplyLiveStatus(live.Value);
                     if (liveVisible && haveOffsets)
                         ApplyAppliedOffsets(offsets);
+                    // A reload in the meantime has newer data.
+                    if (tuning != null && _gpuTuningInfo == known)
+                        LoadGpuTuningCore(nv, true, tuning, hiddenOnly: true);
                 }
                 finally
                 {
@@ -2052,26 +2090,35 @@ public partial class FansWindow : Window
         int? boost = rowGpuBoost.IsVisible ? (int)sliderGpuBoost.Value : null;
         int? temp = rowGpuTemp.IsVisible ? (int)sliderGpuTemp.Value : null;
         int? smiPower = rowGpuPowerLim.IsVisible ? (int)sliderGpuPowerLim.Value : null;
-        bool clockLock = rowGpuClockLock.IsVisible && checkGpuClockLock.IsChecked == true;
-        int clockMhz = (int)sliderGpuClockLock.Value;
-        bool memClockLock = checkGpuMemClockLock.IsChecked == true;
-        int memClockMhz = (int)sliderGpuMemClockLock.Value;
-        bool memLockRowVisible = rowGpuMemClockLock.IsVisible;
+        // 0 = unlocked
+        int? clockLock = !rowGpuClockLock.IsVisible ? null
+            : checkGpuClockLock.IsChecked == true ? (int)sliderGpuClockLock.Value : 0;
+        int? memClockLock = !rowGpuMemClockLock.IsVisible ? null
+            : checkGpuMemClockLock.IsChecked == true ? (int)sliderGpuMemClockLock.Value : 0;
         int? coreOff = rowGpuClockCore.IsVisible ? (int)sliderGpuClockCore.Value : null;
         int? memOff = rowGpuClockMem.IsVisible ? (int)sliderGpuClockMem.Value : null;
 
-        Helpers.AppConfig.SetMode("gpu_base_tgp", baseTgp ?? -1);
+        // A hidden row can be one without data now: its saved value and the GPU stay as they are.
+        if (baseTgp != null)
+            Helpers.AppConfig.SetMode("gpu_base_tgp", baseTgp.Value);
         if (maxTgp != null)
             SaveLimit("gpu_tgp", sliderNvTgp);
         if (boost != null)
             SaveLimit("gpu_boost", sliderGpuBoost);
         if (temp != null)
             SaveLimit("gpu_temp", sliderGpuTemp);
-        Helpers.AppConfig.SetMode("gpu_power_lim", smiPower ?? -1);
-        Helpers.AppConfig.SetMode("gpu_clock_lock", clockLock ? clockMhz : 0);
-        Helpers.AppConfig.SetMode("gpu_mem_clock_lock", memClockLock ? memClockMhz : 0);
-        Helpers.AppConfig.SetMode("gpu_clock_core", coreOff ?? 0);
-        Helpers.AppConfig.SetMode("gpu_clock_mem", memOff ?? 0);
+        if (smiPower != null)
+            Helpers.AppConfig.SetMode("gpu_power_lim", smiPower.Value);
+        else if (FirmwareSetsGpuPower(wmi)) // hidden for good
+            Helpers.AppConfig.SetMode("gpu_power_lim", -1);
+        if (clockLock != null)
+            Helpers.AppConfig.SetMode("gpu_clock_lock", clockLock.Value);
+        if (memClockLock != null)
+            Helpers.AppConfig.SetMode("gpu_mem_clock_lock", memClockLock.Value);
+        if (coreOff != null)
+            Helpers.AppConfig.SetMode("gpu_clock_core", coreOff.Value);
+        if (memOff != null)
+            Helpers.AppConfig.SetMode("gpu_clock_mem", memOff.Value);
 
         buttonGpuApply.IsEnabled = false;
         Task.Run(() =>
@@ -2109,14 +2156,15 @@ public partial class FansWindow : Window
                 }
                 if (nv != null && nv.IsAvailable())
                 {
+                    nv.WakeForInfo();
                     bool nvmlOk = nv.IsClockOffsetSupported();
                     nv.ApplyAll(
                         smiPower,
-                        clockLock ? clockMhz : 0,
+                        clockLock ?? -1,
                         nvmlOk ? coreOff : null,
                         nvmlOk ? memOff : null);
-                    if (memLockRowVisible)
-                        nv.ApplyMemClockLock(memClockLock ? memClockMhz : 0);
+                    if (memClockLock != null)
+                        nv.ApplyMemClockLock(memClockLock.Value);
                 }
             }
             catch (Exception ex)
@@ -2150,14 +2198,6 @@ public partial class FansWindow : Window
         Helpers.AppConfig.RemoveMode("gpu_clock_mem");
         Helpers.AppConfig.RemoveMode("auto_apply_gpu");
 
-        int? smiDefault = null;
-        if (nv != null && nv.IsAvailable())
-        {
-            var limits = nv.GetPowerLimits();
-            if (limits != null)
-                smiDefault = limits.Value.defaultW;
-        }
-
         buttonGpuReset.IsEnabled = false;
         Task.Run(() =>
         {
@@ -2175,13 +2215,16 @@ public partial class FansWindow : Window
                 }
                 if (nv != null && nv.IsAvailable())
                 {
-                    bool nvmlOk = nv.IsClockOffsetSupported();
+                    nv.WakeForInfo();
+                    bool nvmlOk = nv.MayHaveClockOffsets();
                     nv.ApplyAll(
-                        smiDefault,
+                        nv.GetDefaultPowerLimit(),
                         0,
                         nvmlOk ? 0 : null,
                         nvmlOk ? 0 : null);
                     nv.ApplyMemClockLock(0);
+                    if (Gpu.NVidia.LinuxNvidiaGpuControl.HasPowerLimit)
+                        Helpers.Logger.WriteLine("GPU reset: default power limit not restored");
                     Gpu.NVidia.LinuxNvidiaGpuControl.ResetLastApplyState();
                 }
             }

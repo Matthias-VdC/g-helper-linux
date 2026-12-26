@@ -286,6 +286,7 @@ internal static class DgpuDriver
             if (drmGone && nvidiaGone)
             {
                 gone = true;
+                NVidia.LinuxNvidiaGpuControl.NoteDriverGone();
                 break;
             }
         }

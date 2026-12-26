@@ -299,16 +299,8 @@ public class LinuxAsusWmi : IHardwareControl
 
         // For GPU fan (index 1), try nvidia-smi as fallback (only if NVIDIA driver is loaded)
         // nvidia-smi returns percentage, we return -2 to indicate "percentage mode"
-        if (fanIndex == 1 && Directory.Exists("/sys/module/nvidia"))
-        {
-            try
-            {
-                var output = SysfsHelper.RunCommand("nvidia-smi", "--query-gpu=fan.speed --format=csv,noheader,nounits");
-                if (!string.IsNullOrWhiteSpace(output) && int.TryParse(output.Trim(), out int fanPercent) && fanPercent >= 0)
-                    return -2 - fanPercent; // Encode: -2 means "percentage", value is -(2 + percent)
-            }
-            catch { /* nvidia-smi not available */ }
-        }
+        if (fanIndex == 1 && GetGpuFanPercent() is { } fanPercent)
+            return -2 - fanPercent; // Encode: -2 means "percentage", value is -(2 + percent)
 
         return -1;
     }
@@ -319,16 +311,11 @@ public class LinuxAsusWmi : IHardwareControl
     /// </summary>
     public int? GetGpuFanPercent()
     {
-        if (!Directory.Exists("/sys/module/nvidia"))
+        // The fans stand still when the dGPU is idle: do not wake it or keep it awake for this.
+        if (Gpu.NVidia.LinuxNvidiaGpuControl.NoDriverFan || !Directory.Exists("/sys/module/nvidia") || Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuPoll())
             return null;
-        try
-        {
-            var output = SysfsHelper.RunCommand("nvidia-smi", "--query-gpu=fan.speed --format=csv,noheader,nounits");
-            if (!string.IsNullOrWhiteSpace(output) && int.TryParse(output.Trim(), out int fanPercent) && fanPercent >= 0)
-                return fanPercent;
-        }
-        catch { }
-        return null;
+        var output = Gpu.NVidia.LinuxNvidiaGpuControl.RunNvidiaSmi("--query-gpu=fan.speed", "--format=csv,noheader,nounits");
+        return Gpu.NVidia.LinuxNvidiaGpuControl.ParseFanPercent(output);
     }
 
     public byte[]? GetFanCurve(int fanIndex)
@@ -1268,16 +1255,9 @@ public class LinuxAsusWmi : IHardwareControl
             return nvmlTemp;
 
         // Last resort: nvidia-smi fork (~200ms)
-        if (!nvSkip && !Gpu.NVidia.GpuQueryGate.IsPaused && Directory.Exists("/sys/module/nvidia"))
-        {
-            try
-            {
-                var output = SysfsHelper.RunCommand("nvidia-smi", "--query-gpu=temperature.gpu --format=csv,noheader,nounits");
-                if (!string.IsNullOrWhiteSpace(output) && int.TryParse(output.Trim(), out int smiTemp) && smiTemp > 0 && smiTemp < MaxValidTemp)
-                    return smiTemp;
-            }
-            catch { }
-        }
+        if (!nvSkip && Directory.Exists("/sys/module/nvidia")
+            && Gpu.NVidia.LinuxNvidiaGpuControl.GetTempViaSmi() is { } smiTemp && smiTemp > 0 && smiTemp < MaxValidTemp)
+            return smiTemp;
 
         return -1;
     }

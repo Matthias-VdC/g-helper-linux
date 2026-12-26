@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- NVIDIA: GPU Status and the tuning rows come back after nvidia-smi was slow. Power limit on driver 620.
+
 ### Changed
 
 ## v1.0.103 (2026-12-13)
